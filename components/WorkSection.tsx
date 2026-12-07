@@ -4,7 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { useGsap } from "@/lib/gsap";
+import { withGsapNear } from "@/lib/gsap";
 
 const PROJECTS = [
   {
@@ -53,7 +53,9 @@ export function WorkSection() {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const { gsap } = useGsap();
+    const el = root.current;
+    if (!el) return;
+    return withGsapNear(el, ({ gsap }) => {
     const ctx = gsap.context(() => {
       const panels = gsap.utils.toArray<HTMLElement>(".work-panel");
       panels.forEach((panel, i) => {
@@ -72,6 +74,7 @@ export function WorkSection() {
       });
     }, root);
     return () => ctx.revert();
+    });
   }, []);
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useGsap } from "@/lib/gsap";
+import { withGsapNear } from "@/lib/gsap";
 import { motion } from "framer-motion";
 import Link from "next/link"
 
@@ -10,7 +10,9 @@ export function WhatWeDoIntro() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const { gsap } = useGsap();
+    const el = sectionRef.current;
+    if (!el) return;
+    return withGsapNear(el, ({ gsap }) => {
 
     const ctx = gsap.context(() => {
       // Animate service cards with stagger
@@ -44,6 +46,7 @@ export function WhatWeDoIntro() {
     }, sectionRef);
 
     return () => ctx.revert();
+    });
   }, []);
 
   const services = [

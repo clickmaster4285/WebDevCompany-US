@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useGsap } from "@/lib/gsap";
+import { withGsapNear, type GsapApi } from "@/lib/gsap";
 
 const CAPABILITIES = [
   { 
@@ -39,9 +39,14 @@ const CAPABILITIES = [
 export function ProcessSection() {
   const root = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const { gsap, ScrollTrigger } = useGsap();
+  const [api, setApi] = useState<GsapApi | null>(null);
 
   useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    return withGsapNear(el, (loaded) => {
+    const { gsap, ScrollTrigger } = loaded;
+    setApi(loaded);
     const ctx = gsap.context(() => {
       const items = gsap.utils.toArray<HTMLElement>(".process-step");
       
@@ -66,10 +71,13 @@ export function ProcessSection() {
       });
     }, root);
     return () => ctx.revert();
-  }, [gsap, ScrollTrigger]);
+    });
+  }, []);
 
   // Animate left content when activeIndex changes
   useEffect(() => {
+    if (!api) return;
+    const { gsap } = api;
     const bigs = gsap.utils.toArray<HTMLElement>(".process-big");
     
     bigs.forEach((b, i) => {
@@ -88,7 +96,7 @@ export function ProcessSection() {
       ease: "expo.out",
       overwrite: "auto",
     });
-  }, [activeIndex, gsap]);
+  }, [activeIndex, api]);
 
   return (
     <section ref={root} id="process" className="relative py-16 md:py-20">

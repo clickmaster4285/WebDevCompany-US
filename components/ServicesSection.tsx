@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { useGsap } from "@/lib/gsap";
+import { withGsapNear } from "@/lib/gsap";
 import { ArrowUpRight } from "lucide-react";
 
 // Import images
@@ -71,7 +71,9 @@ export function ServicesSection() {
 
   // Horizontal scroll for featured services
   useEffect(() => {
-    const { gsap } = useGsap();
+    const el = root.current;
+    if (!el) return;
+    return withGsapNear(el, ({ gsap }) => {
     const ctx = gsap.context(() => {
       const isDesktop = window.matchMedia("(min-width: 900px)").matches;
       if (!isDesktop || !track.current || !root.current) return;
@@ -97,6 +99,7 @@ export function ServicesSection() {
       });
     }, root);
     return () => ctx.revert();
+    });
   }, []);
 
   return (
