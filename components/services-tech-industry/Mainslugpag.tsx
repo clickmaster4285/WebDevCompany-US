@@ -7,7 +7,6 @@ import { HowWeBuild } from './HowWeBuild';
 import { WhatIncludes } from './WhatIncludes';
 import { WhyChooseUs } from './WhyChooseUs';
 import { ProcessTimeline } from './ProcessTimeline';
-import { OutcomeCaseStudy } from './OutcomeCaseStudy';
 import { BusinessCase } from './BusinessCase';
 import { FAQAccordion } from './FAQAccordion';
 import { RiskReversal } from './RiskReversal';
@@ -34,7 +33,6 @@ export default function IndustryPageTemplate({ data }: Props) {
         <WhyChooseUs items={data.whyChooseUs} />
         
         <ProcessTimeline steps={data.process} />
-        <OutcomeCaseStudy data={data.outcome} />
         
         <BusinessCase text={data.businessCase} />
         <RiskReversal text={data.riskReversal} />

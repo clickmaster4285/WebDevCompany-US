@@ -76,18 +76,6 @@ export interface ProcessData {
   steps: ProcessStep[];
 }
 
-export interface OutcomeMetric {
-  kpi: string;
-  result: string;
-  whyItMatters: string;
-}
-
-export interface OutcomeData {
-  challenge: string;
-  solution: string;
-  metrics: OutcomeMetric[];
-}
-
 export interface BusinessCaseData {
   heading: string;
   content: string;
@@ -129,7 +117,6 @@ export interface ServicePageData {
   capabilities: CapabilitiesData;
   comparison: ComparisonData;
   process: ProcessData;
-  outcome: OutcomeData;
   businessCase: BusinessCaseData;
   faqs: FAQ[];
   cta: CTAData;
@@ -340,27 +327,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A growing US-based B2B services company was generating strong ad-driven traffic but converting poorly. The site was visually fine but architecturally weak: slow to load, breaking on mobile, and lacking clean code for Google to crawl effectively.',
-      solution: 'We rebuilt the site using a search-first architecture. We implemented clean, semantic code, cut load times to under three seconds, ensured flawless mobile responsiveness, and structured the data for rich snippets.',
-      metrics: [
-        {
-          kpi: 'Organic Traffic',
-          result: 'Significant Lift',
-          whyItMatters: 'Clean code and schema markup allowed Google to crawl and rank the site effectively from day one.'
-        },
-        {
-          kpi: 'Page Load Time',
-          result: 'Cut by >50%',
-          whyItMatters: 'Lower bounce, higher conversion, and better search rankings.'
-        },
-        {
-          kpi: 'Mobile Conversions',
-          result: 'Improved Drastically',
-          whyItMatters: 'Responsive layouts ensured the site performed perfectly on every device.'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Business Case',
@@ -582,32 +548,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A financial-services organization needed to replatform a customer portal that couldn\'t integrate with its core systems, couldn\'t pass a tightening security standard, and required a developer for every content change. Three business units had conflicting requirements and the previous vendor had stalled in security review.',
-      solution: 'We led with integration and security architecture, cleared the security review before building, and delivered a composable platform serving all three business units from a shared core with role-based access. Governance was handled through a defined RACI and biweekly stakeholder demos.',
-      metrics: [
-        {
-          kpi: 'Security review',
-          result: 'Passed first cycle',
-          whyItMatters: 'Project unblocked; timeline protected'
-        },
-        {
-          kpi: 'System integrations',
-          result: 'Manual → automated',
-          whyItMatters: 'Eliminated cross-team data handoffs'
-        },
-        {
-          kpi: 'Business units served',
-          result: '1 → 3 on one platform',
-          whyItMatters: 'Removed duplicate systems and cost'
-        },
-        {
-          kpi: 'Content change cycle',
-          result: 'Developer-gated → self-serve',
-          whyItMatters: 'Each unit operates independently'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Enterprise Business Case',
@@ -844,32 +784,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A funded B2B SaaS startup had an MVP built fast and cheap that was winning SMB customers but losing every enterprise deal — it was single-tenant, couldn\'t isolate data, and couldn\'t pass a security questionnaire. The architecture also couldn\'t handle the user growth the next round required.',
-      solution: 'We re-architected to proper multi-tenancy with tenant isolation, built SOC 2-ready security in, and moved to infrastructure whose cost decoupled from user count — sequenced so the product kept selling throughout. We instrumented the activation funnel so product decisions ran on data.',
-      metrics: [
-        {
-          kpi: 'Enterprise segment',
-          result: 'Locked out → open',
-          whyItMatters: 'Larger deals and higher multiples now winnable'
-        },
-        {
-          kpi: 'Scale ceiling',
-          result: '~hundreds → tens of thousands of users',
-          whyItMatters: 'Growth without a rebuild'
-        },
-        {
-          kpi: 'Infrastructure cost curve',
-          result: 'Linear → sublinear vs. users',
-          whyItMatters: 'Scaling now builds margin'
-        },
-        {
-          kpi: 'Security questionnaire',
-          result: 'Failed → passed',
-          whyItMatters: 'Enterprise procurement unblocked'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Founder & Investor Business Case',
@@ -1106,32 +1020,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A DTC brand doing several million in revenue had strong paid traffic but a conversion rate well below its category, a slow mobile experience, and manual fulfillment that ate margin as it grew.',
-      solution: 'We rebuilt the store on Shopify Plus with a conversion-engineered product and checkout experience, cut mobile load time substantially, and integrated inventory and fulfillment to automate the operations that were costing staff time.',
-      metrics: [
-        {
-          kpi: 'Conversion rate',
-          result: '~1.8% → ~2.6%',
-          whyItMatters: '~44% more revenue from the same traffic'
-        },
-        {
-          kpi: 'Mobile load time',
-          result: 'Cut by ~half',
-          whyItMatters: 'Lower bounce, higher mobile conversion'
-        },
-        {
-          kpi: 'Fulfillment',
-          result: 'Manual → automated',
-          whyItMatters: 'Margin protected as volume grew'
-        },
-        {
-          kpi: 'AOV',
-          result: 'Up ~15%',
-          whyItMatters: 'Bundling and merchandising lifted order value'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Commerce Business Case',
@@ -1364,32 +1252,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A scaling DTC brand on a customized Shopify theme had decent traffic, a conversion rate below category benchmark, a store slowed by a stack of overlapping apps, and manual operations.',
-      solution: 'We rebuilt the store on a lean, conversion-engineered Shopify Plus theme, replaced redundant apps with targeted custom functionality, cut load time, and integrated fulfillment and inventory.',
-      metrics: [
-        {
-          kpi: 'Conversion rate',
-          result: '~1.9% → ~2.7%',
-          whyItMatters: '~42% more revenue from the same traffic'
-        },
-        {
-          kpi: 'Installed apps',
-          result: 'Cut by ~half',
-          whyItMatters: 'Faster store, lower monthly app cost'
-        },
-        {
-          kpi: 'Load time',
-          result: 'Down ~45%',
-          whyItMatters: 'Lower bounce, higher mobile conversion'
-        },
-        {
-          kpi: 'Operations',
-          result: 'Manual → automated',
-          whyItMatters: 'Margin protected through growth'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Shopify Business Case',
@@ -1622,32 +1484,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A content-driven mid-market company was on a bloated premium theme with thirty-plus plugins: slow, repeatedly flagged for security issues, and so brittle that marketing needed a developer for every page.',
-      solution: 'We rebuilt on a lean custom theme, replaced redundant plugins with targeted custom code, hardened security, engineered Core Web Vitals, and configured a clean editing experience the marketing team could run independently.',
-      metrics: [
-        {
-          kpi: 'Page load time',
-          result: 'Cut by ~60%',
-          whyItMatters: 'Better rankings and conversion; lower bounce'
-        },
-        {
-          kpi: 'Plugins',
-          result: '30+ → single digits',
-          whyItMatters: 'Faster, more secure, far less fragile'
-        },
-        {
-          kpi: 'Security incidents',
-          result: 'Recurring → none',
-          whyItMatters: 'Breach risk and firefighting eliminated'
-        },
-        {
-          kpi: 'Marketing publish time',
-          result: 'Developer-gated → self-serve',
-          whyItMatters: 'Campaigns ship at marketing speed'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The WordPress Business Case',
@@ -1880,32 +1716,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A B2B SaaS company had a recently redesigned site that looked modern but converted below its old one. The value proposition was unclear above the fold, the path to demo was buried, and the mobile experience was weak.',
-      solution: 'We re-grounded the design in user research, rebuilt the homepage and key pages around a clear value proposition and an obvious path to demo, redesigned the mobile experience, and validated changes with testing.',
-      metrics: [
-        {
-          kpi: 'Demo conversion rate',
-          result: '~1.3% → ~2.4%',
-          whyItMatters: 'Nearly doubled qualified demos from the same traffic'
-        },
-        {
-          kpi: 'Bounce rate',
-          result: 'Down materially',
-          whyItMatters: 'Clearer value proposition held visitors'
-        },
-        {
-          kpi: 'Mobile conversion',
-          result: 'Up substantially',
-          whyItMatters: 'Mobile traffic finally converting'
-        },
-        {
-          kpi: 'Time to first meaningful action',
-          result: 'Reduced',
-          whyItMatters: 'Faster path to the action that matters'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Design Business Case',
@@ -2138,32 +1948,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'An operations-heavy mid-market company was running a core process across spreadsheets and an off-the-shelf tool it had bent badly out of shape — slow, error-prone, and consuming significant staff time daily, with a hard ceiling on growth.',
-      solution: 'We built a custom platform engineered to their actual workflow, automated the manual steps, and integrated it with their existing CRM and data systems so information flowed instead of being re-keyed.',
-      metrics: [
-        {
-          kpi: 'Manual processing time',
-          result: 'Cut by ~70%',
-          whyItMatters: 'Significant staff time recovered, permanently'
-        },
-        {
-          kpi: 'Error rate',
-          result: 'Down sharply',
-          whyItMatters: 'Fewer costly mistakes and rework'
-        },
-        {
-          kpi: 'Scale ceiling',
-          result: 'Removed',
-          whyItMatters: 'Process now supports growth it previously capped'
-        },
-        {
-          kpi: 'Data re-keying',
-          result: 'Eliminated',
-          whyItMatters: 'Systems integrated; one source of truth'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Custom Business Case',
@@ -2400,32 +2184,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A growing services company served customers through email and manual processes that didn\'t scale, driving rising support load and a customer experience that was starting to cost retention.',
-      solution: 'We built a secure customer portal that automated the highest-volume requests, integrated it with their internal systems so staff and customers saw one source of truth, and engineered it to scale with their customer base.',
-      metrics: [
-        {
-          kpi: 'Support ticket volume',
-          result: 'Cut by ~50%',
-          whyItMatters: 'Lower support cost; staff freed for higher-value work'
-        },
-        {
-          kpi: 'Customer self-service',
-          result: 'Manual → 24/7 self-serve',
-          whyItMatters: 'Better experience; higher retention'
-        },
-        {
-          kpi: 'Process automation',
-          result: 'Significant manual work removed',
-          whyItMatters: 'Operating cost reduced as volume grew'
-        },
-        {
-          kpi: 'Scale',
-          result: 'Built for growth',
-          whyItMatters: 'Handles a growing customer base without rebuild'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Application Business Case',
@@ -2670,32 +2428,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A scaling brand doing several thousand orders a month had outgrown standard Shopify: it couldn\'t optimize its checkout, ran wholesale through clunky workarounds, and handled promotions and fulfillment routing manually.',
-      solution: 'We migrated to Plus, customized the checkout and used Functions to optimize the conversion step, built native B2B for wholesale, and automated promotional and fulfillment workflows with Flow.',
-      metrics: [
-        {
-          kpi: 'Checkout conversion',
-          result: 'Up materially',
-          whyItMatters: 'Gains on the highest-traffic revenue step'
-        },
-        {
-          kpi: 'B2B revenue',
-          result: 'Workaround → first-class channel',
-          whyItMatters: 'Wholesale captured efficiently and grown'
-        },
-        {
-          kpi: 'Manual ops work',
-          result: 'Largely automated',
-          whyItMatters: 'Labor cost decoupled from order growth'
-        },
-        {
-          kpi: 'Peak reliability',
-          result: 'Held through spikes',
-          whyItMatters: 'No lost sales during high-traffic events'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Shopify Plus Business Case',
@@ -2907,32 +2639,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A content-driven brand with strong WordPress traffic was selling through a bloated WooCommerce setup — slow, repeatedly flagged for security issues, and poorly integrated with the content that drove its audience.',
-      solution: 'We rebuilt on a lean custom Woo store, replaced redundant extensions with targeted custom code, hardened security and re-architected hosting, engineered Core Web Vitals, and deeply integrated content with commerce.',
-      metrics: [
-        {
-          kpi: 'Load time',
-          result: 'Cut by ~55%',
-          whyItMatters: 'Higher conversion and better rankings'
-        },
-        {
-          kpi: 'Extensions',
-          result: 'Cut by ~half',
-          whyItMatters: 'Faster, more secure, far less fragile'
-        },
-        {
-          kpi: 'Content-to-sale path',
-          result: 'Disconnected → integrated',
-          whyItMatters: 'Audience converting into customers'
-        },
-        {
-          kpi: 'Security incidents',
-          result: 'Recurring → none',
-          whyItMatters: 'Breach risk and firefighting removed'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The WooCommerce Business Case',
@@ -3129,32 +2835,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A B2B distributor with a six-figure SKU count, customer-specific pricing, and multiple regional storefronts was on an under-resourced Magento build — slow, unreliable, and unable to keep its catalog and pricing manageable.',
-      solution: 'We re-engineered the catalog architecture, rebuilt B2B pricing and quoting properly, consolidated regional storefronts onto a shared multi-store setup, and engineered performance and hosting for reliability at scale.',
-      metrics: [
-        {
-          kpi: 'Catalog performance',
-          result: 'Slow → fast at scale',
-          whyItMatters: 'Usable, manageable six-figure catalog'
-        },
-        {
-          kpi: 'B2B pricing & quoting',
-          result: 'Manual → automated',
-          whyItMatters: 'Complex B2B revenue captured efficiently'
-        },
-        {
-          kpi: 'Regional storefronts',
-          result: 'Siloed → unified',
-          whyItMatters: 'Shared inventory and logic; lower overhead'
-        },
-        {
-          kpi: 'Reliability',
-          result: 'Unstable → stable',
-          whyItMatters: 'No lost sales to downtime'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Magento Business Case',
@@ -3352,32 +3032,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A content-driven DTC brand had genuinely outgrown its monolithic platform: it needed page speed the platform couldn\'t deliver, a content-rich experience its templating blocked, and consistent selling across web and app.',
-      solution: 'We built a composable stack — keeping a proven commerce engine headless, adding a headless CMS for rich content, on a fast modern front end — and engineered for performance and maintainability so the brand\'s team could run it.',
-      metrics: [
-        {
-          kpi: 'Page speed',
-          result: 'Step-change improvement',
-          whyItMatters: 'Higher conversion; better rankings'
-        },
-        {
-          kpi: 'Content experience',
-          result: 'Constrained → fully custom',
-          whyItMatters: 'Brand storytelling that converts'
-        },
-        {
-          kpi: 'Omnichannel',
-          result: 'Web-only → web + app consistent',
-          whyItMatters: 'Consistent commerce across channels'
-        },
-        {
-          kpi: 'Maintainability',
-          result: 'Built for the team to run',
-          whyItMatters: 'Architecture as asset, not dependency'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Headless Business Case',
@@ -3576,32 +3230,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A content-driven organization on an ill-fitting CMS needed a developer for every change, couldn\'t model its real content types, and couldn\'t deliver content across its several sites and an app from one source.',
-      solution: 'After a platform-agnostic assessment, we migrated to a headless CMS that fit their content model, built a clean team authoring experience, and architected one content source to power all their sites and the app.',
-      metrics: [
-        {
-          kpi: 'Publish time',
-          result: 'Developer-gated → self-serve',
-          whyItMatters: 'Content ships at marketing speed'
-        },
-        {
-          kpi: 'Content model fit',
-          result: 'Forced → natural',
-          whyItMatters: 'Team works with the system, not against it'
-        },
-        {
-          kpi: 'Channels from one source',
-          result: '1 → many',
-          whyItMatters: 'Consistent content across sites and app'
-        },
-        {
-          kpi: 'Page performance',
-          result: 'Improved',
-          whyItMatters: 'Better experience and rankings'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The CMS Business Case',
@@ -3798,32 +3426,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A company wanted to \'add AI\' under competitive pressure but had no clear use case — risking spend on a feature that wouldn\'t be used or trusted.',
-      solution: 'We identified the one genuinely high-value use case — automating a time-consuming, repetitive process — and built a production-grade, cost-engineered AI feature for it, with reliable handling of uncertain cases, rather than scattering AI superficially across the product.',
-      metrics: [
-        {
-          kpi: 'Process time',
-          result: 'Cut dramatically',
-          whyItMatters: 'Real time recovered on a genuine workflow'
-        },
-        {
-          kpi: 'Feature adoption',
-          result: 'High and sustained',
-          whyItMatters: 'Used daily, not abandoned after launch'
-        },
-        {
-          kpi: 'AI running cost',
-          result: 'Engineered and controlled',
-          whyItMatters: 'Sustainable, not a ballooning liability'
-        },
-        {
-          kpi: 'Output reliability',
-          result: 'Trusted by users',
-          whyItMatters: 'Adopted because it\'s dependable'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The AI Business Case',
@@ -4020,32 +3622,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A company\'s support volume was overwhelming its team, but a previous off-the-shelf chatbot had frustrated customers so badly it was switched off, leaving the team wary of trying again.',
-      solution: 'We built a chatbot grounded in their real support knowledge that accurately resolved common issues, recognized what it couldn\'t handle, and handed those off to human agents gracefully — measured on genuine resolution, not deflection.',
-      metrics: [
-        {
-          kpi: 'Support tickets resolved by bot',
-          result: 'Substantial share, accurately',
-          whyItMatters: 'Real cost reduction, not deflection'
-        },
-        {
-          kpi: 'Customer satisfaction',
-          result: 'Improved vs. prior bot',
-          whyItMatters: 'Customers genuinely helped'
-        },
-        {
-          kpi: 'Human handoff',
-          result: 'Graceful, when needed',
-          whyItMatters: 'No trapped or frustrated customers'
-        },
-        {
-          kpi: 'Team load',
-          result: 'Materially reduced',
-          whyItMatters: 'Agents focus on complex issues'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Chatbot Business Case',
@@ -4241,32 +3817,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A growing company\'s internal systems were connected by brittle, undocumented, insecure APIs that broke constantly, blocked partner integrations, and couldn\'t handle rising load.',
-      solution: 'We re-engineered the API layer with well-designed, versioned, secure, documented APIs, architected for scale, and built a clean public-facing API so partners could integrate.',
-      metrics: [
-        {
-          kpi: 'API stability',
-          result: 'Breaking → stable & versioned',
-          whyItMatters: 'Integrations stopped breaking on change'
-        },
-        {
-          kpi: 'Security posture',
-          result: 'Vulnerable → hardened',
-          whyItMatters: 'Prime attack surface protected'
-        },
-        {
-          kpi: 'Partner integration',
-          result: 'Blocked → enabled',
-          whyItMatters: 'Ecosystem and partnerships unlocked'
-        },
-        {
-          kpi: 'Scale',
-          result: 'Bottleneck → headroom',
-          whyItMatters: 'Supports growth without re-engineering'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The API Business Case',
@@ -4463,32 +4013,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A B2B company\'s site looked dated and converted poorly, but leadership feared — reasonably — that a redesign would lose the search traffic and conversion paths they depended on.',
-      solution: 'We audited what was working, redesigned around conversion data while preserving the converting paths and ranking pages, executed a rigorous SEO migration, and measured before and after.',
-      metrics: [
-        {
-          kpi: 'Conversion rate',
-          result: 'Up materially',
-          whyItMatters: 'More leads from the same traffic'
-        },
-        {
-          kpi: 'Organic traffic',
-          result: 'Preserved through launch',
-          whyItMatters: 'No SEO loss — the common redesign disaster avoided'
-        },
-        {
-          kpi: 'Brand perception',
-          result: 'Dated → credible',
-          whyItMatters: 'Trust that supports conversion'
-        },
-        {
-          kpi: 'Page performance',
-          result: 'Improved',
-          whyItMatters: 'Faster site; better rankings and UX'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Redesign Business Case',
@@ -4699,32 +4223,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'An eCommerce site was loading slowly, failing Core Web Vitals, suffering high mobile bounce, and — unknown to the team — losing conversions and rankings to its speed.',
-      solution: 'We diagnosed the real bottlenecks, engineered Core Web Vitals into the green, optimized images and front-end delivery, improved server response, and cleaned up inefficient code, measuring throughout.',
-      metrics: [
-        {
-          kpi: 'Load time',
-          result: 'Cut by ~60%',
-          whyItMatters: 'Higher conversion; lower bounce'
-        },
-        {
-          kpi: 'Core Web Vitals',
-          result: 'Failing → passing',
-          whyItMatters: 'Ranking benefit and better UX'
-        },
-        {
-          kpi: 'Mobile conversion',
-          result: 'Up materially',
-          whyItMatters: 'Recovered the majority-traffic segment'
-        },
-        {
-          kpi: 'Organic visibility',
-          result: 'Improved',
-          whyItMatters: 'CWV-driven ranking gains'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Speed Business Case',
@@ -4935,32 +4433,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A business relied on its site for leads and sales but had no real maintenance — it had suffered a security scare, occasional unnoticed downtime, and once lost weeks of leads to a silently broken form.',
-      solution: 'We onboarded the site with a security hardening pass, set up uptime and functionality monitoring with alerting, established tested backups, and moved them to proactive SLA-backed care with continuous improvement.',
-      metrics: [
-        {
-          kpi: 'Security incidents',
-          result: 'Scare → none',
-          whyItMatters: 'Breach risk and recovery cost avoided'
-        },
-        {
-          kpi: 'Broken-functionality losses',
-          result: 'Weeks unnoticed → caught in minutes',
-          whyItMatters: 'No more silent lost leads or sales'
-        },
-        {
-          kpi: 'Uptime',
-          result: 'Unmonitored → monitored & high',
-          whyItMatters: 'Reliable revenue-generating asset'
-        },
-        {
-          kpi: 'Site trajectory',
-          result: 'Decaying → improving',
-          whyItMatters: 'Ahead of static competitors'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Maintenance Business Case',
@@ -5171,32 +4643,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A company\'s product had been built across separate front-end, back-end, and infrastructure providers — it lacked architectural coherence, suffered constant integration friction, and every problem triggered finger-pointing between vendors.',
-      solution: 'We took over as one accountable full-stack team, re-architected the layers to fit coherently, eliminated the integration friction, and gave the company a single owner for the entire stack.',
-      metrics: [
-        {
-          kpi: 'Accountability',
-          result: 'Blame triangle → one owner',
-          whyItMatters: 'Problems fixed, not debated'
-        },
-        {
-          kpi: 'Architectural coherence',
-          result: 'Fragmented → coherent',
-          whyItMatters: 'Technical debt and friction reduced'
-        },
-        {
-          kpi: 'Integration overhead',
-          result: 'Constant → eliminated',
-          whyItMatters: 'Time and budget recovered'
-        },
-        {
-          kpi: 'Delivery speed',
-          result: 'Improved',
-          whyItMatters: 'One coordinated team moves faster'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Full-Stack Business Case',

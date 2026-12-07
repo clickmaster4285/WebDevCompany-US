@@ -12,7 +12,6 @@ import { SolutionSection } from "@/components/services/SolutionSection";
 import { CapabilitiesTable } from "@/components/services/CapabilitiesTable";
 import { ComparisonTable } from "@/components/services/ComparisonTable";
 import { ProcessSection } from "@/components/services/ProcessSection";
-import { OutcomeSection } from "@/components/services/OutcomeSection";
 import { BusinessCase } from "@/components/services/BusinessCase";
 import { FAQSection } from "@/components/services/FAQSection";
 import { CTASection } from "@/components/services/CTASection";
@@ -133,12 +132,6 @@ export function ServicePageView({
       />
 
       <ProcessSection heading={service.process.heading} steps={service.process.steps} />
-
-      <OutcomeSection
-        challenge={service.outcome.challenge}
-        solution={service.outcome.solution}
-        metrics={service.outcome.metrics}
-      />
 
       <BusinessCase
         heading={service.businessCase.heading}

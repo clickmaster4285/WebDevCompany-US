@@ -60,15 +60,6 @@ export interface IndustryPage {
       description: string;
     }>;
   };
-  outcome: {
-    challenge: string;
-    solution: string;
-    metrics: Array<{
-      kpi: string;
-      result: string;
-      whyItMatters: string;
-    }>;
-  };
   businessCase: {
     heading: string;
     content: string;
@@ -231,16 +222,6 @@ export const industriesData: Record<string, IndustryPage> = {
         { number: 6, title: 'QA', description: 'Functional, security, accessibility, and integration testing as a gate.' },
         { number: 7, title: 'Launch', description: 'Controlled, securely-configured, monitored deployment.' },
         { number: 8, title: 'Optimization', description: 'Patient-conversion and performance iteration.' }
-      ]
-    },
-    outcome: {
-      challenge: 'A multi-location practice had a dated site with intake forms that raised compliance concerns, no online booking, weak accessibility, and no connection to their practice-management system — patients struggled to book and staff re-entered everything manually.',
-      solution: 'We rebuilt with HIPAA-aligned secure forms, integrated online scheduling tied to their practice system, engineered clear patient-booking journeys, and brought the site to ADA/WCAG standards.',
-      metrics: [
-        { kpi: 'Online appointment bookings', result: 'None → primary channel', whyItMatters: 'More patients booked directly from search' },
-        { kpi: 'Compliance posture', result: 'At-risk → HIPAA-aligned', whyItMatters: 'Exposure reduced; forms handled securely' },
-        { kpi: 'Accessibility', result: 'Non-compliant → WCAG-aligned', whyItMatters: 'Wider reach; legal risk reduced' },
-        { kpi: 'Admin workload', result: 'Manual → integrated', whyItMatters: 'Staff time recovered via system integration' }
       ]
     },
     businessCase: {
@@ -414,16 +395,6 @@ export const industriesData: Record<string, IndustryPage> = {
         { number: 8, title: 'Optimization', description: 'Intake-conversion and search-visibility iteration.' }
       ]
     },
-    outcome: {
-      challenge: 'A multi-practice firm had a dated site that didn\'t reflect their standing, unclear practice-area positioning, and a buried contact form — they were losing high-value prospects to firms with clearer, more credible sites.',
-      solution: 'We rebuilt with an authoritative design, structured practice-area pages that positioned each specialty, prominent and frictionless intake, and compliant presentation of attorney credentials and results.',
-      metrics: [
-        { kpi: 'Intake inquiries', result: 'Up materially', whyItMatters: 'More high-value prospects reaching out' },
-        { kpi: 'Practice-area clarity', result: 'Vague → targeted', whyItMatters: 'Right clients for the right matters' },
-        { kpi: 'Credibility', result: 'Dated → authoritative', whyItMatters: 'Site now matches the firm\'s standing' },
-        { kpi: 'Compliance', result: 'Ad-rule aware', whyItMatters: 'Convert without conduct risk' }
-      ]
-    },
     businessCase: {
       heading: 'The Law Firm Business Case',
       content: 'Law firm web ROI is driven by case economics. Because a single signed case can be worth more than the entire website investment, even a modest improvement in intake conversion can return the project many times over — each additional high-value client is substantial revenue. Clearer practice-area positioning attracts better-matched, higher-value matters. And a credible, authoritative presence wins the trust-driven decisions that legal clients make.',
@@ -593,16 +564,6 @@ export const industriesData: Record<string, IndustryPage> = {
         { number: 6, title: 'QA', description: 'Functional, search, performance, and integration testing as a gate.' },
         { number: 7, title: 'Launch', description: 'Controlled, monitored deployment.' },
         { number: 8, title: 'Optimization', description: 'Lead-conversion and search-performance iteration.' }
-      ]
-    },
-    outcome: {
-      challenge: 'A brokerage had a site with slow, poorly displayed listings, clunky search, weak lead capture, and no CRM connection — high-intent visitors browsed and left, and the few leads captured went cold before follow-up.',
-      solution: 'We rebuilt with fast, accurate IDX/MLS integration, a performant property search, prominent lead capture including saved searches, and instant CRM routing for fast follow-up.',
-      metrics: [
-        { kpi: 'Lead capture rate', result: 'Up substantially', whyItMatters: 'More high-intent visitors entered the pipeline' },
-        { kpi: 'Listing performance', result: 'Slow → fast', whyItMatters: 'Buyers stayed and searched' },
-        { kpi: 'Speed-to-lead', result: 'Cold → instant routing', whyItMatters: 'Faster follow-up; more conversions' },
-        { kpi: 'Search experience', result: 'Clunky → fast/flexible', whyItMatters: 'Matched how buyers actually search' }
       ]
     },
     businessCase: {
@@ -776,16 +737,6 @@ export const industriesData: Record<string, IndustryPage> = {
         { number: 8, title: 'Optimization', description: 'Security, performance, and conversion iteration.' }
       ]
     },
-    outcome: {
-      challenge: 'A fintech startup had a product winning early users but couldn\'t pass the security reviews required to close enterprise and partner deals, and its compliance posture was a liability as it scaled into regulated territory.',
-      solution: 'We re-engineered the platform to financial-grade security, built to the compliance frameworks its market required, and hardened data handling and audit posture so it could pass partner and enterprise security review.',
-      metrics: [
-        { kpi: 'Security reviews', result: 'Failing → passing', whyItMatters: 'Enterprise and partner deals unblocked' },
-        { kpi: 'Compliance posture', result: 'At-risk → aligned', whyItMatters: 'Regulatory exposure reduced' },
-        { kpi: 'User trust', result: 'Strengthened', whyItMatters: 'Secure, credible experience for cautious users' },
-        { kpi: 'Scalability', result: 'Production-grade', whyItMatters: 'Handles financial scale reliably' }
-      ]
-    },
     businessCase: {
       heading: 'The Fintech Business Case',
       content: 'Fintech web ROI is dominated by risk and market access. On risk: financial-grade security and compliance reduce exposure to breaches, penalties, and the loss of trust — outcomes that in finance can be existential. On access: passing security review opens the enterprise and partner deals that gate on it, and a trustworthy experience converts cautious financial users who would otherwise walk.',
@@ -955,16 +906,6 @@ export const industriesData: Record<string, IndustryPage> = {
         { number: 6, title: 'QA', description: 'Functional, performance, security, and analytics testing as a gate.' },
         { number: 7, title: 'Launch', description: 'Instrumented launch with funnel and activation tracking.' },
         { number: 8, title: 'Optimization', description: 'Signup, activation, and retention iteration.' }
-      ]
-    },
-    outcome: {
-      challenge: 'A B2B SaaS company had a marketing site converting trials poorly and a product whose confusing onboarding meant most trials never activated — growth was leaking at both the top of the funnel and the activation step.',
-      solution: 'We rebuilt the marketing site around clear value and obvious trial paths, redesigned product onboarding to reach value fast, and instrumented the full funnel so signup, activation, and retention became measurable and optimizable.',
-      metrics: [
-        { kpi: 'Trial signup conversion', result: 'Up materially', whyItMatters: 'More signups from the same traffic' },
-        { kpi: 'Trial activation rate', result: 'Up notably', whyItMatters: 'More trials reaching value and converting' },
-        { kpi: 'Retention', result: 'Improved', whyItMatters: 'Better unit economics' },
-        { kpi: 'Funnel visibility', result: 'Guessed → measured', whyItMatters: 'Growth decisions driven by data' }
       ]
     },
     businessCase: {
@@ -1138,16 +1079,6 @@ export const industriesData: Record<string, IndustryPage> = {
         { number: 8, title: 'Optimization', description: 'Lead-generation and product-search iteration.' }
       ]
     },
-    outcome: {
-      challenge: 'A manufacturer had a brochure site with thin product information, no support for its distributor model, weak search, and no clear inquiry path — technical buyers couldn\'t evaluate products online and qualified leads went to competitors.',
-      solution: 'We rebuilt with a structured product catalog including specifications and search, support for the distributor model, prominent quote-request and inquiry paths, and integration with their ERP and CRM.',
-      metrics: [
-        { kpi: 'Qualified lead volume', result: 'Up materially', whyItMatters: 'Buyer research now converts to inquiries' },
-        { kpi: 'Product evaluation', result: 'Thin → complete', whyItMatters: 'Technical buyers can self-qualify' },
-        { kpi: 'Distributor model', result: 'Unsupported → built in', whyItMatters: 'Purchasing path matches reality' },
-        { kpi: 'System integration', result: 'Manual → connected', whyItMatters: 'Product data and leads flow automatically' }
-      ]
-    },
     businessCase: {
       heading: 'The Manufacturing Business Case',
       content: 'Manufacturing web ROI is driven by qualified-pipeline value. Because industrial deals are high-value and buyers self-educate before contacting sales, a site that presents products well and captures inquiries turns previously-lost research into qualified leads — and even a modest gain in qualified pipeline can represent substantial revenue given deal sizes.',
@@ -1317,16 +1248,6 @@ export const industriesData: Record<string, IndustryPage> = {
         { number: 6, title: 'QA', description: 'Functional, payment, performance, and device testing as a gate.' },
         { number: 7, title: 'Launch', description: 'Controlled cutover with redirects and monitoring — no traffic loss.' },
         { number: 8, title: 'Optimization', description: 'Conversion and retention iteration.' }
-      ]
-    },
-    outcome: {
-      challenge: 'A consumer brand had a store that converted below category benchmark and felt generic and off-brand — it was losing sales at checkout and failing to build the loyalty that would reduce its heavy re-acquisition spend.',
-      solution: 'We rebuilt for conversion (fast, leak-free checkout, selling product pages, strong mobile) and for brand (a distinctive, on-brand experience), and added post-purchase engagement to drive repeat purchasing.',
-      metrics: [
-        { kpi: 'Conversion rate', result: 'Below → above benchmark', whyItMatters: 'More revenue from the same traffic' },
-        { kpi: 'Brand experience', result: 'Generic → distinctive', whyItMatters: 'Loyalty and pricing power' },
-        { kpi: 'Repeat purchase rate', result: 'Up notably', whyItMatters: 'Lower re-acquisition cost; protected margin' },
-        { kpi: 'Mobile conversion', result: 'Up substantially', whyItMatters: 'Captured mobile-majority traffic' }
       ]
     },
     businessCase: {
@@ -1500,16 +1421,6 @@ export const industriesData: Record<string, IndustryPage> = {
         { number: 8, title: 'Optimization', description: 'Direct-booking conversion iteration.' }
       ]
     },
-    outcome: {
-      challenge: 'A hotel was routing most reservations through commissioned third-party platforms because its own booking experience was slow, broke on mobile, and gave guests no reason to book direct — paying heavy commissions on bookings it could have captured itself.',
-      solution: 'We rebuilt with a fast, mobile-first booking experience integrated with their reservation and property-management systems, plus incentives and messaging giving guests clear reasons to book direct.',
-      metrics: [
-        { kpi: 'Direct booking share', result: 'Up materially', whyItMatters: 'Revenue shifted from commissions to direct margin' },
-        { kpi: 'Mobile booking conversion', result: 'Up substantially', whyItMatters: 'Captured mobile-majority booking traffic' },
-        { kpi: 'Commission costs', result: 'Reduced', whyItMatters: 'Recurring tax cut; margin recovered' },
-        { kpi: 'Booking experience', result: 'Clunky → seamless', whyItMatters: 'Direct booking as easy as third-party' }
-      ]
-    },
     businessCase: {
       heading: 'The Hospitality Business Case',
       content: 'Hospitality web ROI is unusually clean because the commission math is explicit. Every booking shifted from a commissioned third-party platform to your own site keeps the commission you would have paid — so a meaningful increase in direct-booking share recovers a recurring cost that often dwarfs the website investment within the first year.',
@@ -1679,16 +1590,6 @@ export const industriesData: Record<string, IndustryPage> = {
         { number: 6, title: 'QA', description: 'Functional, accessibility, performance, and integration testing as a gate.' },
         { number: 7, title: 'Launch', description: 'Controlled, monitored deployment.' },
         { number: 8, title: 'Optimization', description: 'Enrollment-conversion and accessibility iteration.' }
-      ]
-    },
-    outcome: {
-      challenge: 'An institution had a site where program information was hard to find, the application path was buried, accessibility was non-compliant (creating real legal exposure), and nothing connected to its student-information system.',
-      solution: 'We rebuilt with clear program presentation and a frictionless application path, brought the site to ADA/WCAG/508 standards, and integrated with their student-information system so applications flowed automatically.',
-      metrics: [
-        { kpi: 'Completed applications', result: 'Up materially', whyItMatters: 'More prospects converted to applicants' },
-        { kpi: 'Accessibility', result: 'Non-compliant → standards-met', whyItMatters: 'Legal exposure removed; inclusive access' },
-        { kpi: 'Program findability', result: 'Buried → clear', whyItMatters: 'Prospects find and choose programs' },
-        { kpi: 'System integration', result: 'Manual → connected', whyItMatters: 'Staff time recovered' }
       ]
     },
     businessCase: {
@@ -1862,16 +1763,6 @@ export const industriesData: Record<string, IndustryPage> = {
         { number: 8, title: 'Optimization', description: 'Booking-conversion and local-visibility iteration.' }
       ]
     },
-    outcome: {
-      challenge: 'A practice had a dated site, weak local search presence, no online booking, and patient forms that raised HIPAA questions — prospective patients either didn\'t find the practice or called competitors who were easier to book.',
-      solution: 'We rebuilt with a modern, trust-building design, structured it for strong local search, added easy online booking, and handled patient forms in a HIPAA-aware way.',
-      metrics: [
-        { kpi: 'New-patient bookings', result: 'Up materially', whyItMatters: 'More local searchers became patients' },
-        { kpi: 'Local visibility', result: 'Weak → strong', whyItMatters: 'Appears when nearby patients search' },
-        { kpi: 'Online booking', result: 'None → primary path', whyItMatters: 'Ready patients book instead of leaving' },
-        { kpi: 'Patient forms', result: 'At-risk → HIPAA-aware', whyItMatters: 'Patient info handled responsibly' }
-      ]
-    },
     businessCase: {
       heading: 'The Dental Business Case',
       content: 'Dental web ROI is driven by patient lifetime value. Because a new patient represents years of recurring revenue — cleanings, treatments, and often a whole family — acquiring a steady additional flow of new patients returns the website investment many times over.',
@@ -2043,16 +1934,6 @@ export const industriesData: Record<string, IndustryPage> = {
         { number: 8, title: 'Optimization', description: 'Lead-conversion and local-visibility iteration.' }
       ]
     },
-    outcome: {
-      challenge: 'A contractor had a dated site with a thin portfolio, weak local search presence, and a buried contact form — prospects couldn\'t see the quality of the work or easily inquire, and high-value leads went to better-presented competitors.',
-      solution: 'We rebuilt with a strong visual project portfolio, a credible professional design, structure for local project-type search, and prominent quote-request and inquiry paths.',
-      metrics: [
-        { kpi: 'Qualified project leads', result: 'Up materially', whyItMatters: 'More serious inquiries from local search' },
-        { kpi: 'Portfolio presentation', result: 'Thin → strong', whyItMatters: 'Prospects can judge quality and trust' },
-        { kpi: 'Local visibility', result: 'Weak → strong', whyItMatters: 'Found for local project searches' },
-        { kpi: 'Inquiry path', result: 'Buried → prominent', whyItMatters: 'Serious prospects convert' }
-      ]
-    },
     businessCase: {
       heading: 'The Construction Business Case',
       content: 'Construction web ROI is driven by project value. Because a single construction or contracting project can be worth more than the entire website, even a modest increase in qualified leads returns the investment many times over — each additional won project is substantial revenue.',
@@ -2222,16 +2103,6 @@ export const industriesData: Record<string, IndustryPage> = {
         { number: 6, title: 'QA', description: 'Functional, donation, accessibility, and device testing as a gate.' },
         { number: 7, title: 'Launch', description: 'Controlled, monitored deployment.' },
         { number: 8, title: 'Optimization', description: 'Donation-conversion and engagement iteration.' }
-      ]
-    },
-    outcome: {
-      challenge: 'A nonprofit had a site with a slow, multi-step donation flow, a weak mission story, and no path to recurring giving — donors who arrived ready to give dropped off, and one-time donors never became recurring supporters.',
-      solution: 'We rebuilt with a fast, seamless donation flow integrated with their giving platform, compelling mission and impact storytelling, and clear paths to recurring giving and involvement — all within their budget and manageable by their small team.',
-      metrics: [
-        { kpi: 'Donation conversion', result: 'Up materially', whyItMatters: 'More gifts completed; more mission funding' },
-        { kpi: 'Recurring supporters', result: 'Up notably', whyItMatters: 'One-time donors became committed givers' },
-        { kpi: 'Mission story', result: 'Weak → compelling', whyItMatters: 'Stronger emotional connection and giving' },
-        { kpi: 'Team manageability', result: 'Built to run', whyItMatters: 'Small team maintains it sustainably' }
       ]
     },
     businessCase: {
