@@ -154,9 +154,9 @@ const whyContactUs = [
   },
   {
     icon: Zap,
-    title: "Fast Turnaround",
+    title: "Direct Contact",
     description:
-      "We respond within 24 hours and can often schedule calls the same day. No long waiting periods.",
+      "Call our US, UK or Pakistan line directly, or send the form and we'll get back to you as soon as possible.",
   },
   {
     icon: Users,
@@ -445,7 +445,7 @@ export default function ContactPage() {
             animate="visible"
           >
             <p className="text-lg md:text-xl text-ink-soft leading-relaxed max-w-3xl mx-auto font-light">
-              Ready to transform your business? Share your details, we&apos;ll respond within one business day with a personalized roadmap.
+              Ready to transform your business? Share your details, we&apos;ll get back to you as soon as possible with a personalized roadmap.
             </p>
           </motion.div>
         </div>
@@ -510,7 +510,7 @@ export default function ContactPage() {
                 </h2>
                 <p className="text-ink-mute text-sm">
                   Fill out the form below and we&apos;ll get back to you
-                  within 24 hours.
+                  as soon as possible.
                 </p>
               </div>
 
