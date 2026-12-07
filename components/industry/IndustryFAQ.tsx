@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown, HelpCircle } from "lucide-react";
+import { FaqPanel } from "@/components/ui/faq-panel";
 
 interface IndustryFAQProps {
   faqs: Array<{
@@ -50,6 +51,7 @@ export function IndustryFAQ({ faqs }: IndustryFAQProps) {
                   onClick={() => toggleIndex(index)}
                   className="group flex min-h-11 w-full items-center justify-between p-5 text-left transition-colors duration-200 hover:bg-surface-1/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/30 md:p-6"
                   aria-expanded={isOpen}
+                  aria-controls={`industry-faq-answer-${index}`}
                 >
                   <span className="flex items-center gap-3 pr-4 text-sm font-medium text-ink md:text-base">
                     <HelpCircle className="h-5 w-5 shrink-0 text-purple-400/60 transition-colors group-hover:text-purple-400" />
@@ -62,25 +64,15 @@ export function IndustryFAQ({ faqs }: IndustryFAQProps) {
                   />
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.215, 0.61, 0.355, 1] as const }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-5 pb-5 pt-0 md:px-6 md:pb-6">
-                        <div className="border-l-2 border-purple-500/20 pl-8">
-                          <p className="text-sm leading-relaxed text-ink-soft md:text-base">
-                            {faq.answer}
-                          </p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <FaqPanel open={isOpen} id={`industry-faq-answer-${index}`}>
+                  <div className="px-5 pb-5 pt-0 md:px-6 md:pb-6">
+                    <div className="border-l-2 border-purple-500/20 pl-8">
+                      <p className="text-sm leading-relaxed text-ink-soft md:text-base">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  </div>
+                </FaqPanel>
               </motion.div>
             );
           })}

@@ -3,9 +3,10 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown, MessageCircleQuestion } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FaqPanel } from "@/components/ui/faq-panel";
 
 interface CostFAQ {
   question: string;
@@ -107,22 +108,11 @@ export function CostFAQ({ heading, faqs, className }: CostFAQProps) {
                   />
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`faq-answer-${index}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: easeOutExpo }}
-                      className="overflow-hidden"
-                    >
-                      <div className="border-t border-border px-6 pb-6 pt-4 text-sm leading-7 text-ink-soft md:px-7 md:text-base">
-                        {faq.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <FaqPanel open={isOpen} id={`faq-answer-${index}`}>
+                  <div className="border-t border-border px-6 pb-6 pt-4 text-sm leading-7 text-ink-soft md:px-7 md:text-base">
+                    {faq.answer}
+                  </div>
+                </FaqPanel>
               </motion.div>
             );
           })}
