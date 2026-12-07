@@ -7,6 +7,8 @@ import { ArrowRight, DollarSign, Clock } from "lucide-react";
 import type { Metadata } from "next";
 import { getMetadata } from "@/lib/metadata";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { hubPageJsonLd } from "@/lib/schema/hubSchema";
 
 const baseMetadata: Metadata = getMetadata({
   title: "Web Development Cost Guides",
@@ -21,6 +23,14 @@ export default function CostsPage() {
 
   return (
     <div className="relative overflow-hidden">
+      <JsonLd
+        data={hubPageJsonLd({
+          name: "Cost Guides",
+          path: "/costs",
+          description: String(baseMetadata.description ?? ""),
+          items: costs.map((cost) => ({ name: cost.title, path: `/costs/${cost.slug}` })),
+        })}
+      />
       <style>{`
         @keyframes fade-in-up {
           from { opacity: 0; transform: translateY(20px); }

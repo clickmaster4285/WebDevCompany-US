@@ -4,6 +4,8 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { getMetadata } from "@/lib/metadata";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { hubPageJsonLd } from "@/lib/schema/hubSchema";
 
 const baseMetadata: Metadata = getMetadata({
   title: "Privacy Policy for Our Website & Services",
@@ -15,6 +17,14 @@ const baseMetadata: Metadata = getMetadata({
 export default function PrivacyPage() {
   return (
     <div className="flex min-h-screen flex-col">
+      <JsonLd
+        data={hubPageJsonLd({
+          type: "WebPage",
+          name: "Privacy Policy",
+          path: "/privacy",
+          description: String(baseMetadata.description ?? ""),
+        })}
+      />
       <Nav />
       <main className="grow">
         <article className="layout-container max-w-3xl px-4 py-16 sm:px-6 md:px-10">

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { getMetadata } from "@/lib/metadata";
 import { ComparePage } from "@/components/compare/ComparePage";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { comparisons } from "@/data/comparisons";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { hubPageJsonLd } from "@/lib/schema/hubSchema";
 
 const baseMetadata: Metadata = getMetadata({
   title: "Web Platform & Technology Comparisons",
@@ -10,7 +13,19 @@ const baseMetadata: Metadata = getMetadata({
 });
 
 export default function Page() {
-  return <ComparePage />;
+  return (
+    <>
+      <JsonLd
+        data={hubPageJsonLd({
+          name: "Comparisons",
+          path: "/compare",
+          description: String(baseMetadata.description ?? ""),
+          items: comparisons.map((c) => ({ name: c.title, path: `/compare/${c.slug}` })),
+        })}
+      />
+      <ComparePage />
+    </>
+  );
 }
 
 // Edited-page SEO from the ERP (Part B), applied on the server.
