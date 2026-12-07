@@ -3,10 +3,12 @@
 import { useRef, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-import AiVideo from "@/public/assets/ai.mp4";
-import WebDesign from "@/public/assets/web-design.mp4";
-import WebDev from "@/public/assets/web-dev.mp4";
-import Security from "@/public/assets/security.mp4";
+// Muted background loops: the .opt encodes are the same 720p clips at ~0.9 Mbps
+// with the unused audio track removed (about a third of the original size).
+import AiVideo from "@/public/assets/ai.opt.mp4";
+import WebDesign from "@/public/assets/web-design.opt.mp4";
+import WebDev from "@/public/assets/web-dev.opt.mp4";
+import Security from "@/public/assets/security.opt.mp4";
 
 // Dark poster base64 — lightweight SVG that matches the site bg
 const POSTER_BASE64 =
