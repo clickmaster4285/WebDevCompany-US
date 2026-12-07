@@ -329,10 +329,13 @@ export function Dropdown({
         {trigger}
       </div>
 
-      {/* Dropdown menu */}
-      {isOpen && (
-        <div 
-          className={`absolute left-1/2 top-full mt-4 ${width} -translate-x-1/2 rounded-2xl border border-slate-200 bg-white shadow-2xl`}
+      {/* Dropdown menu: always in the HTML so crawlers see every menu link;
+          hidden (and inert) while closed. */}
+      <div
+          className={`absolute left-1/2 top-full mt-4 ${width} -translate-x-1/2 rounded-2xl border border-slate-200 bg-white shadow-2xl ${
+            isOpen ? "" : "invisible pointer-events-none opacity-0"
+          }`}
+          inert={!isOpen}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
@@ -398,12 +401,18 @@ export function Dropdown({
                 )}
               </div>
 
-              {/* Conditionally render cards or links */}
-              {variant === "cards" ? renderCards(activeSection) : renderLinks(activeSection)}
+              {/* Every section is rendered; only the active one is shown. */}
+              {sections.map((section) => (
+                <div
+                  key={section.title}
+                  className={section.title === activeSection.title ? undefined : "hidden"}
+                >
+                  {variant === "cards" ? renderCards(section) : renderLinks(section)}
+                </div>
+              ))}
             </div>
           </div>
         </div>
-      )}
     </div>
   );
 }
