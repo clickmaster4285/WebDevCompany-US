@@ -6,7 +6,7 @@ import { getMetadata } from "@/lib/metadata";
 import { withEditedSeo } from "@/lib/cms/metadata";
 
 const baseMetadata: Metadata = getMetadata({
-  title: "Privacy Policy",
+  title: "Privacy Policy for Our Website & Services",
   description:
     "How Clickmasters Web Development Company handles contact details and analytics data submitted through this website.",
   slug: "privacy",

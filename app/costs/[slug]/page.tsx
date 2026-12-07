@@ -43,7 +43,7 @@ async function baseGenerateMetadata({
   }
 
   return getMetadata({
-    title: page.title,
+    title: page.metaTitle ?? page.title,
     description: page.metaDescription,
     slug: `costs/${page.slug}`,
   });

@@ -719,7 +719,7 @@ export const technologies: TechnologySummary[] = [
       uniquePositioning: "We build with MERN for cohesive, full-JavaScript applications engineered for scale — leveraging the stack's cohesion with senior full-stack judgment.",
       completePageCopy: {
         aboveTheFold: {
-          headline: "MERN Stack Development: Cohesive Full-JavaScript Applications Built to Scale",
+          headline: "MERN Stack Development: Full-JavaScript Applications Built to Scale",
           subheadline: "MERN (MongoDB, Express, React, Node.js) provides a complete JavaScript stack from database to interface — enabling cohesive full-stack development with consistent language and ecosystem. We engineer MERN applications for cohesion, scale, and maintainability, not just because it's trendy.",
           credibilityBar: "Full-JavaScript stack · Cohesive architecture · Scalable ecosystem · Senior full-stack · You own the code",
           primaryCTA: "Book a MERN stack consultation",

@@ -4,7 +4,7 @@ import { ComparePage } from "@/components/compare/ComparePage";
 import { withEditedSeo } from "@/lib/cms/metadata";
 
 const baseMetadata: Metadata = getMetadata({
-  title: "Comparisons",
+  title: "Web Platform & Technology Comparisons",
   description: "Side-by-side comparisons of web technologies, platforms, and development approaches to help you make informed decisions.",
   slug: "compare",
 });

@@ -2499,7 +2499,7 @@ export const serviceData: Record<string, ServicePageData> = {
     uniquePositioning: 'High-volume Shopify Plus builds have less room for error; a checkout bug during a major sale event costs real revenue. We bring enterprise-level testing discipline to every Plus project, so your store holds up under pressure.',
     
     hero: {
-      heading: 'Shopify Plus Development for Brands That Have Outgrown Standard Shopify',
+      heading: 'Shopify Plus Development for Brands That Outgrew Standard Shopify',
       subheading: 'Shopify Plus earns its premium when you need control standard Shopify won\'t give you — a customizable checkout, real B2B, scripting, and automation at volume. We build Plus stores around those capabilities, engineered for the conversion and operational gains that justify the spend.',
       credibilityBar: [
         'Checkout & Functions customization',

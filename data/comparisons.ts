@@ -2025,7 +2025,7 @@ export const comparisons = [
     completePageCopy: {
       aboveTheFold: {
         headline:
-          "WordPress vs Webflow vs Shopify: Which Platform Is Right for Your Business?",
+          "WordPress vs Webflow vs Shopify: Which Platform Fits Your Business?",
         subheadline:
           "Three of the most popular platforms, three different sweet spots. Here's an honest three-way comparison from a team that builds on all of them — with a clear verdict that routes you to the right one for content, design, or commerce.",
         credibilityBar:

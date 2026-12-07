@@ -1011,7 +1011,7 @@ export const industriesData: Record<string, IndustryPage> = {
     searchIntent: 'Commercial / industry — evaluating a partner who understands industrial B2B and complex products.',
     uniquePositioning: 'We build manufacturing and industrial web platforms that turn complex products and long B2B sales cycles into qualified leads — with the product-catalog depth, distributor logic, and lead generation that industrial buyers and sales teams actually need.',
     hero: {
-      heading: 'Manufacturing Web Development That Generates Qualified Industrial Leads',
+      heading: 'Manufacturing Web Development That Generates Industrial Leads',
       subheading: 'Industrial buyers research online long before they talk to sales — and most manufacturer websites fail them with thin product information and no clear path to inquire. We build platforms that present complex products well, support distributor and B2B models, and turn that early research into qualified leads.',
       credibilityBar: [
         'Complex product catalogs',

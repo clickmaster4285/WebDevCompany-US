@@ -5,7 +5,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = getMetadata({
-  title: "Case Studies",
+  title: "Web Development Case Studies",
   description: "Read published web development case studies across SaaS, eCommerce, and enterprise projects.",
   slug: "case-studies",
 });

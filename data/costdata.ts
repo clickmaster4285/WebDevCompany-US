@@ -27,6 +27,8 @@ export interface CostFAQ {
 export interface CostPageData {
   slug: string;
   title: string;
+  /** Optional <title> text when the on-page title is too short for search results. */
+  metaTitle?: string;
   metaDescription: string;
   description: string;
   priceRange: string;
@@ -208,6 +210,7 @@ export const costData: Record<string, CostPageData> = {
   "website-cost": {
     slug: "website-cost",
     title: "Website Cost",
+    metaTitle: "How Much Does a Website Cost?",
     metaDescription: "How much does a website cost? Complete guide from DIY builders to custom agency sites with real numbers and honest fit guidance.",
     description: "It's the most-asked question in web development, and most answers are useless. Here's the full honest spectrum — from DIY builders to custom agency builds — with real numbers, what each level gets you, and how to find where your business actually fits.",
     priceRange: "$0 – $250,000+",

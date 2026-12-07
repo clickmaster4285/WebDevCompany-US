@@ -40,7 +40,9 @@ async function baseGenerateMetadata({
   }
 
   return getMetadata({
-    title: study.title,
+    // "<Project> — <client>": the project name alone fits the 60-char title
+    // limit; the client detail stays in the on-page H1.
+    title: study.title.split(" — ")[0],
     description: study.description,
     slug: `case-studies/${study.slug}`,
   });

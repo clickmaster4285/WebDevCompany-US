@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { withEditedSeo } from "@/lib/cms/metadata";
 
 const baseMetadata: Metadata = getMetadata({
-  title: "Contact Us",
+  title: "Contact Our Web Development Team",
   description: "Get in touch with our team — request a free consultation, ask about pricing, or start your next web development project.",
   slug: "contact",
 });

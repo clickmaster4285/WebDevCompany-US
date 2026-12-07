@@ -7,7 +7,7 @@ export const caseStudies = [
     icon: "🏗️",
     category: "PropTech",
     location: "UK",
-    title: "PropTech Build-to-Rent Portfolio Management Platform — UK Institutional Landlord",
+    title: "PropTech Build-to-Rent Portfolio Platform — UK Institutional Landlord",
     description: "A UK institutional landlord managing 4,200 build-to-rent units across 18 developments wanted a unified portfolio management system.",
     techStack: ["React", "Node.js/Fastify", "PostgreSQL", "DocuSign", "Ofgem DCC API", "Vaillant API", "Homes England API", "AWS eu-west-2"],
     
@@ -168,7 +168,7 @@ export const caseStudies = [
     icon: "🏛️",
     category: "GovTech",
     location: "UK",
-    title: "GovTech Local Authority Housing Allocations Platform — UK District Council",
+    title: "GovTech Housing Allocations Platform — UK District Council",
     description: "A UK District Council managing 4,800 properties (council and housing association) with 3,400 applicants on the housing register.",
     techStack: ["React", "GOV.UK Design System", "Node.js/Fastify", "PostgreSQL"],
     
