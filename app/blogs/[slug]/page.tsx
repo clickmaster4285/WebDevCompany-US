@@ -5,6 +5,7 @@ import { blogs } from "@/data/blogs";
 import { getMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RelatedPages } from "@/components/seo/RelatedPages";
+import { relatedBlogLinks } from "@/lib/related";
 import { absoluteUrl, breadcrumbJsonLd, clampDescription, SITE_URL } from "@/lib/seo";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -672,20 +673,13 @@ export default async function BlogDetailPage({ params }: PageProps) {
     listIndex >= 0 ? afterFirstBlock.slice(0, listIndex + 1) : afterFirstBlock;
   const afterMidCta = listIndex >= 0 ? afterFirstBlock.slice(listIndex + 1) : [];
 
-  const others = blogs.filter((item) => item.slug !== blog.slug);
-  const byNewest = (a: { date?: string }, b: { date?: string }) =>
-    (b.date ?? "").localeCompare(a.date ?? "");
   const otherPosts = [
     
     // Newest ERP-published posts first, so new articles get internal links.
     ...(await erpPostLinks(blog.slug)).slice(0, 2),
-    // Then code posts: same category first, newest first.
-    ...[
-      ...others.filter((item) => item.category === blog.category).sort(byNewest),
-      ...others.filter((item) => item.category !== blog.category).sort(byNewest),
-    ]
-      .slice(0, 3)
-      .map((item) => ({ href: `/blogs/${item.slug}`, label: item.title })),
+    // Then code posts: same category first, then topic and list proximity
+    // (newest-first meant older posts were never linked from other posts).
+    ...relatedBlogLinks(blog.slug),
   ];
 
   return (
