@@ -60,7 +60,7 @@ export const FAQ: React.FC<FAQProps> = ({ items, city }) => {
     >
       <SectionHeader
         title={`Common Questions: Web Development in ${city}`}
-        subtitle="Objection Handling + AEO"
+        subtitle="Straight answers to the questions buyers ask most."
       />
 
       <div className="space-y-4 mt-8">

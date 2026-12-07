@@ -46,7 +46,7 @@ export const ProcessSteps: React.FC<ProcessStepsProps> = ({ steps, city }) => {
                 <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-violet/10 group-hover:bg-violet/20 transition-colors text-violet font-bold text-sm">
                   {step.number}
                 </span>
-                <h4 className="font-semibold text-ink">{step.title}</h4>
+                <h3 className="font-semibold text-ink">{step.title}</h3>
               </div>
               <p className="text-sm text-ink-soft leading-relaxed">{step.description}</p>
             </div>

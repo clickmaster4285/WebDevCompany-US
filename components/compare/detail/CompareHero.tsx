@@ -72,9 +72,9 @@ export function CompareHero({ comparison }: CompareHeroProps) {
                   <p className="text-xs font-black uppercase tracking-[0.22em] text-slate-400">
                     Option A
                   </p>
-                  <h2 className="mt-3 text-4xl font-black tracking-[-0.05em]">
+                  <p className="mt-3 text-4xl font-black tracking-[-0.05em]">
                     {leftOption}
-                  </h2>
+                  </p>
                 </div>
 
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-violet text-sm font-black text-white shadow-xl shadow-violet/25">
@@ -85,9 +85,9 @@ export function CompareHero({ comparison }: CompareHeroProps) {
                   <p className="text-xs font-black uppercase tracking-[0.22em] text-slate-400">
                     Option B
                   </p>
-                  <h2 className="mt-3 text-4xl font-black tracking-[-0.05em]">
+                  <p className="mt-3 text-4xl font-black tracking-[-0.05em]">
                     {rightOption}
-                  </h2>
+                  </p>
                 </div>
               </div>
 

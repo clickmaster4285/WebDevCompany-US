@@ -146,9 +146,9 @@ export function Dropdown({
             </div>
 
             <div className="p-4">
-              <h4 className="line-clamp-2 text-sm font-bold text-slate-900">
+              <p className="line-clamp-2 text-sm font-bold text-slate-900">
                 {item.label}
-              </h4>
+              </p>
 
               {item.description && (
                 <p className="mt-1 text-xs text-slate-500 line-clamp-1">
@@ -343,9 +343,9 @@ export function Dropdown({
             {/* Left sidebar - Categories (hidden when showSidebar is false) */}
             {showSidebar && (
               <div className={`${getSidebarWidth()} bg-slate-100 p-5`}>
-                <h3 className="text-lg font-bold text-slate-950">
+                <p className="text-lg font-bold text-slate-950">
                   {sections[0]?.title?.split(" ")[0] || "Menu"}
-                </h3>
+                </p>
 
                 <div className="mt-4 space-y-2">
                   {sections.map((section) => {
@@ -379,9 +379,9 @@ export function Dropdown({
             <div className={`p-5 ${!showSidebar ? "w-full" : ""}`}>
               <div className="mb-4 flex items-center justify-between">
                 <div>
-                  <h3 className="text-2xl font-bold text-violet">
+                  <p className="text-2xl font-bold text-violet">
                     {activeSection.title}
-                  </h3>
+                  </p>
                   {activeSection.description && (
                     <p className="mt-1 text-sm text-slate-500">
                       {activeSection.description}

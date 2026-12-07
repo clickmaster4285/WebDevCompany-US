@@ -278,6 +278,7 @@ export default function CaseStudiesPage() {
             )}
           </div>
 
+          <h2 className="sr-only">Published case studies</h2>
           {paginatedStudies.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {paginatedStudies.map((study, index) => (

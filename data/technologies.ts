@@ -1591,7 +1591,7 @@ export const technologies: TechnologySummary[] = [
   {
     id: 121,
     slug: "mern-stack-development-for-saas",
-    title: "MERN Stack Development for SaaS & Technology",
+    title: "MERN Stack Development for SaaS",
     excerpt: "MERN for SaaS: scalable full-stack, real-time features, and unified codebase.",
     category: "Industry-Specific",
     icon: "⚛️",

@@ -33,8 +33,9 @@ async function baseGenerateMetadata({ params }: FAQDetailRouteProps): Promise<Me
   }
 
   return getMetadata({
-    title: faq.page.title,
-    description: faq.aboveTheFold.directAnswer,
+    // Optional per-page overrides keep the <title>/description inside SERP widths.
+    title: ("metaTitle" in faq.page && faq.page.metaTitle) || faq.page.title,
+    description: ("metaDescription" in faq.page && faq.page.metaDescription) || faq.aboveTheFold.directAnswer,
     slug: `faqs/${slug}`,
   });
 }

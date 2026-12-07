@@ -88,12 +88,12 @@ export function HeroSection() {
             </span>
           </h1>
 
-          <h2 className="hero-rise mt-6 text-white/90 text-xl sm:text-2xl md:text-3xl leading-tight font-medium text-left">
+          <p className="hero-rise mt-6 text-white/90 text-xl sm:text-2xl md:text-3xl leading-tight font-medium text-left">
             <span className="text-primary">ClickMasters</span> is a{" "}
             <span className="text-primary/80">web development company in USA</span>{" "}
             helping ambitious brands build websites, web applications, and online
             stores that feel effortless and are built to last.
-          </h2>
+          </p>
 
           <div className="hero-rise mt-10 flex flex-wrap items-center gap-4">
             {/* Start a project button */}
@@ -159,10 +159,10 @@ export function HeroSection() {
         {/* Right Column */}
         <div className="hero-reveal">
           <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md p-6 md:p-8">
-            <h3 className="text-lg sm:text-xl font-medium text-white">
+            <p className="text-lg sm:text-xl font-medium text-white">
               Ready to create something{" "}
               <span className="text-primary">unforgettable</span>?
-            </h3>
+            </p>
             <form
               className="mt-6 space-y-4"
               onSubmit={(e) => e.preventDefault()}

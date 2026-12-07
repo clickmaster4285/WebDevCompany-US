@@ -33,7 +33,7 @@ export const blogs = [
       },
       {
         type: "heading",
-        text: "Why Most 'Best Agency' Lists Are Useless — and How to Shortlist Properly",
+        text: "Why Most 'Best Agency' Lists Fail — and How to Shortlist Properly",
       },
       {
         type: "paragraph",

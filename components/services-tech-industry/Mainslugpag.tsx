@@ -16,6 +16,11 @@ interface Props {
 }
 
 export default function IndustryPageTemplate({ data }: Props) {
+  // "Web Application Development for Fintech & Financial Services" ->
+  // "Web Application Development for Fintech": keeps section headings unique
+  // per page and under 70 characters.
+  const [service, sector = ""] = data.title.split(" for ");
+  const shortTitle = sector ? `${service} for ${sector.split(" & ")[0]}` : data.title;
   return (
     <div className="bg-white text-gray-900">
       {/* 1. Hero Section */}
@@ -26,8 +31,8 @@ export default function IndustryPageTemplate({ data }: Props) {
       
       <section className="layout-container px-4 sm:px-6 md:px-18 py-6 sm:py-8 md:py-10 space-y-10 sm:space-y-16 md:space-y-20 lg:space-y-24">
         <FeaturedAnswer text={data.featuredAnswer} />
-        <WhySector items={data.whySector} />
-        <HowWeBuild text={data.howWeBuild} />
+        <WhySector items={data.whySector} heading={`${shortTitle}: The Sector Reality`} />
+        <HowWeBuild text={data.howWeBuild} heading={`How We Approach ${shortTitle}`} />
         
         <WhatIncludes items={data.whatIncludes} />
         <WhyChooseUs items={data.whyChooseUs} />

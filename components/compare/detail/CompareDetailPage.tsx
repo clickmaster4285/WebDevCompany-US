@@ -38,11 +38,13 @@ export function CompareDetailPage({
 
       <ExpertVerdict
         content={page.featuredAnswerBlock?.content}
+        topic={comparison.title}
       />
 
       <DecisionSnapshot
         leftOption={leftOption}
         rightOption={rightOption}
+        topic={comparison.title}
       />
 
       <section className="layout-container px-18 py-10 sm:py-12">

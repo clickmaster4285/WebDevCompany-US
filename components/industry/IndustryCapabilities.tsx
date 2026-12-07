@@ -109,7 +109,7 @@ export function IndustryCapabilities({ data }: IndustryCapabilitiesProps) {
             >
               <div className="mb-2 flex items-center gap-2">
                 <Zap className="h-4 w-4 text-violet" />
-                <h4 className="text-sm font-semibold text-ink">{item.service}</h4>
+                <h3 className="text-sm font-semibold text-ink">{item.service}</h3>
               </div>
               <p className="mb-2 text-sm text-ink-soft">{item.whatItIs}</p>
               <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-400">

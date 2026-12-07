@@ -1,11 +1,13 @@
 type DecisionSnapshotProps = {
   leftOption: string;
   rightOption: string;
+  topic?: string;
 };
 
 export function DecisionSnapshot({
   leftOption,
   rightOption,
+  topic,
 }: DecisionSnapshotProps) {
   const cards = [
     {
@@ -44,7 +46,7 @@ export function DecisionSnapshot({
             </p>
 
             <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-slate-950 md:text-4xl">
-              Quick winner by situation
+              {topic ? `Quick winner by situation: ${topic}` : "Quick winner by situation"}
             </h2>
           </div>
 

@@ -486,7 +486,7 @@ export const costData: Record<string, CostPageData> = {
   "ecommerce-website-cost": {
     slug: "ecommerce-website-cost",
     title: "eCommerce Website Cost",
-    metaDescription: "How much does an eCommerce website cost? Complete pricing guide for eCommerce development across Shopify, WooCommerce, Magento, and headless platforms.",
+    metaDescription: "eCommerce website cost guide: pricing for Shopify, WooCommerce, Magento, and headless builds, and what drives each range.",
     description: "From a starter Shopify store to an enterprise headless build, here's the honest cost of eCommerce across platforms — including the platform and transaction fees most guides skip.",
     priceRange: "$15,000 – $250,000+",
     timeline: "8-24 weeks",

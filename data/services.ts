@@ -493,7 +493,7 @@ export const serviceData: Record<string, ServicePageData> = {
     },
     
     comparison: {
-      heading: 'Why Enterprises Choose Us Over a Big-Four Digital Practice or a Body Shop',
+      heading: 'Why Enterprises Choose Us Over a Big-Four Practice or a Body Shop',
       intro: 'At the enterprise level, your alternatives are a large consulting firm\'s digital practice, an offshore body shop scaled to enterprise headcount, or an internal build. Here\'s the honest trade-off.',
       options: [
         {
@@ -723,7 +723,7 @@ export const serviceData: Record<string, ServicePageData> = {
     },
     
     comparison: {
-      heading: 'Why Founders Choose Us Over an Offshore Team, a Dev Shop, or a First Hire',
+      heading: 'Why Founders Choose Us Over an Offshore Team, Dev Shop, or First Hire',
       intro: 'Your options for building the product are an offshore team, a generalist dev shop, a technical co-founder or first hire, or us. The right answer depends on your stage and what\'s at stake.',
       options: [
         {
@@ -2367,7 +2367,7 @@ export const serviceData: Record<string, ServicePageData> = {
     },
     
     comparison: {
-      heading: 'Why Brands Choose Us for Plus Over a Generalist or an Enterprise Platform',
+      heading: 'Why Brands Choose Us for Plus Over a Generalist or Enterprise Platform',
       intro: 'At the Plus level, you\'re weighing a Plus specialist against a generalist agency or a heavier enterprise platform. Here\'s the honest comparison.',
       options: [
         {
@@ -2732,7 +2732,7 @@ export const serviceData: Record<string, ServicePageData> = {
     },
     
     problemSection: {
-      heading: 'When Your Commerce Complexity Outgrows Lighter Platforms — and When It Hasn\'t',
+      heading: 'When Your Commerce Outgrows Lighter Platforms — and When It Hasn\'t',
       content: [
         'Some commerce operations are genuinely too complex for lighter platforms, and forcing them onto one is its own expensive mistake. A catalog of hundreds of thousands of SKUs with complex attributes and relationships. B2B pricing with customer-specific catalogs, tiered pricing, quotes, and approval workflows. Multiple storefronts across brands and regions sharing inventory and logic. When this is your reality, a platform that can\'t handle it means workarounds, manual labor, and lost revenue at scale.',
         'But Magento\'s power is also its cost. It\'s expensive to build, expensive to host, and demands real expertise to run well — a poorly built or under-resourced Magento store is slow, fragile, and a money pit. Many businesses end up on Magento for complexity they don\'t actually have, paying enterprise overhead for capabilities they never use, when Shopify Plus would have served them at a fraction of the total cost.',

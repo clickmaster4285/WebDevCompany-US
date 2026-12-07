@@ -97,9 +97,9 @@ export function CaseStudySidebar({
     >
       <div className="bg-surface-1 rounded-2xl shadow-soft border border-border p-6 lg:p-8 space-y-6">
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-mute">
+          <p className="text-xs font-semibold uppercase tracking-wider text-ink-mute">
             Contents
-          </h3>
+          </p>
         </div>
 
         <nav className="space-y-1">
@@ -137,9 +137,9 @@ export function CaseStudySidebar({
 
       {projectDetails && (
         <div className="bg-surface-1 rounded-2xl shadow-soft border border-border p-6 space-y-4">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-mute">
+          <p className="text-xs font-semibold uppercase tracking-wider text-ink-mute">
             Project Details
-          </h3>
+          </p>
 
           <div className="space-y-3 text-sm">
             {projectDetails.sector && (

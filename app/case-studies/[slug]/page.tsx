@@ -116,11 +116,11 @@ export default async function CaseStudyDetailPage({
           {/* Right: Main Content Column (2/3 width) */}
           <div className="lg:col-span-2 order-1 lg:order-2 space-y-12">
             <div id="overview" className="scroll-mt-24">
-              <CaseStudyOverview description={study.description} />
+              <CaseStudyOverview description={study.description} label={`${study.category} project overview`} />
             </div>
 
             <div id="tech-stack" className="scroll-mt-24">
-              <CaseStudyTechStack techStack={study.techStack} />
+              <CaseStudyTechStack techStack={study.techStack} label={`${study.category} tech stack`} />
             </div>
 
             {study.complianceStandards &&

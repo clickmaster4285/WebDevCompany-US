@@ -143,7 +143,7 @@ export const comparisons = [
               "Choosing the platform that fits your center of gravity pays off in ongoing fit rather than ongoing friction. The right platform lets your main objective — content reach or commerce conversion — run with the grain instead of against it, and avoids the cost and disruption of an eventual replatform when the wrong choice's limits become unbearable. Both platforms are excellent; the ROI is in matching the tool to the job, which is exactly what an unbiased recommendation from a builder of both delivers.\n\nWe frame the decision around your primary objective and its economics — content-driven growth or commerce revenue — so the platform choice serves the metric that matters, not a generic 'which is better' verdict.",
           },
           {
-            heading: "Common Questions: WordPress vs Shopify (Objection Handling + AEO)",
+            heading: "Common Questions: WordPress vs Shopify",
             faqs: [
               {
                 question: "Q. Is WordPress or Shopify better for eCommerce?",
@@ -373,7 +373,7 @@ export const comparisons = [
           },
           {
             heading:
-              "Common Questions: Shopify vs WooCommerce (Objection Handling + AEO)",
+              "Common Questions: Shopify vs WooCommerce",
             faqs: [
               {
                 question: "Q. Is Shopify or WooCommerce better?",
@@ -582,7 +582,7 @@ export const comparisons = [
           "content": "The right framework choice pays off in development velocity, hiring, and maintainability over the life of the application. The framework that fits your team lets them build fast instead of fighting the tool; the right ecosystem-and-talent match (React's larger pool, or Angular's structure for big teams) lowers hiring risk and onboarding cost; and the right philosophy reduces the long-term maintenance drag of a poor fit. Both are excellent — the ROI is in matching the framework to your team and project.\n\nWe frame the decision around your team and project economics — velocity, hiring, maintainability — so the framework serves how your team actually works, recommended honestly by a team expert in both."
         },
         {
-          "heading": "Common Questions: React vs Angular (Objection Handling + AEO)",
+          "heading": "Common Questions: React vs Angular",
           "faqs": [
             {
               "question": "Q. Is React or Angular better?",
@@ -799,7 +799,7 @@ export const comparisons = [
         },
         {
           heading:
-            "Common Questions: Shopify vs Magento (Objection Handling + AEO)",
+            "Common Questions: Shopify vs Magento",
           faqs: [
             {
               question: "Q. Is Shopify or Magento better?",
@@ -1021,7 +1021,7 @@ export const comparisons = [
         },
         {
           heading:
-            "Common Questions: Webflow vs WordPress (Objection Handling + AEO)",
+            "Common Questions: Webflow vs WordPress",
           faqs: [
             {
               question: "Q. Is Webflow or WordPress better?",
@@ -1245,7 +1245,7 @@ export const comparisons = [
         },
         {
           heading:
-            "Common Questions: MERN vs Laravel (Objection Handling + AEO)",
+            "Common Questions: MERN vs Laravel",
           faqs: [
             {
               question: "Q. Is MERN or Laravel better?",
@@ -1472,7 +1472,7 @@ export const comparisons = [
         },
         {
           heading:
-            "Common Questions: Custom vs Template (Objection Handling + AEO)",
+            "Common Questions: Custom vs Template",
           faqs: [
             {
               question: "Q. Is a custom website worth it over a template?",
@@ -1700,7 +1700,7 @@ export const comparisons = [
         },
         {
           heading:
-            "Common Questions: Headless vs Traditional (Objection Handling + AEO)",
+            "Common Questions: Headless vs Traditional",
           faqs: [
             {
               question: "Q. Is headless or traditional commerce better?",
@@ -1926,7 +1926,7 @@ export const comparisons = [
         },
         {
           heading:
-            "Common Questions: Next.js vs React (Objection Handling + AEO)",
+            "Common Questions: Next.js vs React",
           faqs: [
             {
               question: "Q. Is Next.js better than React?",
@@ -2160,7 +2160,7 @@ export const comparisons = [
         },
         {
           heading:
-            "Common Questions: WordPress vs Webflow vs Shopify (Objection Handling + AEO)",
+            "Common Questions: WordPress vs Webflow vs Shopify",
           faqs: [
             {
               question:

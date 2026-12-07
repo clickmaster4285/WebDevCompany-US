@@ -38,9 +38,9 @@ export function AnimatedCTA({ cta }: { cta: any }) {
               {cta.label}
             </p>
 
-            <h3 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-slate-950 md:text-4xl">
+            <p className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-slate-950 md:text-4xl">
               {cta.title}
-            </h3>
+            </p>
 
             <p className="mt-4 max-w-2xl text-[15px] leading-7 text-slate-600">
               {cta.description}
