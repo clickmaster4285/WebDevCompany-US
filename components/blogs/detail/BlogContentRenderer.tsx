@@ -381,6 +381,7 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
 
               <Link
                 href={block.href}
+                prefetch={block.href === "/" || block.href.startsWith("/#") ? false : undefined}
                 className="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950"
               >
                 {block.buttonText}

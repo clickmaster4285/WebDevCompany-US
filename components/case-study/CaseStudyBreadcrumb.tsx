@@ -8,7 +8,7 @@ interface CaseStudyBreadcrumbProps {
 export function CaseStudyBreadcrumb({ title }: CaseStudyBreadcrumbProps) {
   return (
     <div className="flex items-center gap-2 text-sm text-white/60 mb-6">
-      <Link href="/" className="hover:text-white transition-colors">
+      <Link href="/" prefetch={false} className="hover:text-white transition-colors">
         Home
       </Link>
       <ChevronRight className="h-3 w-3 text-white/40" />

@@ -35,7 +35,7 @@ export function TechnologyHero({ technology, parentTechnology }: Props) {
             className="mb-4 flex items-center gap-1.5 text-xs flex-wrap md:mb-6 md:text-sm"
             aria-label="Breadcrumb"
           >
-            <Link href="/" className={linkClass}>
+            <Link href="/" prefetch={false} className={linkClass}>
               Home
             </Link>
             <ChevronRight className="h-3 w-3 shrink-0 text-white/25 md:h-3.5 md:w-3.5" />
@@ -83,6 +83,7 @@ export function TechnologyHero({ technology, parentTechnology }: Props) {
 
             <Link
               href="/#contact"
+              prefetch={false}
               className="rounded-full border border-white/15 px-5 py-2.5 text-xs font-bold text-white/80 transition hover:border-white/30 hover:text-white md:px-6 md:py-3 md:text-sm"
             >
               Talk to an Expert

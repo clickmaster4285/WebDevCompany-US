@@ -66,6 +66,7 @@ export function AnimatedCTA({ cta }: { cta: any }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href={cta.primaryHref}
+                prefetch={cta.primaryHref === "/" || cta.primaryHref.startsWith("/#") ? false : undefined}
                 className="rounded-full bg-violet px-6 py-3 text-sm font-black text-white shadow-lg shadow-violet/20 transition hover:-translate-y-0.5 hover:bg-slate-950"
               >
                 {cta.primaryText} →
@@ -73,6 +74,7 @@ export function AnimatedCTA({ cta }: { cta: any }) {
 
               <Link
                 href={cta.secondaryHref}
+                prefetch={cta.secondaryHref === "/" || cta.secondaryHref.startsWith("/#") ? false : undefined}
                 className="rounded-full border border-slate-200 px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-violet hover:text-violet"
               >
                 {cta.secondaryText}

@@ -181,6 +181,7 @@ export function BlogTOC({ headings }: BlogTOCProps) {
 
         <Link
           href="/#contact"
+          prefetch={false}
           className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-[13px] font-semibold text-slate-600 transition hover:border-violet hover:text-violet"
         >
           <span>Need help?</span>

@@ -19,7 +19,7 @@ export function Footer() {
           
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
-            <Link href="/" className="flex items-center gap-3 text-ink">
+            <Link href="/" prefetch={false} className="flex items-center gap-3 text-ink">
               <div className="shrink-0">
                 <Image
                   src="/logo.webp"
@@ -59,7 +59,7 @@ export function Footer() {
             </div>
             <ul className="mt-5 space-y-3 text-sm text-ink-soft">
               <li>
-                <Link href="/" className="transition-all duration-300 ease-out hover:text-blue-400 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background">
+                <Link href="/" prefetch={false} className="transition-all duration-300 ease-out hover:text-blue-400 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background">
                   Home
                 </Link>
               </li>

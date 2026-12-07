@@ -486,6 +486,7 @@ function BlogHero({
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
   href="/#contact"
+  prefetch={false}
   className="rounded-full text-black bg-white px-6 py-3 text-sm font-bold transition hover:-translate-y-0.5"
 >
   Start a project →
