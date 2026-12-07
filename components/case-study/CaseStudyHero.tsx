@@ -167,9 +167,9 @@ export function CaseStudyHero({
           <motion.div
             custom={0}
             variants={fadeUpVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
-            className="mb-4"
+            className="hero-rise mb-4"
           >
             <Breadcrumb customLabels={{ 'case-studies': 'Case Studies' }} />
           </motion.div>
@@ -177,9 +177,9 @@ export function CaseStudyHero({
           <motion.div
             custom={0.5}
             variants={fadeUpVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
-            className="mb-6"
+            className="hero-rise mb-6"
           >
             <CaseStudyBadges
               category={category}
@@ -191,8 +191,9 @@ export function CaseStudyHero({
           <motion.div
             custom={1}
             variants={fadeUpVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
+            className="hero-rise"
           >
             <h1 className="mb-6 text-left text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
               <span className="bg-linear-to-b from-white to-white/80 bg-clip-text text-transparent">
@@ -213,8 +214,9 @@ export function CaseStudyHero({
           <motion.div
             custom={2}
             variants={fadeUpVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
+            className="hero-rise"
           >
             <CaseStudyMetaInfo
               location={location}
@@ -226,9 +228,9 @@ export function CaseStudyHero({
           <motion.div
             custom={2.5}
             variants={fadeUpVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
-            className="mt-8 flex items-center gap-2 text-sm text-white/20"
+            className="hero-rise mt-8 flex items-center gap-2 text-sm text-white/20"
           >
             <Circle className="h-2 w-2 fill-rose-500/80" />
             <span className="tracking-wide">Case Study</span>

@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle, ArrowRight } from "lucide-react";
@@ -22,45 +21,10 @@ interface IndustryHeroProps {
 }
 
 /* ------------------------------------------------------------------ */
-// Animation Variants
-/* ------------------------------------------------------------------ */
-
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30, scale: 0.98 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.7, ease: [0.215, 0.61, 0.355, 1] as const },
-  },
-};
-
-const imageVariants: Variants = {
-  hidden: { opacity: 0, x: 40, scale: 0.96 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-    transition: { duration: 0.9, ease: [0.215, 0.61, 0.355, 1] as const, delay: 0.3 },
-  },
-};
-
-/* ------------------------------------------------------------------ */
 // Component
 /* ------------------------------------------------------------------ */
 
 export function IndustryHero({ data }: IndustryHeroProps) {
-  const shouldReduceMotion = useReducedMotion();
-  const isReduced = Boolean(shouldReduceMotion);
-
   return (
     <section className="relative overflow-hidden bg-background px-0 py-16 pt-20 sm:py-20 md:py-24 lg:py-28 lg:pt-32">
       {/* Ambient glow effects */}
@@ -78,36 +42,29 @@ export function IndustryHero({ data }: IndustryHeroProps) {
         }}
       />
 
-      <motion.div
-        variants={containerVariants}
-        initial={isReduced ? "visible" : "hidden"}
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
+      <div
         className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-10 md:px-8 lg:gap-12 lg:px-8"
       >
         {/* ===== LEFT COLUMN — Content ===== */}
         <div className="flex min-w-0 flex-col pt-2 md:pt-6 lg:pt-8">
-          <motion.div variants={itemVariants} className="mb-5 self-start">
+          <div className="hero-rise mb-5 self-start">
             <Breadcrumb customLabels={{ industries: "Industries" }} />
-          </motion.div>
+          </div>
 
-          <motion.h1
-            variants={itemVariants}
-            className="text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-4xl md:text-5xl lg:text-6xl text-balance"
+          <h1
+            className="hero-rise text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-4xl md:text-5xl lg:text-6xl text-balance"
           >
             {data.heading}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            variants={itemVariants}
-            className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg md:text-xl"
+          <p
+            className="hero-rise mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg md:text-xl"
           >
             {data.subheading}
-          </motion.p>
+          </p>
 
-          <motion.div
-            variants={itemVariants}
-            className="mt-6 flex flex-wrap gap-2.5"
+          <div
+            className="hero-rise mt-6 flex flex-wrap gap-2.5"
           >
             {data.credibilityBar.map((item, index) => (
               <span
@@ -118,11 +75,10 @@ export function IndustryHero({ data }: IndustryHeroProps) {
                 {item}
               </span>
             ))}
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={itemVariants}
-            className="mt-8 flex flex-wrap gap-3 md:mt-10"
+          <div
+            className="hero-rise mt-8 flex flex-wrap gap-3 md:mt-10"
           >
             <Link
               href="/contact"
@@ -138,16 +94,12 @@ export function IndustryHero({ data }: IndustryHeroProps) {
             >
               {data.secondaryCTA}
             </Link>
-          </motion.div>
+          </div>
         </div>
 
         {/* ===== RIGHT COLUMN — Image ===== */}
-        <motion.div
-          variants={imageVariants}
-          initial={isReduced ? "visible" : "hidden"}
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          className="relative flex w-full items-center justify-center lg:justify-end"
+        <div
+          className="hero-reveal relative flex w-full items-center justify-center lg:justify-end"
         >
           {/* Glow behind image */}
           <div className="absolute -inset-4 md:-inset-8 rounded-full bg-violet/10 blur-[50px] md:blur-[70px]" />
@@ -166,8 +118,8 @@ export function IndustryHero({ data }: IndustryHeroProps) {
             </div>
             <div className="absolute inset-0 rounded-2xl md:rounded-3xl ring-1 ring-inset ring-border/60" />
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }

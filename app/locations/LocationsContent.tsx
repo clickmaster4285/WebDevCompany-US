@@ -40,10 +40,10 @@ export default function LocationsContent({ locations }: { locations: LocationPag
 
         <div className="relative layout-container px-18">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center"
+            className="hero-rise text-center"
           >
             <div className="mb-6 md:pt-15 text-left">
               <Breadcrumb customLabels={{ locations: 'Locations' }} />

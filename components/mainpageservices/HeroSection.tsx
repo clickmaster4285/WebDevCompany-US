@@ -72,10 +72,10 @@ export function HeroSection() {
       
       <div className="relative">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }} 
+          initial={false} 
           animate={{ opacity: 1, y: 0 }} 
           transition={{ duration: 0.6 }} 
-          className="mb-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-primary"
+          className="hero-rise mb-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-primary"
         >
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_10px_rgba(139,92,246,0.8)]" />
           <span>Service Index</span>
@@ -85,28 +85,28 @@ export function HeroSection() {
         <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <motion.h1 
-              initial={{ opacity: 0, y: 30 }} 
+              initial={false} 
               animate={{ opacity: 1, y: 0 }} 
               transition={{ duration: 0.7, delay: 0.1 }} 
-              className="mb-8 max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl text-balance"
+              className="hero-rise mb-8 max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl text-balance"
             >
               All Web Development Services <span className="text-primary">in the USA</span>
             </motion.h1>
             
             <div className="space-y-6 text-lg leading-relaxed text-white/70">
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+              <motion.p initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="hero-rise">
                 Clickmasters is a full-service web development company working with businesses all across the United States. We build everything from simple business websites to enterprise software, online stores, and AI-powered tools — all under one roof. Instead of hiring separate companies for design, development, hosting, and support, you get one team that understands your entire project, from the first idea to launch and everything after.
               </motion.p>
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="text-white/50">
+              <motion.p initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="hero-rise text-white/50">
                 Every service we offer follows one rule: your site should help your business, not just sit online looking pretty. Below is everything we build, from web design to eCommerce to AI — each handled by a team that specializes in that area, not a generalist trying to cover it all.
               </motion.p>
             </div>
             
             <motion.div 
-              initial={{ opacity: 0, y: 20 }} 
+              initial={false} 
               animate={{ opacity: 1, y: 0 }} 
               transition={{ delay: 0.5 }} 
-              className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-6 font-mono text-xs uppercase tracking-widest text-white/40"
+              className="hero-rise mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-6 font-mono text-xs uppercase tracking-widest text-white/40"
             >
               <span className="flex items-center gap-2">
                 <span className="h-1 w-1 rounded-full bg-primary/50" />
@@ -124,9 +124,10 @@ export function HeroSection() {
           </div>
           
           <motion.div 
-            initial={{ opacity: 0, scale: 0.96 }} 
+            initial={false} 
             animate={{ opacity: 1, scale: 1 }} 
             transition={{ duration: 0.7, delay: 0.2 }}
+            className="hero-rise"
           >
             <HeroPanel />
           </motion.div>

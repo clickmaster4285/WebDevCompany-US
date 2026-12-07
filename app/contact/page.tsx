@@ -414,9 +414,9 @@ export default function ContactPage() {
           <motion.div
             custom={0}
             variants={fadeUpVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
-            className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-sm font-medium mb-6"
+            className="hero-rise inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-sm font-medium mb-6"
           >
             <Circle className="h-2 w-2 fill-violet" />
             <span className="text-ink-mute tracking-wide">Contact Us</span>
@@ -426,8 +426,9 @@ export default function ContactPage() {
           <motion.div
             custom={1}
             variants={fadeUpVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
+            className="hero-rise"
           >
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
               <span className="bg-clip-text text-transparent bg-gradient-to-b from-ink to-ink/80">
@@ -441,8 +442,9 @@ export default function ContactPage() {
           <motion.div
             custom={2}
             variants={fadeUpVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
+            className="hero-rise"
           >
             <p className="text-lg md:text-xl text-ink-soft leading-relaxed max-w-3xl mx-auto font-light">
               Ready to transform your business? Share your details, we&apos;ll get back to you as soon as possible with a personalized roadmap.
@@ -453,9 +455,9 @@ export default function ContactPage() {
         {/* Stats with working counter */}
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
+          initial={false}
           animate="visible"
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-14 max-w-4xl mx-auto"
+          className="hero-rise grid grid-cols-2 md:grid-cols-4 gap-4 mt-14 max-w-4xl mx-auto"
         >
           {heroStats.map((stat) => (
             <motion.div key={stat.label} variants={cardVariants}>

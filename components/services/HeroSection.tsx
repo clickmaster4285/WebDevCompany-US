@@ -80,24 +80,11 @@ const getBadgeText = (slug: string | undefined): string => {
 };
 
 const containerVariants: Variants = {
-  hidden: { opacity: 0 },
+  hidden: {},
   visible: {
-    opacity: 1,
     transition: {
       staggerChildren: 0.1,
       delayChildren: 0.15,
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.65,
-      ease: [0.215, 0.61, 0.355, 1] as const,
     },
   },
 };
@@ -227,9 +214,8 @@ export function HeroSection({
         <div className="flex flex-col items-start text-left pt-24 lg:pt-32">
           {/* Breadcrumb */}
           {slug && breadcrumbLabel && (
-            <motion.div
-              variants={itemVariants}
-              className="mb-4 self-start rounded-lg border border-border/60 bg-surface-1/40 px-3 py-1.5 backdrop-blur-sm"
+            <div
+              className="hero-rise mb-4 self-start rounded-lg border border-border/60 bg-surface-1/40 px-3 py-1.5 backdrop-blur-sm"
             >
               <Breadcrumb
                 customLabels={{
@@ -237,11 +223,11 @@ export function HeroSection({
                   [slug]: breadcrumbLabel,
                 }}
               />
-            </motion.div>
+            </div>
           )}
 
           {/* Badge */}
-          <motion.div variants={itemVariants} className="mb-6 self-start">
+          <div className="hero-rise mb-6 self-start">
             <span className="group inline-flex items-center gap-2.5 rounded-full border border-border bg-surface-1/60 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink-soft backdrop-blur-md transition-all hover:border-violet/30 hover:bg-violet/5">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet opacity-75" />
@@ -250,12 +236,11 @@ export function HeroSection({
               {badgeText}
               <Sparkles className="h-3 w-3 text-violet transition-transform group-hover:rotate-12" />
             </span>
-          </motion.div>
+          </div>
 
           {/* Heading */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
+          <h1
+            className="hero-rise text-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
           >
             {hasMultipleWords ? (
               <>
@@ -269,20 +254,18 @@ export function HeroSection({
                 {lastWord}
               </span>
             )}
-          </motion.h1>
+          </h1>
 
           {/* Subheading */}
-          <motion.p
-            variants={itemVariants}
-            className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg md:text-xl"
+          <p
+            className="hero-rise mt-6 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg md:text-xl"
           >
             {data.subheading}
-          </motion.p>
+          </p>
 
           {/* Feature pills */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-8 flex flex-wrap items-center gap-2.5"
+          <div
+            className="hero-rise mt-8 flex flex-wrap items-center gap-2.5"
           >
             {features.map((feature, index) => (
               <motion.span
@@ -296,12 +279,11 @@ export function HeroSection({
                 {feature.label}
               </motion.span>
             ))}
-          </motion.div>
+          </div>
 
           {/* CTAs */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-10 flex flex-col items-start gap-4 sm:flex-row"
+          <div
+            className="hero-rise mt-10 flex flex-col items-start gap-4 sm:flex-row"
           >
             <MagneticButton href="tel:+13252024074" variant="primary">
               Call +1 325 202 4074
@@ -312,12 +294,11 @@ export function HeroSection({
               {data.primaryCTA}
               <ChevronDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
             </MagneticButton>
-          </motion.div>
+          </div>
 
           {/* Stats */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-12 flex flex-wrap items-start gap-8 border-t border-border pt-8 sm:gap-12"
+          <div
+            className="hero-rise mt-12 flex flex-wrap items-start gap-8 border-t border-border pt-8 sm:gap-12"
           >
             {stats.map((stat) => (
               <div key={stat.label}>
@@ -329,12 +310,11 @@ export function HeroSection({
                 </span>
               </div>
             ))}
-          </motion.div>
+          </div>
 
           {/* Tech stack */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-10 hidden flex-wrap items-center gap-3 sm:flex"
+          <div
+            className="hero-rise mt-10 hidden flex-wrap items-center gap-3 sm:flex"
           >
             <span className="text-xs font-medium text-ink-mute">Built with:</span>
             {techStack.map((tech) => (
@@ -345,13 +325,12 @@ export function HeroSection({
                 {tech}
               </span>
             ))}
-          </motion.div>
+          </div>
 
           {/* Social links */}
           {showSocial && (
-            <motion.div
-              variants={itemVariants}
-              className="mt-10 flex items-center gap-3"
+            <div
+              className="hero-rise mt-10 flex items-center gap-3"
             >
               {[
                 { key: "github", icon: Github, href: socialLinks.github },
@@ -373,7 +352,7 @@ export function HeroSection({
                     <s.icon className="h-4 w-4 transition-transform group-hover:scale-110" />
                   </motion.a>
                 ))}
-            </motion.div>
+            </div>
           )}
         </div>
 

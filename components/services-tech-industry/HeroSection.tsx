@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { Breadcrumb } from "@/components/breadcrumb/Breadcrumb";
 
 type HeroSectionProps = {
@@ -23,20 +22,10 @@ export function HeroSection({
       <div className="layout-container px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="mx-auto flex max-w-6xl flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
           {/* Left Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl lg:w-1/2"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="mb-5 self-start"
-            >
+          <div className="hero-rise max-w-3xl lg:w-1/2">
+            <div className="mb-5 self-start">
               <Breadcrumb className="[&_a]:text-white/70 [&_a:hover]:text-white [&_[aria-current]]:text-white/90 [&_svg]:text-white/40" />
-            </motion.div>
+            </div>
             <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-medium text-slate-200 backdrop-blur">
               Services • Industry expertise
             </span>
@@ -62,15 +51,10 @@ export function HeroSection({
                   </Link>
                 )}
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="hidden lg:block lg:w-5/12"
-          >
+          <div className="hero-reveal hidden lg:block lg:w-5/12">
             <div className="relative">
               <div className="absolute inset-0 rounded-3xl bg-blue-500/20 blur-3xl"></div>
               <div className="relative aspect-[1408/768] w-full">
@@ -85,7 +69,7 @@ export function HeroSection({
                 />
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

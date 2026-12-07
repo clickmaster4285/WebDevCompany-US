@@ -40,10 +40,10 @@ export const AboveTheFold: React.FC<AboveTheFoldProps> = ({
 
       <div className="relative layout-container px-4">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="text-center"
+          className="hero-rise text-center"
         >
           <div className="mb-6 text-left">
             <Breadcrumb customLabels={{ locations: 'Locations' }} />
