@@ -138,40 +138,6 @@ export const comparisons = [
             ],
           },
           {
-            heading: "Representative Decision Scenario",
-            subheading:
-              "Proof Disclosure: Illustrative scenario showing the decision logic; not a specific named client. [PLACEHOLDER: replace with a verified example.]",
-            challenge:
-              "A brand assumed it needed Shopify because 'everyone uses it for stores,' but content and SEO were its main growth engine and commerce was a small, simple part of the business.",
-            solution:
-              "We recommended WordPress with WooCommerce — honoring its content strength and ownership while still handling its modest commerce — rather than constraining its content on a commerce-first platform.",
-            results: {
-              headers: ["KPI", "Result", "Why It Matters"],
-              rows: [
-                {
-                  kpi: "Assumed",
-                  result: "Shopify (popularity)",
-                  whyItMatters: "Would constrain content",
-                },
-                {
-                  kpi: "Center of gravity",
-                  result: "Content + SEO",
-                  whyItMatters: "Commerce secondary",
-                },
-                {
-                  kpi: "Recommended",
-                  result: "WordPress + WooCommerce",
-                  whyItMatters: "Fit the real priority",
-                },
-                {
-                  kpi: "No bias",
-                  result: "We build both",
-                  whyItMatters: "Honest recommendation",
-                },
-              ],
-            },
-          },
-          {
             heading: "Why the Right Choice Pays Off",
             content:
               "Choosing the platform that fits your center of gravity pays off in ongoing fit rather than ongoing friction. The right platform lets your main objective — content reach or commerce conversion — run with the grain instead of against it, and avoids the cost and disruption of an eventual replatform when the wrong choice's limits become unbearable. Both platforms are excellent; the ROI is in matching the tool to the job, which is exactly what an unbiased recommendation from a builder of both delivers.\n\nWe frame the decision around your primary objective and its economics — content-driven growth or commerce revenue — so the platform choice serves the metric that matters, not a generic 'which is better' verdict.",
@@ -401,40 +367,6 @@ export const comparisons = [
             ],
           },
           {
-            heading: "Representative Decision Scenario",
-            subheading:
-              "Proof Disclosure: Illustrative scenario; not a specific named client. [PLACEHOLDER: replace with a verified example.]",
-            challenge:
-              "A growing brand wanted to avoid Shopify's transaction fees at its volume and already ran its content on WordPress, but worried WooCommerce would be too much to maintain.",
-            solution:
-              "We recommended WooCommerce — fee-free and deeply integrated with their content — and handled the build and a managed-maintenance arrangement so the self-management concern was covered.",
-            results: {
-              headers: ["KPI", "Result", "Why It Matters"],
-              rows: [
-                {
-                  kpi: "Concern",
-                  result: "Shopify fees at volume",
-                  whyItMatters: "Eroding margin",
-                },
-                {
-                  kpi: "Content",
-                  result: "Already on WordPress",
-                  whyItMatters: "Integration advantage",
-                },
-                {
-                  kpi: "Recommended",
-                  result: "WooCommerce + managed care",
-                  whyItMatters: "Fee-free, integrated, maintained",
-                },
-                {
-                  kpi: "No bias",
-                  result: "We build both",
-                  whyItMatters: "Honest fit",
-                },
-              ],
-            },
-          },
-          {
             heading: "Why the Right Choice Pays Off",
             content:
               "The right commerce-platform choice pays off in the trade-off matching your business. Shopify's managed model returns its cost when speed and low overhead let you focus on selling; WooCommerce's ownership model returns value when fee avoidance and content integration matter, especially at scale where platform fees add up. The wrong choice means paying for management you didn't need or carrying maintenance you didn't want — a recurring drag. Matching the trade-off to your situation is the whole ROI.\n\nWe frame the decision around your capabilities and economics — maintenance appetite, fee exposure, content integration — so the platform serves your model, recommended honestly by a team that builds both.",
@@ -644,37 +576,6 @@ export const comparisons = [
             "7. QA — Functional, performance, and accessibility testing.",
             "8. Optimization — Performance and feature iteration."
           ]
-        },
-        {
-          "heading": "Representative Decision Scenario",
-          "subheading": "Proof Disclosure: Illustrative scenario; not a specific named client. [PLACEHOLDER: replace with a verified example.]",
-          "challenge": "A startup was being pushed toward Angular by one advisor, but its team was small, valued flexibility, and worried about hiring Angular developers later.",
-          "solution": "We recommended React — the larger talent pool lowered their hiring risk and the flexibility suited their small, fast-moving team — rather than imposing Angular's structure on a project that didn't need it.",
-          "results": {
-            "headers": ["KPI", "Result", "Why It Matters"],
-            "rows": [
-              {
-                "kpi": "Pushed toward",
-                "result": "Angular",
-                "whyItMatters": "More structure than needed"
-              },
-              {
-                "kpi": "Team reality",
-                "result": "Small, flexible, hiring-conscious",
-                "whyItMatters": "Favored React"
-              },
-              {
-                "kpi": "Recommended",
-                "result": "React",
-                "whyItMatters": "Larger pool, right fit"
-              },
-              {
-                "kpi": "No bias",
-                "result": "We build both",
-                "whyItMatters": "Honest recommendation"
-              }
-            ]
-          }
         },
         {
           "heading": "Why the Right Choice Pays Off",
@@ -890,40 +791,6 @@ export const comparisons = [
             "7. SEO-safe launch — Controlled launch preserving SEO.",
             "8. Optimization — Post-launch conversion and performance iteration.",
           ],
-        },
-        {
-          heading: "Representative Decision Scenario",
-          subheading:
-            "Proof Disclosure: Illustrative scenario; not a specific named client. [PLACEHOLDER: replace with a verified example.]",
-          challenge:
-            "A merchant was set on Magento because it sounded more 'enterprise,' but its catalog was moderate, it had no complex B2B, and its needs were well within Shopify's range.",
-          solution:
-            "We recommended Shopify (Plus where a couple of features helped) at a fraction of Magento's total cost — lower build, managed hosting, far less maintenance — right-sized to its actual complexity.",
-          results: {
-            headers: ["KPI", "Result", "Why It Matters"],
-            rows: [
-              {
-                kpi: "Wanted",
-                result: "Magento (prestige)",
-                whyItMatters: "Power it wouldn't use",
-              },
-              {
-                kpi: "Actual complexity",
-                result: "Moderate",
-                whyItMatters: "Within Shopify's range",
-              },
-              {
-                kpi: "Recommended",
-                result: "Shopify / Plus",
-                whyItMatters: "Fraction of Magento's TCO",
-              },
-              {
-                kpi: "No bias",
-                result: "We build both",
-                whyItMatters: "Honest, money-saving advice",
-              },
-            ],
-          },
         },
         {
           heading: "Why the Right Choice Pays Off",
@@ -1148,40 +1015,6 @@ export const comparisons = [
           ],
         },
         {
-          heading: "Representative Decision Scenario",
-          subheading:
-            "Proof Disclosure: Illustrative scenario; not a specific named client. [PLACEHOLDER: replace with a verified example.]",
-          challenge:
-            "A design-led startup wanted a polished marketing site with minimal upkeep and no need for heavy content or complex functionality, but assumed it 'should' use WordPress because it's the default.",
-          solution:
-            "We recommended Webflow — its design-driven simplicity and low maintenance fit their focused needs perfectly — rather than saddling them with WordPress's overhead for a site that didn't require it.",
-          results: {
-            headers: ["KPI", "Result", "Why It Matters"],
-            rows: [
-              {
-                kpi: "Assumed",
-                result: "WordPress (default)",
-                whyItMatters: "Overhead they didn't need",
-              },
-              {
-                kpi: "Real needs",
-                result: "Polished, focused, low-upkeep",
-                whyItMatters: "Webflow's sweet spot",
-              },
-              {
-                kpi: "Recommended",
-                result: "Webflow",
-                whyItMatters: "Fit the actual requirement",
-              },
-              {
-                kpi: "No bias",
-                result: "We build both",
-                whyItMatters: "Honest recommendation",
-              },
-            ],
-          },
-        },
-        {
           heading: "Why the Right Choice Pays Off",
           content:
             "The right choice pays off in fit and overhead. Webflow returns value when design quality and low maintenance matter and your needs are focused — you get a polished site without ongoing upkeep burden. WordPress returns value when flexibility, scale, and deep content management matter — you get room to grow and do more. The wrong choice means either hitting Webflow's ceilings and replatforming, or carrying WordPress's overhead for a site that didn't need it. Matching platform to needs is the ROI.\n\nWe frame the decision around your needs and overhead tolerance — design simplicity versus flexibility and scale — so the platform serves your situation, recommended honestly by a team that builds both.",
@@ -1404,40 +1237,6 @@ export const comparisons = [
             "7. QA — Functional, performance, and security testing.",
             "8. Optimization — Scaling and feature iteration.",
           ],
-        },
-        {
-          heading: "Representative Decision Scenario",
-          subheading:
-            "Proof Disclosure: Illustrative scenario; not a specific named client. [PLACEHOLDER: replace with a verified example.]",
-          challenge:
-            "A team building a real-time collaborative product had PHP experience but was unsure whether to stick with Laravel or move to MERN for the real-time features at the product's core.",
-          solution:
-            "We recommended MERN — Node's real-time strength and the unified JS stack fit the product's core need — and helped the team ramp, rather than forcing real-time patterns into a framework less centered on them.",
-          results: {
-            headers: ["KPI", "Result", "Why It Matters"],
-            rows: [
-              {
-                kpi: "Product core",
-                result: "Real-time collaboration",
-                whyItMatters: "Favored Node/MERN",
-              },
-              {
-                kpi: "Team",
-                result: "PHP background",
-                whyItMatters: "Ramped to JS",
-              },
-              {
-                kpi: "Recommended",
-                result: "MERN",
-                whyItMatters: "Fit the workload",
-              },
-              {
-                kpi: "No bias",
-                result: "We build both",
-                whyItMatters: "Honest recommendation",
-              },
-            ],
-          },
         },
         {
           heading: "Why the Right Choice Pays Off",
@@ -1665,40 +1464,6 @@ export const comparisons = [
             "7. Phasing — Where useful, start focused and expand.",
             "8. Decision support — The numbers to choose confidently.",
           ],
-        },
-        {
-          heading: "Representative Decision Scenario",
-          subheading:
-            "Proof Disclosure: Illustrative scenario; not a specific named client. [PLACEHOLDER: replace with a verified example.]",
-          challenge:
-            "A new small business with a tight budget and simple needs assumed it needed a custom site to look credible, but its requirements were genuinely basic with no integration or special functionality.",
-          solution:
-            "We told them honestly that a quality template build would serve them well and save significant money — and offered to help if they later crossed the line into needing custom — rather than selling custom they didn't need.",
-          results: {
-            headers: ["KPI", "Result", "Why It Matters"],
-            rows: [
-              {
-                kpi: "Assumed",
-                result: "Custom for credibility",
-                whyItMatters: "More than needed",
-              },
-              {
-                kpi: "Real needs",
-                result: "Simple, no integration",
-                whyItMatters: "Template-suitable",
-              },
-              {
-                kpi: "Recommended",
-                result: "Quality template",
-                whyItMatters: "Saved significant cost",
-              },
-              {
-                kpi: "Trust",
-                result: "Earned",
-                whyItMatters: "Honest advice over upsell",
-              },
-            ],
-          },
         },
         {
           heading: "Matching Spend to the Break-Even Line",
@@ -1929,40 +1694,6 @@ export const comparisons = [
           ],
         },
         {
-          heading: "Representative Decision Scenario",
-          subheading:
-            "Proof Disclosure: Illustrative scenario; not a specific named client. [PLACEHOLDER: replace with a verified example.]",
-          challenge:
-            "A brand wanted headless because competitors were 'going headless,' but its performance was fine on a traditional platform, it sold through one channel, and its content needs were standard.",
-          solution:
-            "We recommended staying traditional (Shopify Plus for a couple of features) at a fraction of headless's cost and maintenance — and laid out the specific triggers (elite performance needs, omnichannel, deep content) that would later justify headless.",
-          results: {
-            headers: ["KPI", "Result", "Why It Matters"],
-            rows: [
-              {
-                kpi: "Wanted",
-                result: "Headless (hype)",
-                whyItMatters: "For needs it didn't have",
-              },
-              {
-                kpi: "Reality",
-                result: "Fine performance, one channel",
-                whyItMatters: "Traditional-suitable",
-              },
-              {
-                kpi: "Recommended",
-                result: "Traditional / Plus",
-                whyItMatters: "Fraction of headless TCO",
-              },
-              {
-                kpi: "No bias",
-                result: "We build both",
-                whyItMatters: "Honest, money-saving advice",
-              },
-            ],
-          },
-        },
-        {
           heading: "Why the Right Choice Pays Off",
           content:
             "For most brands, the biggest ROI in this comparison is avoiding headless when you don't need it — saving substantial build and ongoing maintenance cost for power that would sit idle, while moving faster on a traditional platform. For brands with genuine needs, headless's ROI is in the elite performance, flexibility, and omnichannel reach that drive real revenue. Either way, matching architecture to actual need — not to hype — is where the money is made or wasted.\n\nWe frame the decision around total cost and genuine need, recommending the architecture that delivers your requirements at the lowest total cost — which for most brands is traditional, honestly stated by a team that builds both.",
@@ -2187,40 +1918,6 @@ export const comparisons = [
             "7. QA — Functional, performance, SEO, and accessibility testing.",
             "8. Optimization — Performance and feature iteration.",
           ],
-        },
-        {
-          heading: "Representative Decision Scenario",
-          subheading:
-            "Proof Disclosure: Illustrative scenario; not a specific named client. [PLACEHOLDER: replace with a verified example.]",
-          challenge:
-            "A team had built a marketing site on plain client-rendered React and couldn't understand why its SEO was poor despite good content — the rendering approach was undermining indexing and first-load speed.",
-          solution:
-            "We rebuilt on Next.js (the same React, plus server/static rendering) so the marketing pages became fast and indexable, recovering the SEO their plain-React build had forfeited.",
-          results: {
-            headers: ["KPI", "Result", "Why It Matters"],
-            rows: [
-              {
-                kpi: "Problem",
-                result: "Plain React, poor SEO",
-                whyItMatters: "Client rendering hurt indexing",
-              },
-              {
-                kpi: "Insight",
-                result: "Next.js is React + SSR",
-                whyItMatters: "Same React, better rendering",
-              },
-              {
-                kpi: "Rebuilt",
-                result: "Next.js",
-                whyItMatters: "Fast, indexable pages",
-              },
-              {
-                kpi: "SEO",
-                result: "Recovered",
-                whyItMatters: "Visibility restored",
-              },
-            ],
-          },
         },
         {
           heading: "Why the Right Choice Pays Off",
@@ -2455,40 +2152,6 @@ export const comparisons = [
             "7. SEO-safe launch — Controlled launch preserving SEO.",
             "8. Optimization — Post-launch conversion iteration.",
           ],
-        },
-        {
-          heading: "Representative Decision Scenario",
-          subheading:
-            "Proof Disclosure: Illustrative scenario; not a specific named client. [PLACEHOLDER: replace with a verified example.]",
-          challenge:
-            "A brand needed a content-rich, design-forward marketing presence and also wanted to sell a small product line, and was trying to force everything onto one platform — each single-platform option compromised either content, design, or commerce.",
-          solution:
-            "We recommended a combination — a content/design-led main site plus Shopify for the store — so each part used the platform best suited to it, rather than compromising on a single-platform fit.",
-          results: {
-            headers: ["KPI", "Result", "Why It Matters"],
-            rows: [
-              {
-                kpi: "Trying to",
-                result: "Force one platform",
-                whyItMatters: "Compromised something",
-              },
-              {
-                kpi: "Real needs",
-                result: "Content + design + small store",
-                whyItMatters: "Spanned strengths",
-              },
-              {
-                kpi: "Recommended",
-                result: "Site + Shopify combo",
-                whyItMatters: "Each does its best job",
-              },
-              {
-                kpi: "No bias",
-                result: "We build all three",
-                whyItMatters: "Honest routing",
-              },
-            ],
-          },
         },
         {
           heading: "Why the Right Choice Pays Off",
