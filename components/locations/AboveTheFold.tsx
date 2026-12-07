@@ -85,7 +85,7 @@ export const AboveTheFold: React.FC<AboveTheFoldProps> = ({
 
           <div className="mt-6 flex items-center justify-center gap-2 text-sm text-ink-mute">
             <span className="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-            <span>Trusted by {city} businesses</span>
+            <span>Serving {city} businesses</span>
             <span className="text-slate-600">·</span>
             <span>{primarySectors.slice(0, 3).join(', ')}</span>
           </div>

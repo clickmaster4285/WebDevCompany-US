@@ -12,7 +12,6 @@ import { HowWeServe } from './HowWeServe';
 import { ServicesTable, getDefaultServices } from './ServicesTable';
 import { ComparisonTable, getDefaultComparisonOptions } from './ComparisonTable';
 import { ProcessSteps, getDefaultProcessSteps } from './ProcessSteps';
-import { CaseStudy } from './CaseStudy';
 import { BusinessCase } from './BusinessCase';
 import { FAQ, getDefaultFAQs } from './FAQ';
 import { CTASection } from './CTASection';
@@ -90,8 +89,6 @@ export const LocationPage: React.FC<LocationPageProps> = ({ data }) => {
           <ComparisonTable options={comparisonOptions} city={city} region={region} />
 
           <ProcessSteps steps={processSteps} city={city} />
-
-          <CaseStudy region={region} primarySectors={primarySectors} />
 
           <BusinessCase city={city} region={region} primarySector={primarySectors[0]} />
 
