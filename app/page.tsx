@@ -2,7 +2,6 @@ import dynamic from "next/dynamic";
 import { Nav } from "@/components/Nav";
 import { HeroSection } from "@/components/HeroSection";
 import { Partners } from "@/components/Partners";
-import { generateHomeSchema } from "@/lib/schema/homeSchema";
 import { Metadata } from "next";
 import { getMetadata } from "@/lib/metadata";
 import { withEditedSeo } from "@/lib/cms/metadata";
@@ -106,19 +105,13 @@ const baseMetadata: Metadata = getMetadata({
   slug: "",
 });
 
- // Generate the JSON-LD schema
-  const jsonLd = generateHomeSchema();
 export default function HomePage() {
   return (
 
     <>
 
 
-    {/* Inject the structured data for SEO */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    {/* Organization + WebSite JSON-LD is emitted sitewide by app/layout.tsx. */}
 
 
     <main className="relative w-full overflow-x-hidden bg-background text-ink">

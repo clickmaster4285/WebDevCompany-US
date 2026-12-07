@@ -12,6 +12,8 @@ import {
   erpAntiFlickerCss,
   erpAntiFlickerScript,
 } from "@/lib/cms/anti-flicker";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { generateSiteSchema } from "@/lib/schema/siteSchema";
 import "./globals.css";
 
 // ── Font optimization ──────────────────────────────────────────────────────
@@ -164,6 +166,7 @@ export default async function RootLayout({
           `}
         </Script>
 
+        <JsonLd data={generateSiteSchema()} />
         <GlobalSpotlight />
         <CmsNavProvider header={cmsHeaderNav} footer={cmsFooterColumns}>
           {children}
