@@ -918,7 +918,7 @@ export const serviceData: Record<string, ServicePageData> = {
       note: 'Focused MVP: $50K–$150K; complex platform/scale-stage: $150K–$500K+'
     },
     
-    internalLinks: ['/web-development-services', '/web-application-development', '/custom-web-development'],
+    internalLinks: ['/web-development-services', '/web-application-development', '/custom-web-development', '/api-development'],
     
     schema: {
       serviceType: 'SaaS Development',
@@ -2470,7 +2470,7 @@ export const serviceData: Record<string, ServicePageData> = {
       note: 'Focused application: $25K–$75K; complex portal/platform: $75K–$250K+'
     },
     
-    internalLinks: ['/web-development-services', '/saas-development', '/custom-web-development'],
+    internalLinks: ['/web-development-services', '/saas-development', '/custom-web-development', '/api-development'],
     
     schema: {
       serviceType: 'Web Application Development',
@@ -3422,7 +3422,7 @@ export const serviceData: Record<string, ServicePageData> = {
       note: 'Build: $75K–$200K; complex composable/omnichannel: $200K–$300K+'
     },
     
-    internalLinks: ['/ecommerce-development', '/shopify-plus-development', '/cms-development', '/web-development-services'],
+    internalLinks: ['/ecommerce-development', '/shopify-plus-development', '/cms-development', '/web-development-services', '/api-development'],
     
     schema: {
       serviceType: 'Headless Commerce Development',
@@ -5241,7 +5241,7 @@ export const serviceData: Record<string, ServicePageData> = {
       note: 'Focused build: $25K–$75K; complex application/platform: $75K–$250K+'
     },
     
-    internalLinks: ['/web-development-services', '/web-application-development', '/saas-development'],
+    internalLinks: ['/web-development-services', '/web-application-development', '/saas-development', '/api-development'],
     
     schema: {
       serviceType: 'Full-Stack Development',
