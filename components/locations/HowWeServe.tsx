@@ -25,7 +25,7 @@ const ServiceCard = ({ title, description, delay }: { title: string; description
         <div className="w-2 h-2 rounded-full bg-violet"></div>
       </div>
       <div>
-        <h4 className="text-lg font-semibold text-ink mb-2">{title}</h4>
+        <h3 className="text-lg font-semibold text-ink mb-2">{title}</h3>
         <p className="text-ink-soft leading-relaxed">{description}</p>
       </div>
     </div>

@@ -194,9 +194,9 @@ export default function CaseStudiesPage() {
             <motion.div
               custom={0}
               variants={fadeUpVariants}
-              initial="hidden"
+              initial={false}
               animate="visible"
-              className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 md:mb-8"
+              className="hero-rise mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 md:mb-8"
             >
               <Circle className="h-2 w-2 fill-rose-500/80" />
 
@@ -208,8 +208,9 @@ export default function CaseStudiesPage() {
             <motion.div
               custom={1}
               variants={fadeUpVariants}
-              initial="hidden"
+              initial={false}
               animate="visible"
+              className="hero-rise"
             >
               <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl md:mb-6 md:text-6xl lg:text-7xl">
                 <span className="bg-gradient-to-b from-white to-white/80 bg-clip-text text-transparent">
@@ -221,8 +222,9 @@ export default function CaseStudiesPage() {
             <motion.div
               custom={2}
               variants={fadeUpVariants}
-              initial="hidden"
+              initial={false}
               animate="visible"
+              className="hero-rise"
             >
               <p className="mb-8 max-w-2xl text-base font-light leading-relaxed tracking-wide text-white/40 sm:text-lg md:text-xl">
                 {caseStudyPageHeader.subtitle}
@@ -232,15 +234,16 @@ export default function CaseStudiesPage() {
             <motion.div
               custom={2.5}
               variants={fadeUpVariants}
-              initial="hidden"
+              initial={false}
               animate="visible"
-              className="flex max-w-2xl gap-4"
+              className="hero-rise flex max-w-2xl gap-4"
             >
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-3.5 h-5 w-5 text-white/40" />
 
                 <input
                   type="text"
+                  aria-label="Search by title, tech, sector"
                   placeholder="Search by title, tech, sector..."
                   className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-11 pr-4 text-white backdrop-blur-sm transition-all placeholder:text-white/40 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
                   value={searchQuery}
@@ -248,8 +251,8 @@ export default function CaseStudiesPage() {
                 />
               </div>
 
-              <button className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-white/60 transition-colors hover:bg-white/10 hover:text-white">
-                <SlidersHorizontal className="h-5 w-5" />
+              <button type="button" aria-label="Filters" className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-white/60 transition-colors hover:bg-white/10 hover:text-white">
+                <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
                 <span className="hidden md:inline">Filters</span>
               </button>
             </motion.div>
@@ -262,7 +265,7 @@ export default function CaseStudiesPage() {
       <section className="relative bg-background py-12 md:py-20 lg:py-20">
         <div className="container mx-auto px-4 md:px-6">
           <div className="mb-8 flex items-center justify-between">
-            <p className="text-sm text-white/40">
+            <p className="text-sm text-white/65">
               Showing {paginatedStudies.length} of {filteredStudies.length} case
               studies
             </p>
@@ -271,13 +274,14 @@ export default function CaseStudiesPage() {
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="text-sm text-white/40 transition-colors hover:text-white"
+                className="text-sm text-white/65 transition-colors hover:text-white"
               >
                 Clear search
               </button>
             )}
           </div>
 
+          <h2 className="sr-only">Published case studies</h2>
           {paginatedStudies.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {paginatedStudies.map((study, index) => (
@@ -308,7 +312,7 @@ export default function CaseStudiesPage() {
             >
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1">
                 <Sparkles className="h-4 w-4 text-white/40" />
-                <span className="text-sm text-white/40">No results found</span>
+                <span className="text-sm text-white/65">No results found</span>
               </div>
 
               <h3 className="text-xl font-semibold text-white/80">

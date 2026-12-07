@@ -7,7 +7,6 @@ import { IndustrySolutionSection } from '@/components/industry/IndustrySolutionS
 import { IndustryCapabilities } from '@/components/industry/IndustryCapabilities';
 import { IndustryComparison } from '@/components/industry/IndustryComparison';
 import { IndustryProcess } from '@/components/industry/IndustryProcess';
-import { IndustryOutcome } from '@/components/industry/IndustryOutcome';
 import { IndustryBusinessCase } from '@/components/industry/IndustryBusinessCase';
 import { IndustryFAQ } from '@/components/industry/IndustryFAQ';
 import type { IndustryPage } from '@/data/industries';
@@ -27,7 +26,6 @@ export default function IndustryPageClient({ data }: IndustryPageClientProps) {
         <IndustryCapabilities data={data.capabilities} />
         <IndustryComparison data={data.comparison} />
         <IndustryProcess data={data.process} />
-        <IndustryOutcome data={data.outcome} />
         <IndustryBusinessCase data={data.businessCase} />
         <IndustryFAQ faqs={data.faqs} />
       </div>

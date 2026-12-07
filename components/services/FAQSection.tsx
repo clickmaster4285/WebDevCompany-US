@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { HelpCircle, ChevronDown, Sparkles, Search } from "lucide-react";
 import { FAQ } from "@/data/services";
+import { FaqPanel } from "@/components/ui/faq-panel";
 
 interface FAQSectionProps {
   faqs: FAQ[];
@@ -157,6 +158,7 @@ export function FAQSection({ faqs }: FAQSectionProps) {
                       }`}
                       onClick={() => toggle(index)}
                       aria-expanded={isOpen}
+                      aria-controls={`service-faq-answer-${index}`}
                     >
                       {/* Number badge */}
                       <span
@@ -189,34 +191,21 @@ export function FAQSection({ faqs }: FAQSectionProps) {
                     </button>
 
                     {/* Answer */}
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={
-                            shouldReduceMotion
-                              ? { height: "auto", opacity: 1 }
-                              : { height: 0, opacity: 0 }
-                          }
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={
-                            shouldReduceMotion
-                              ? { height: 0, opacity: 0 }
-                              : { height: 0, opacity: 0 }
-                          }
-                          transition={
-                            shouldReduceMotion
-                              ? { duration: 0 }
-                              : { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const }
-                          }
-                        >
-                          <div className="border-t border-border/40 px-6 pb-6 pt-4 md:px-7">
-                            <p className="leading-relaxed text-ink-soft">
-                              {faq.answer}
-                            </p>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    <FaqPanel open={isOpen} id={`service-faq-answer-${index}`}>
+                      <div className="border-t border-border/40 px-6 pb-6 pt-4 md:px-7">
+                        <p className="leading-relaxed text-ink-soft">
+                          {faq.answer}
+                        </p>
+                        {faq.faqPage ? (
+                          <Link
+                            href={`/faqs/${faq.faqPage}`}
+                            className="mt-3 inline-flex text-sm font-semibold text-violet transition-colors hover:text-violet/80"
+                          >
+                            Read the full answer →
+                          </Link>
+                        ) : null}
+                      </div>
+                    </FaqPanel>
                   </div>
                 </motion.div>
               );

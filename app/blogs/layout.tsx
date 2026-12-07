@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = getMetadata({
-  title: "Blog",
+  title: "Web Development Blog & Guides",
   description: "Insights, guides, and best practices for web development, SaaS, eCommerce, and digital strategy from the Clickmasters team.",
   slug: "blogs",
 });

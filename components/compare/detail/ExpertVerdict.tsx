@@ -1,8 +1,9 @@
 type ExpertVerdictProps = {
   content?: string;
+  topic?: string;
 };
 
-export function ExpertVerdict({ content }: ExpertVerdictProps) {
+export function ExpertVerdict({ content, topic }: ExpertVerdictProps) {
   if (!content) return null;
 
   return (
@@ -16,7 +17,7 @@ export function ExpertVerdict({ content }: ExpertVerdictProps) {
               </p>
 
               <h2 className="mt-2 text-2xl font-black tracking-[-0.04em] text-slate-950 md:text-3xl">
-                The honest recommendation
+                {topic ? `The honest recommendation: ${topic}` : "The honest recommendation"}
               </h2>
             </div>
 

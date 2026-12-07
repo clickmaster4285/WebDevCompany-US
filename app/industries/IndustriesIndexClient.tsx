@@ -65,9 +65,9 @@ export default function IndustriesIndexClient({ industries }: Props) {
 
         <motion.div
           variants={containerVariants}
-          initial={isReduced ? 'visible' : 'hidden'}
+          initial={false}
           animate="visible"
-          className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8"
+          className="hero-rise relative mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8"
         >
           <motion.div variants={itemVariants} className="mb-5">
             <Breadcrumb customLabels={{ industries: 'Industries' }} />

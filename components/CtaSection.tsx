@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { useGsap } from "@/lib/gsap";
+import { withGsapNear } from "@/lib/gsap";
 import { HeroBrowserScene } from "./HeroBrowserScene";
 
 function MagneticButton({
@@ -68,11 +68,10 @@ export function CtaSection() {
   const root = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const { gsap } = useGsap();
-
   useEffect(() => {
-    if (!gsap || !root.current) return;
-
+    const el = root.current;
+    if (!el) return;
+    return withGsapNear(el, ({ gsap }) => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         scene.current,
@@ -104,7 +103,8 @@ export function CtaSection() {
     }, root);
 
     return () => ctx.revert();
-  }, [gsap]);
+    });
+  }, []);
 
   return (
     <section ref={root} id="contact" className="relative overflow-hidden py-12 md:py-20">

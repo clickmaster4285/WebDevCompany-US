@@ -1,11 +1,13 @@
 type DecisionSnapshotProps = {
   leftOption: string;
   rightOption: string;
+  topic?: string;
 };
 
 export function DecisionSnapshot({
   leftOption,
   rightOption,
+  topic,
 }: DecisionSnapshotProps) {
   const cards = [
     {
@@ -36,19 +38,19 @@ export function DecisionSnapshot({
 
   return (
     <section className="px-6 pb-12">
-      <div className="layout-container px-18">
+      <div className="layout-container px-4 sm:px-6 md:px-18">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm font-black uppercase tracking-[0.25em] text-violet">
               Decision Snapshot
             </p>
 
-            <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-slate-950 md:text-4xl">
-              Quick winner by situation
+            <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-ink md:text-4xl">
+              {topic ? `Quick winner by situation: ${topic}` : "Quick winner by situation"}
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-6 text-slate-500">
+          <p className="max-w-md text-sm leading-6 text-slate-400">
             Use this as a fast decision filter before reading the full matrix.
           </p>
         </div>
@@ -69,7 +71,7 @@ export function DecisionSnapshot({
                 </span>
               </div>
 
-              <p className="mt-6 text-xs font-black uppercase tracking-[0.22em] text-slate-400">
+              <p className="mt-6 text-xs font-black uppercase tracking-[0.22em] text-slate-500">
                 {card.label}
               </p>
 

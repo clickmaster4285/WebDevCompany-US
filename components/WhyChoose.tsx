@@ -137,12 +137,11 @@ export function WhyChooseSection() {
       <div className="absolute inset-0 z-0">
         <Image
           src="/why.jpg"
-          alt="Why choose ClickMasters"
+          alt=""
           fill
           sizes="100vw"
           quality={60}
           className="object-cover"
-          priority
         />
         {/* Dark overlays */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/80" />

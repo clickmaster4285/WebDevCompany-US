@@ -12,6 +12,9 @@ import {
   erpAntiFlickerCss,
   erpAntiFlickerScript,
 } from "@/lib/cms/anti-flicker";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/analytics/GoogleTagManager";
+import { generateSiteSchema } from "@/lib/schema/siteSchema";
 import "./globals.css";
 
 // ── Font optimization ──────────────────────────────────────────────────────
@@ -122,17 +125,8 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-5WXTD44P"
-          strategy="beforeInteractive"
-        />
-        <Script id="google-tag-manager" strategy="beforeInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-          `}
-        </Script>
+        {/* Google Tag Manager: NEXT_PUBLIC_GTM_ID, nothing when unset (README, Analytics). */}
+        <GoogleTagManager />
         {antiFlicker && (
           <>
             <style dangerouslySetInnerHTML={{ __html: erpAntiFlickerCss }} />
@@ -148,6 +142,7 @@ export default async function RootLayout({
         className="min-h-full w-full flex flex-col"
         suppressHydrationWarning
       >
+        <GoogleTagManagerNoScript />
         {/* Must stay before {children}: see ErpPageEdits for why. Renders no DOM. */}
         <ErpPageEdits
           editedSlugs={editedSlugs}
@@ -164,6 +159,7 @@ export default async function RootLayout({
           `}
         </Script>
 
+        <JsonLd data={generateSiteSchema()} />
         <GlobalSpotlight />
         <CmsNavProvider header={cmsHeaderNav} footer={cmsFooterColumns}>
           {children}

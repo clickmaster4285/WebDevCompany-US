@@ -2,7 +2,6 @@ import dynamic from "next/dynamic";
 import { Nav } from "@/components/Nav";
 import { HeroSection } from "@/components/HeroSection";
 import { Partners } from "@/components/Partners";
-import { generateHomeSchema } from "@/lib/schema/homeSchema";
 import { Metadata } from "next";
 import { getMetadata } from "@/lib/metadata";
 import { withEditedSeo } from "@/lib/cms/metadata";
@@ -102,23 +101,17 @@ const Testimonials = dynamic(
 const baseMetadata: Metadata = getMetadata({
   title: "USA Web Development Company",
   description:
-    "ClickMasters builds custom websites, web applications, and eCommerce stores for US businesses. Call +1 325 202 4074.",
+    "ClickMasters is a USA web development company building custom websites, web applications, and eCommerce stores for US businesses. Call +1 325 202 4074.",
   slug: "",
 });
 
- // Generate the JSON-LD schema
-  const jsonLd = generateHomeSchema();
 export default function HomePage() {
   return (
 
     <>
 
 
-    {/* Inject the structured data for SEO */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    {/* Organization + WebSite JSON-LD is emitted sitewide by app/layout.tsx. */}
 
 
     <main className="relative w-full overflow-x-hidden bg-background text-ink">

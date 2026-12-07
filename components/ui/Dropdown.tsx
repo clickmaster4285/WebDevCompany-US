@@ -146,9 +146,9 @@ export function Dropdown({
             </div>
 
             <div className="p-4">
-              <h4 className="line-clamp-2 text-sm font-bold text-slate-900">
+              <p className="line-clamp-2 text-sm font-bold text-slate-900">
                 {item.label}
-              </h4>
+              </p>
 
               {item.description && (
                 <p className="mt-1 text-xs text-slate-500 line-clamp-1">
@@ -329,10 +329,13 @@ export function Dropdown({
         {trigger}
       </div>
 
-      {/* Dropdown menu */}
-      {isOpen && (
-        <div 
-          className={`absolute left-1/2 top-full mt-4 ${width} -translate-x-1/2 rounded-2xl border border-slate-200 bg-white shadow-2xl`}
+      {/* Dropdown menu: always in the HTML so crawlers see every menu link;
+          hidden (and inert) while closed. */}
+      <div
+          className={`absolute left-1/2 top-full mt-4 ${width} -translate-x-1/2 rounded-2xl border border-slate-200 bg-white shadow-2xl ${
+            isOpen ? "" : "invisible pointer-events-none opacity-0"
+          }`}
+          inert={!isOpen}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
@@ -340,9 +343,9 @@ export function Dropdown({
             {/* Left sidebar - Categories (hidden when showSidebar is false) */}
             {showSidebar && (
               <div className={`${getSidebarWidth()} bg-slate-100 p-5`}>
-                <h3 className="text-lg font-bold text-slate-950">
+                <p className="text-lg font-bold text-slate-950">
                   {sections[0]?.title?.split(" ")[0] || "Menu"}
-                </h3>
+                </p>
 
                 <div className="mt-4 space-y-2">
                   {sections.map((section) => {
@@ -376,9 +379,9 @@ export function Dropdown({
             <div className={`p-5 ${!showSidebar ? "w-full" : ""}`}>
               <div className="mb-4 flex items-center justify-between">
                 <div>
-                  <h3 className="text-2xl font-bold text-violet">
+                  <p className="text-2xl font-bold text-violet">
                     {activeSection.title}
-                  </h3>
+                  </p>
                   {activeSection.description && (
                     <p className="mt-1 text-sm text-slate-500">
                       {activeSection.description}
@@ -398,12 +401,18 @@ export function Dropdown({
                 )}
               </div>
 
-              {/* Conditionally render cards or links */}
-              {variant === "cards" ? renderCards(activeSection) : renderLinks(activeSection)}
+              {/* Every section is rendered; only the active one is shown. */}
+              {sections.map((section) => (
+                <div
+                  key={section.title}
+                  className={section.title === activeSection.title ? undefined : "hidden"}
+                >
+                  {variant === "cards" ? renderCards(section) : renderLinks(section)}
+                </div>
+              ))}
             </div>
           </div>
         </div>
-      )}
     </div>
   );
 }

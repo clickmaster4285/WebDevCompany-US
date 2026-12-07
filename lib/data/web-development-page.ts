@@ -28,7 +28,7 @@ export const webDevelopmentPageData = {
       primary_cta: "Book a 30-minute scoping consultation",
       secondary_cta: "Request a sample scope & estimate",
       social_proof: {
-        placeholder: "[PLACEHOLDER: Clutch rating · G2 rating · '4.9/5 across N verified reviews']",
+        placeholder: "",
         industries: [
           "SaaS",
           "Healthcare",
@@ -272,7 +272,7 @@ export const webDevelopmentPageData = {
     case_study: {
       title: "Representative Outcome",
       proof_disclosure:
-        "Illustrative of typical engagements; figures are representative ranges, not a specific named client. Real, named case studies available under NDA on request. [PLACEHOLDER: replace with verified client case study.]",
+        "Illustrative of typical engagements; figures are representative ranges, not a specific named client. Real, named case studies available under NDA on request.",
       challenge:
         "A mid-market B2B services company was generating strong ad-driven traffic but converting poorly. The site was visually fine but architecturally weak: slow, a nine-field lead form, no CRM integration, and a CMS only developers could touch.",
       solution:

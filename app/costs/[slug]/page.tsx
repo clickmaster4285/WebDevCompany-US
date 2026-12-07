@@ -2,7 +2,7 @@
 
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { getCostPageBySlug, getAllCostSlugs, costData } from "@/data/costdata";
+import { getCostPageBySlug, getAllCostSlugs } from "@/data/costdata";
 import { CostHero } from "@/components/costs/CostHero";
 import { CostCredibilityBar } from "@/components/costs/CostCredibilityBar";
 import { CostBreakdown } from "@/components/costs/CostBreakdown";
@@ -22,7 +22,7 @@ import { getMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RelatedPages } from "@/components/seo/RelatedPages";
 import { breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
-import { serviceForCost } from "@/lib/related";
+import { relatedCostLinks, serviceForCost } from "@/lib/related";
 
 export async function generateStaticParams() {
   const slugs = getAllCostSlugs();
@@ -43,7 +43,7 @@ async function baseGenerateMetadata({
   }
 
   return getMetadata({
-    title: page.title,
+    title: page.metaTitle ?? page.title,
     description: page.metaDescription,
     slug: `costs/${page.slug}`,
   });
@@ -58,10 +58,8 @@ export default async function CostPage({ params }: PageProps) {
   }
 
   const parentService = serviceForCost(page.slug);
-  const otherCosts = Object.values(costData)
-    .filter((item) => item.slug !== page.slug)
-    .slice(0, 4)
-    .map((item) => ({ href: `/costs/${item.slug}`, label: item.title }));
+  // Topically related guides (previously the same first four on every page).
+  const otherCosts = relatedCostLinks(page.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",

@@ -38,9 +38,9 @@ export function AnimatedCTA({ cta }: { cta: any }) {
               {cta.label}
             </p>
 
-            <h3 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-slate-950 md:text-4xl">
+            <p className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-slate-950 md:text-4xl">
               {cta.title}
-            </h3>
+            </p>
 
             <p className="mt-4 max-w-2xl text-[15px] leading-7 text-slate-600">
               {cta.description}
@@ -66,6 +66,7 @@ export function AnimatedCTA({ cta }: { cta: any }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href={cta.primaryHref}
+                prefetch={cta.primaryHref === "/" || cta.primaryHref.startsWith("/#") ? false : undefined}
                 className="rounded-full bg-violet px-6 py-3 text-sm font-black text-white shadow-lg shadow-violet/20 transition hover:-translate-y-0.5 hover:bg-slate-950"
               >
                 {cta.primaryText} →
@@ -73,6 +74,7 @@ export function AnimatedCTA({ cta }: { cta: any }) {
 
               <Link
                 href={cta.secondaryHref}
+                prefetch={cta.secondaryHref === "/" || cta.secondaryHref.startsWith("/#") ? false : undefined}
                 className="rounded-full border border-slate-200 px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-violet hover:text-violet"
               >
                 {cta.secondaryText}
@@ -82,7 +84,7 @@ export function AnimatedCTA({ cta }: { cta: any }) {
         </motion.div>
 
         <div className="relative border-t border-slate-100 bg-slate-50 p-7 lg:border-l lg:border-t-0">
-          <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-400">
+          <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-600">
             Fit Check
           </p>
 
@@ -100,7 +102,7 @@ export function AnimatedCTA({ cta }: { cta: any }) {
                 }}
                 className="rounded-2xl bg-white p-4 shadow-[0_18px_55px_rgba(15,23,42,0.08)]"
               >
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
                   {label}
                 </p>
                 <p className="mt-1 text-sm font-semibold text-slate-800">

@@ -43,7 +43,7 @@ export function TechnologyDetailPage({
 
       {hasSubPages ? (
         /* Split layout: main content left, sub-pages sidebar right */
-        <section className="layout-container grid gap-8 md:px-18 py-10 lg:grid-cols-[1fr_340px]">
+        <section className="layout-container grid grid-cols-[minmax(0,1fr)] gap-8 md:px-18 py-10 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0">
             {/* Embedded TOC — visible on all screens, sticky at top of content */}
             {/* <div className="sticky top-24 z-10 mb-8">
@@ -53,7 +53,7 @@ export function TechnologyDetailPage({
               />
             </div> */}
 
-            <div className="grid gap-6">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
               {copy.sections.map((section: any, index: number) => (
                 <TechnologySectionRenderer
                   key={`${section.heading}-${index}`}
@@ -71,10 +71,10 @@ export function TechnologyDetailPage({
         </section>
       ) : (
         /* Default layout: TOC left, content right */
-        <section className="layout-container grid gap-8 md:px-18 py-10 lg:grid-cols-[280px_1fr]">
+        <section className="layout-container grid grid-cols-[minmax(0,1fr)] gap-8 md:px-18 py-10 lg:grid-cols-[280px_minmax(0,1fr)]">
           <TechnologyTableOfContents sections={copy.sections} />
 
-          <div className="min-w-0 grid gap-6">
+          <div className="min-w-0 grid grid-cols-[minmax(0,1fr)] gap-6">
             {copy.sections.map((section: any, index: number) => (
               <TechnologySectionRenderer
                 key={`${section.heading}-${index}`}

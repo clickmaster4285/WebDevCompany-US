@@ -1,7 +1,7 @@
 // lib/siteConfig.ts
 
 export const siteConfig = {
-  name: "Clickmasters",
+  name: "ClickMasters",
   legalName: "Clickmasters Web Development Company",
   // IMPORTANT: No trailing slash at the end
   url: "https://clickmasterswebdevelopmentcompany.com", 

@@ -40,10 +40,10 @@ export const AboveTheFold: React.FC<AboveTheFoldProps> = ({
 
       <div className="relative layout-container px-4">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="text-center"
+          className="hero-rise text-center"
         >
           <div className="mb-6 text-left">
             <Breadcrumb customLabels={{ locations: 'Locations' }} />
@@ -85,7 +85,7 @@ export const AboveTheFold: React.FC<AboveTheFoldProps> = ({
 
           <div className="mt-6 flex items-center justify-center gap-2 text-sm text-ink-mute">
             <span className="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-            <span>Trusted by {city} businesses</span>
+            <span>Serving {city} businesses</span>
             <span className="text-slate-600">·</span>
             <span>{primarySectors.slice(0, 3).join(', ')}</span>
           </div>

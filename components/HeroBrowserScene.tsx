@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useEffect, useRef } from "react";
+import { whenNearViewport } from "@/lib/when-near-viewport";
 import type * as THREE_TYPE from "three";
 
 /**
@@ -30,8 +31,8 @@ export function HeroBrowserScene() {
     let cleanup = () => {};
     let mounted = true;
 
-    // ── Async Three.js setup ───────────────────────────────────────────
-    (async () => {
+    // ── Async Three.js setup (only once the scene nears the viewport) ──
+    const init = async () => {
       // Guard: component unmounted before Three.js finished loading
       if (!mounted) return;
 
@@ -300,9 +301,10 @@ export function HeroBrowserScene() {
       document.addEventListener("visibilitychange", handleVisibilityChange);
 
       // ── Animation loop ───────────────────────────────────────────────
-      const clock = new THREE.Clock();
+      const clock = new THREE.Timer();
       const animate = () => {
-        const t = clock.getElapsedTime();
+        clock.update();
+        const t = clock.getElapsed();
 
         // Only update & render when visible — saves 100% GPU when offscreen
         if (isVisible) {
@@ -347,10 +349,24 @@ export function HeroBrowserScene() {
           el.removeChild(renderer.domElement);
         }
       };
-    })();
+    };
+    // Decorative only: never mounted on phones (<768px), and the three.js
+    // download starts when the browser is idle after the scene nears view.
+    if (window.matchMedia("(max-width: 767px)").matches) return;
+    let idle = 0;
+    const cancelWait = whenNearViewport(el, () => {
+      if ("requestIdleCallback" in window) {
+        idle = window.requestIdleCallback(() => void init(), { timeout: 2000 });
+      } else {
+        idle = setTimeout(() => void init(), 200) as unknown as number;
+      }
+    });
 
     return () => {
       mounted = false;
+      cancelWait();
+      if ("cancelIdleCallback" in window) window.cancelIdleCallback(idle);
+      else clearTimeout(idle);
       cleanup();
     };
   }, []);

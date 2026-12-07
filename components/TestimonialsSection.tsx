@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { useGsap } from "@/lib/gsap";
+import { withGsapNear } from "@/lib/gsap";
 import p1 from "@/public/assets/testimonial-1.jpg";
 import p2 from "@/public/assets/testimonial-2.jpg";
 
@@ -25,7 +25,9 @@ export function TestimonialsSection() {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const { gsap, ScrollTrigger } = useGsap();
+    const el = root.current;
+    if (!el) return;
+    return withGsapNear(el, ({ gsap, ScrollTrigger }) => {
     
     // Fallback registration to ensure ScrollTrigger is active
     if (gsap && ScrollTrigger) {
@@ -104,6 +106,7 @@ export function TestimonialsSection() {
 
     // Cleanup GSAP context on unmount
     return () => ctx.revert();
+    });
   }, []);
 
   return (

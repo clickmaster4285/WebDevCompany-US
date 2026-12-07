@@ -33,7 +33,7 @@ export function TechnologySubPagesSidebar({ parent, subPages }: Props) {
               <p className="text-sm font-bold text-slate-900 leading-tight truncate">
                 {parent.title}
               </p>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5">
                 {subPages.length} industry applications
               </p>
             </div>
@@ -72,7 +72,7 @@ export function TechnologySubPagesSidebar({ parent, subPages }: Props) {
                   >
                     {subPage.title}
                   </p>
-                  <p className="mt-0.5 text-[10px] text-slate-400 line-clamp-1 xl:text-xs">
+                  <p className="mt-0.5 text-[10px] text-slate-500 line-clamp-1 xl:text-xs">
                     {subPage.excerpt}
                   </p>
                 </div>

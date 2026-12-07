@@ -47,9 +47,9 @@ export const WhatBusinessesNeed: React.FC<WhatBusinessesNeedProps> = ({
         </div>
 
         <div className="glass rounded-2xl p-6 border border-white/5">
-          <h4 className="text-sm font-semibold text-violet uppercase tracking-wider mb-4">
+          <h3 className="text-sm font-semibold text-violet uppercase tracking-wider mb-4">
             Market Reality
-          </h4>
+          </h3>
           <p className="text-ink-soft leading-relaxed">
             The local market reality compounds it: {city} has a crowded field of agencies, 
             ranging from large shops to freelancers — quality and seniority vary widely. 

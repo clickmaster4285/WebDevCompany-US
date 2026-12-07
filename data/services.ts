@@ -76,18 +76,6 @@ export interface ProcessData {
   steps: ProcessStep[];
 }
 
-export interface OutcomeMetric {
-  kpi: string;
-  result: string;
-  whyItMatters: string;
-}
-
-export interface OutcomeData {
-  challenge: string;
-  solution: string;
-  metrics: OutcomeMetric[];
-}
-
 export interface BusinessCaseData {
   heading: string;
   content: string;
@@ -97,6 +85,8 @@ export interface BusinessCaseData {
 export interface FAQ {
   question: string;
   answer: string;
+  /** Slug of the /faqs page with the full answer, when one covers it. */
+  faqPage?: string;
 }
 
 export interface CTAData {
@@ -129,7 +119,6 @@ export interface ServicePageData {
   capabilities: CapabilitiesData;
   comparison: ComparisonData;
   process: ProcessData;
-  outcome: OutcomeData;
   businessCase: BusinessCaseData;
   faqs: FAQ[];
   cta: CTAData;
@@ -185,7 +174,7 @@ export const serviceData: Record<string, ServicePageData> = {
     
     featuredAnswer: {
       question: 'What are web development services?',
-      answer: 'Web development is the process of building the functional backbone of a website: the code, databases, integrations, and infrastructure that let a design actually work in a browser. It covers everything from front-end interactivity to back-end logic, hosting, and security, and it’s the layer that determines whether a beautiful design actually performs under real traffic.'
+      answer: 'Web development is the process of building the functional backbone of a website: the code, databases, integrations, and infrastructure that let a design actually work in a browser. It covers everything from front-end interactivity to back-end logic, hosting, and security, and it’s the layer that determines whether a beautiful design actually performs under real traffic. As a full-service web development company, we offer front-end web development services (responsive, accessible interfaces that work on every screen), back-end and API development, e-commerce web development services on Shopify, WooCommerce, and Magento, and ongoing maintenance.'
     },
     
     problemSection: {
@@ -340,27 +329,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A growing US-based B2B services company was generating strong ad-driven traffic but converting poorly. The site was visually fine but architecturally weak: slow to load, breaking on mobile, and lacking clean code for Google to crawl effectively.',
-      solution: 'We rebuilt the site using a search-first architecture. We implemented clean, semantic code, cut load times to under three seconds, ensured flawless mobile responsiveness, and structured the data for rich snippets.',
-      metrics: [
-        {
-          kpi: 'Organic Traffic',
-          result: 'Significant Lift',
-          whyItMatters: 'Clean code and schema markup allowed Google to crawl and rank the site effectively from day one.'
-        },
-        {
-          kpi: 'Page Load Time',
-          result: 'Cut by >50%',
-          whyItMatters: 'Lower bounce, higher conversion, and better search rankings.'
-        },
-        {
-          kpi: 'Mobile Conversions',
-          result: 'Improved Drastically',
-          whyItMatters: 'Responsive layouts ensured the site performed perfectly on every device.'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Business Case',
@@ -376,10 +344,12 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'How much does professional web development cost in the US?',
+        faqPage: 'why-is-web-development-expensive',
         answer: 'Pricing typically depends on scope: a small business site may start in the low thousands, while a custom enterprise build with integrations and custom functionality runs higher. We scope every project individually after understanding your requirements.'
       },
       {
         question: 'How long does it take to build a website?',
+        faqPage: 'how-long-to-build-a-website',
         answer: 'A standard business website usually takes four to eight weeks from kickoff to launch. Larger, custom-built platforms with complex integrations can take longer, depending on scope.'
       },
       {
@@ -388,6 +358,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'Do you build websites for specific platforms like WordPress or Shopify?',
+        faqPage: 'wordpress-vs-custom-website',
         answer: 'Yes, we develop on WordPress, Shopify, custom frameworks, and headless architectures depending on what best fits your business needs.'
       }
     ],
@@ -527,7 +498,7 @@ export const serviceData: Record<string, ServicePageData> = {
     },
     
     comparison: {
-      heading: 'Why Enterprises Choose Us Over a Big-Four Digital Practice or a Body Shop',
+      heading: 'Why Enterprises Choose Us Over a Big-Four Practice or a Body Shop',
       intro: 'At the enterprise level, your alternatives are a large consulting firm\'s digital practice, an offshore body shop scaled to enterprise headcount, or an internal build. Here\'s the honest trade-off.',
       options: [
         {
@@ -582,32 +553,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A financial-services organization needed to replatform a customer portal that couldn\'t integrate with its core systems, couldn\'t pass a tightening security standard, and required a developer for every content change. Three business units had conflicting requirements and the previous vendor had stalled in security review.',
-      solution: 'We led with integration and security architecture, cleared the security review before building, and delivered a composable platform serving all three business units from a shared core with role-based access. Governance was handled through a defined RACI and biweekly stakeholder demos.',
-      metrics: [
-        {
-          kpi: 'Security review',
-          result: 'Passed first cycle',
-          whyItMatters: 'Project unblocked; timeline protected'
-        },
-        {
-          kpi: 'System integrations',
-          result: 'Manual → automated',
-          whyItMatters: 'Eliminated cross-team data handoffs'
-        },
-        {
-          kpi: 'Business units served',
-          result: '1 → 3 on one platform',
-          whyItMatters: 'Removed duplicate systems and cost'
-        },
-        {
-          kpi: 'Content change cycle',
-          result: 'Developer-gated → self-serve',
-          whyItMatters: 'Each unit operates independently'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Enterprise Business Case',
@@ -783,7 +728,7 @@ export const serviceData: Record<string, ServicePageData> = {
     },
     
     comparison: {
-      heading: 'Why Founders Choose Us Over an Offshore Team, a Dev Shop, or a First Hire',
+      heading: 'Why Founders Choose Us Over an Offshore Team, Dev Shop, or First Hire',
       intro: 'Your options for building the product are an offshore team, a generalist dev shop, a technical co-founder or first hire, or us. The right answer depends on your stage and what\'s at stake.',
       options: [
         {
@@ -844,32 +789,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A funded B2B SaaS startup had an MVP built fast and cheap that was winning SMB customers but losing every enterprise deal — it was single-tenant, couldn\'t isolate data, and couldn\'t pass a security questionnaire. The architecture also couldn\'t handle the user growth the next round required.',
-      solution: 'We re-architected to proper multi-tenancy with tenant isolation, built SOC 2-ready security in, and moved to infrastructure whose cost decoupled from user count — sequenced so the product kept selling throughout. We instrumented the activation funnel so product decisions ran on data.',
-      metrics: [
-        {
-          kpi: 'Enterprise segment',
-          result: 'Locked out → open',
-          whyItMatters: 'Larger deals and higher multiples now winnable'
-        },
-        {
-          kpi: 'Scale ceiling',
-          result: '~hundreds → tens of thousands of users',
-          whyItMatters: 'Growth without a rebuild'
-        },
-        {
-          kpi: 'Infrastructure cost curve',
-          result: 'Linear → sublinear vs. users',
-          whyItMatters: 'Scaling now builds margin'
-        },
-        {
-          kpi: 'Security questionnaire',
-          result: 'Failed → passed',
-          whyItMatters: 'Enterprise procurement unblocked'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Founder & Investor Business Case',
@@ -889,6 +808,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'What tech stack do you use for SaaS development?',
+        faqPage: 'best-tech-stack-for-web-app',
         answer: 'We select the stack based on your product\'s needs, commonly using modern frameworks like React or Vue on the front end with Node.js, Python, or Ruby on the back end, deployed on cloud infrastructure like AWS or GCP.'
       },
       {
@@ -901,6 +821,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'Will we own the IP and code?',
+        faqPage: 'do-i-own-my-website',
         answer: 'Entirely — code, infrastructure, and documentation. For a company whose value is its product, anything less is unacceptable, and we agree. No lock-in, full handoff to your team whenever you hire, and we earn the relationship by being worth keeping.'
       }
     ],
@@ -918,7 +839,7 @@ export const serviceData: Record<string, ServicePageData> = {
       note: 'Focused MVP: $50K–$150K; complex platform/scale-stage: $150K–$500K+'
     },
     
-    internalLinks: ['/web-development-services', '/web-application-development', '/custom-web-development'],
+    internalLinks: ['/web-development-services', '/web-application-development', '/custom-web-development', '/api-development'],
     
     schema: {
       serviceType: 'SaaS Development',
@@ -1106,32 +1027,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A DTC brand doing several million in revenue had strong paid traffic but a conversion rate well below its category, a slow mobile experience, and manual fulfillment that ate margin as it grew.',
-      solution: 'We rebuilt the store on Shopify Plus with a conversion-engineered product and checkout experience, cut mobile load time substantially, and integrated inventory and fulfillment to automate the operations that were costing staff time.',
-      metrics: [
-        {
-          kpi: 'Conversion rate',
-          result: '~1.8% → ~2.6%',
-          whyItMatters: '~44% more revenue from the same traffic'
-        },
-        {
-          kpi: 'Mobile load time',
-          result: 'Cut by ~half',
-          whyItMatters: 'Lower bounce, higher mobile conversion'
-        },
-        {
-          kpi: 'Fulfillment',
-          result: 'Manual → automated',
-          whyItMatters: 'Margin protected as volume grew'
-        },
-        {
-          kpi: 'AOV',
-          result: 'Up ~15%',
-          whyItMatters: 'Bundling and merchandising lifted order value'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Commerce Business Case',
@@ -1147,10 +1042,12 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'What eCommerce platforms do you build on?',
+        faqPage: 'best-platform-for-online-store',
         answer: 'We work with Shopify, Shopify Plus, WooCommerce, Magento, and fully custom headless commerce builds, depending on your catalog size and business needs. We recommend the platform that offers the best return for your specific stage.'
       },
       {
         question: 'Can you migrate my existing store to a new platform?',
+        faqPage: 'how-to-migrate-website',
         answer: 'Yes, we handle full store migrations, including products, customer data, and SEO redirects, to avoid ranking loss during the switch. We treat traffic preservation as a core deliverable.'
       },
       {
@@ -1364,32 +1261,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A scaling DTC brand on a customized Shopify theme had decent traffic, a conversion rate below category benchmark, a store slowed by a stack of overlapping apps, and manual operations.',
-      solution: 'We rebuilt the store on a lean, conversion-engineered Shopify Plus theme, replaced redundant apps with targeted custom functionality, cut load time, and integrated fulfillment and inventory.',
-      metrics: [
-        {
-          kpi: 'Conversion rate',
-          result: '~1.9% → ~2.7%',
-          whyItMatters: '~42% more revenue from the same traffic'
-        },
-        {
-          kpi: 'Installed apps',
-          result: 'Cut by ~half',
-          whyItMatters: 'Faster store, lower monthly app cost'
-        },
-        {
-          kpi: 'Load time',
-          result: 'Down ~45%',
-          whyItMatters: 'Lower bounce, higher mobile conversion'
-        },
-        {
-          kpi: 'Operations',
-          result: 'Manual → automated',
-          whyItMatters: 'Margin protected through growth'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Shopify Business Case',
@@ -1409,6 +1280,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'Can you migrate my store from another platform to Shopify?',
+        faqPage: 'how-to-migrate-website',
         answer: 'Yes, we handle migrations from WooCommerce, Magento, and other platforms, preserving your SEO rankings and customer data. We treat traffic preservation as a core deliverable, not an afterthought.'
       },
       {
@@ -1417,6 +1289,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'How much does custom Shopify development cost?',
+        faqPage: 'cost-to-build-online-store',
         answer: 'Costs vary based on design complexity and required functionality. A custom theme build typically runs $15K–$60K; a Shopify Plus or app-heavy build $60K–$150K+. We provide a detailed quote after understanding your specific requirements.'
       }
     ],
@@ -1622,32 +1495,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A content-driven mid-market company was on a bloated premium theme with thirty-plus plugins: slow, repeatedly flagged for security issues, and so brittle that marketing needed a developer for every page.',
-      solution: 'We rebuilt on a lean custom theme, replaced redundant plugins with targeted custom code, hardened security, engineered Core Web Vitals, and configured a clean editing experience the marketing team could run independently.',
-      metrics: [
-        {
-          kpi: 'Page load time',
-          result: 'Cut by ~60%',
-          whyItMatters: 'Better rankings and conversion; lower bounce'
-        },
-        {
-          kpi: 'Plugins',
-          result: '30+ → single digits',
-          whyItMatters: 'Faster, more secure, far less fragile'
-        },
-        {
-          kpi: 'Security incidents',
-          result: 'Recurring → none',
-          whyItMatters: 'Breach risk and firefighting eliminated'
-        },
-        {
-          kpi: 'Marketing publish time',
-          result: 'Developer-gated → self-serve',
-          whyItMatters: 'Campaigns ship at marketing speed'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The WordPress Business Case',
@@ -1663,6 +1510,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'Is WordPress a good choice for my business website?',
+        faqPage: 'wordpress-vs-custom-website',
         answer: 'WordPress is a strong choice for content-heavy sites and businesses that want an easy-to-manage CMS with strong SEO capabilities. We can help you determine if it fits your specific goals, but for most US businesses focused on content and SEO, it is a highly effective platform.'
       },
       {
@@ -1675,6 +1523,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'Will my WordPress site be fast?',
+        faqPage: 'how-to-make-website-load-faster',
         answer: 'Yes, we prioritize lightweight custom code, image optimization, and caching configurations to keep load times fast. Because we avoid bloated pre-built themes and excessive plugins, your site stays fast even as you add content, which also supports better SEO rankings.'
       }
     ],
@@ -1722,7 +1571,7 @@ export const serviceData: Record<string, ServicePageData> = {
     
     hero: {
       heading: 'Web Design Services Focused on Usability and Conversion',
-      subheading: 'Good design isn\'t just how a website looks, it\'s how easily a visitor can find what they need and take action. Our web design services combine visual design with UI/UX research to build sites that are both attractive and genuinely easy to use. We design for US businesses across industries, translating brand identity into interfaces that reduce friction, guide attention, and increase conversions.',
+      subheading: 'Good design isn\'t just how a website looks, it\'s how easily a visitor can find what they need and take action. Our web design services combine visual design with UI/UX research to build sites that are both attractive and genuinely easy to use. We design for US businesses across industries, translating brand identity into interfaces that reduce friction, guide attention, and increase conversions. As a web design and web development company, we handle both in one team, so the site we design is the site that ships.',
       credibilityBar: [
         'Custom visual design',
         'Research & testing-based',
@@ -1736,8 +1585,8 @@ export const serviceData: Record<string, ServicePageData> = {
     },
     
     featuredAnswer: {
-      question: 'What are web design services (UI/UX)?',
-      answer: 'Web design (UI/UX) is the discipline of designing how a website looks and functions from a user\'s perspective. UI, or user interface, covers the visual layout, colors, and interactive elements, while UX, or user experience, focuses on how intuitive and efficient the overall journey feels for a visitor trying to complete a task.'
+      question: 'What Does a Web Design and Development Company Do?',
+      answer: 'A web design and development company designs how your site looks and works, then builds it. Web design (UI/UX) is the discipline of designing how a website looks and functions from a user\'s perspective. UI, or user interface, covers the visual layout, colors, and interactive elements, while UX, or user experience, focuses on how intuitive and efficient the overall journey feels for a visitor trying to complete a task.'
     },
     
     problemSection: {
@@ -1880,32 +1729,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A B2B SaaS company had a recently redesigned site that looked modern but converted below its old one. The value proposition was unclear above the fold, the path to demo was buried, and the mobile experience was weak.',
-      solution: 'We re-grounded the design in user research, rebuilt the homepage and key pages around a clear value proposition and an obvious path to demo, redesigned the mobile experience, and validated changes with testing.',
-      metrics: [
-        {
-          kpi: 'Demo conversion rate',
-          result: '~1.3% → ~2.4%',
-          whyItMatters: 'Nearly doubled qualified demos from the same traffic'
-        },
-        {
-          kpi: 'Bounce rate',
-          result: 'Down materially',
-          whyItMatters: 'Clearer value proposition held visitors'
-        },
-        {
-          kpi: 'Mobile conversion',
-          result: 'Up substantially',
-          whyItMatters: 'Mobile traffic finally converting'
-        },
-        {
-          kpi: 'Time to first meaningful action',
-          result: 'Reduced',
-          whyItMatters: 'Faster path to the action that matters'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Design Business Case',
@@ -1921,18 +1744,22 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'What\'s the difference between UI and UX design?',
+        faqPage: 'what-is-ux-design',
         answer: 'UI (User Interface) design focuses on the visual interface, like colors, buttons, and layout. UX (User Experience) design focuses on the overall experience and how easily users can accomplish their goals on your site. We handle both to ensure your site is both beautiful and highly usable.'
       },
       {
         question: 'Do you redesign existing websites or only build new ones?',
+        faqPage: 'how-often-redesign-website',
         answer: 'Both. We handle full redesigns of existing sites to improve performance and usability, as well as design for brand-new websites from the ground up.'
       },
       {
         question: 'How long does a website design project take?',
+        faqPage: 'how-long-to-build-a-website',
         answer: 'Most design projects take three to six weeks depending on the number of page templates required and the rounds of revisions needed. We establish a clear timeline during our initial strategy call.'
       },
       {
         question: 'Will the design be responsive on mobile devices?',
+        faqPage: 'should-website-be-mobile-first',
         answer: 'Yes, every design we deliver is fully responsive. We design and test across mobile, tablet, and desktop breakpoints to ensure a flawless experience for all users, regardless of device.'
       }
     ],
@@ -1995,7 +1822,7 @@ export const serviceData: Record<string, ServicePageData> = {
     
     featuredAnswer: {
       question: 'What is custom web development?',
-      answer: 'Custom web development means building a website or web application from the ground up using original code, rather than relying on pre-built themes, templates, or page builders. It gives businesses full control over functionality, performance, and scalability, which matters most when requirements go beyond what standard platforms support.'
+      answer: 'Custom web development means building a website or web application from the ground up using original code, rather than relying on pre-built themes, templates, or page builders. It gives businesses full control over functionality, performance, and scalability, which matters most when requirements go beyond what standard platforms support. The same applies to online stores: as a custom eCommerce web development company, we build bespoke storefronts and checkout flows when a platform theme can’t support how you sell.'
     },
     
     problemSection: {
@@ -2138,32 +1965,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'An operations-heavy mid-market company was running a core process across spreadsheets and an off-the-shelf tool it had bent badly out of shape — slow, error-prone, and consuming significant staff time daily, with a hard ceiling on growth.',
-      solution: 'We built a custom platform engineered to their actual workflow, automated the manual steps, and integrated it with their existing CRM and data systems so information flowed instead of being re-keyed.',
-      metrics: [
-        {
-          kpi: 'Manual processing time',
-          result: 'Cut by ~70%',
-          whyItMatters: 'Significant staff time recovered, permanently'
-        },
-        {
-          kpi: 'Error rate',
-          result: 'Down sharply',
-          whyItMatters: 'Fewer costly mistakes and rework'
-        },
-        {
-          kpi: 'Scale ceiling',
-          result: 'Removed',
-          whyItMatters: 'Process now supports growth it previously capped'
-        },
-        {
-          kpi: 'Data re-keying',
-          result: 'Eliminated',
-          whyItMatters: 'Systems integrated; one source of truth'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Custom Business Case',
@@ -2179,22 +1980,27 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'When does my business actually need custom web development?',
+        faqPage: 'build-vs-buy-website',
         answer: 'Custom development makes sense when your business has unique workflows, needs deep integrations with internal systems, or requires functionality that standard platforms and templates can\'t support. If a pre-built platform can handle your needs, we\'ll tell you to use that instead.'
       },
       {
         question: 'Is custom web development more expensive than using a platform like WordPress or Shopify?',
+        faqPage: 'wordpress-vs-custom-website',
         answer: 'Typically yes, since it involves building from scratch, but it also removes long-term platform limitations and manual workarounds. We\'ll help you determine if the investment fits your goals and ROI expectations.'
       },
       {
         question: 'What technologies do you use for custom builds?',
+        faqPage: 'best-language-for-web-development',
         answer: 'We select the stack based on your project\'s needs, commonly using modern frameworks like React, Vue, Node.js, and cloud infrastructure suited to your scale. The technology is chosen to serve the business requirements, not our preferences.'
       },
       {
         question: 'Can a custom-built site still be easy for my team to manage?',
+        faqPage: 'can-i-update-my-website-myself',
         answer: 'Yes, we build custom content management interfaces so your team can update content without needing a developer for routine changes. Empowering your team to manage the site independently is always a core design goal.'
       },
       {
         question: 'Do we own the code?',
+        faqPage: 'do-i-own-my-website',
         answer: 'Completely — all the code, infrastructure, and documentation, with no proprietary lock-in. You can take it in-house or move it anytime. With custom work especially, anything less would be unacceptable.'
       }
     ],
@@ -2400,32 +2206,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A growing services company served customers through email and manual processes that didn\'t scale, driving rising support load and a customer experience that was starting to cost retention.',
-      solution: 'We built a secure customer portal that automated the highest-volume requests, integrated it with their internal systems so staff and customers saw one source of truth, and engineered it to scale with their customer base.',
-      metrics: [
-        {
-          kpi: 'Support ticket volume',
-          result: 'Cut by ~50%',
-          whyItMatters: 'Lower support cost; staff freed for higher-value work'
-        },
-        {
-          kpi: 'Customer self-service',
-          result: 'Manual → 24/7 self-serve',
-          whyItMatters: 'Better experience; higher retention'
-        },
-        {
-          kpi: 'Process automation',
-          result: 'Significant manual work removed',
-          whyItMatters: 'Operating cost reduced as volume grew'
-        },
-        {
-          kpi: 'Scale',
-          result: 'Built for growth',
-          whyItMatters: 'Handles a growing customer base without rebuild'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Application Business Case',
@@ -2441,6 +2221,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'What\'s the difference between a website and a web application?',
+        faqPage: 'website-vs-web-application',
         answer: 'A website primarily presents information, while a web application allows users to interact with data, complete tasks, and perform actions, like managing accounts, processing transactions, or running reports. Applications demand more from architecture, security, and reliability because people depend on them operationally.'
       },
       {
@@ -2453,6 +2234,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'Do you provide ongoing support after the application launches?',
+        faqPage: 'do-i-need-to-maintain-my-website',
         answer: 'Yes, we offer ongoing maintenance, bug fixes, and feature development to support your application as your needs evolve. We are here to ensure the application remains reliable and scalable long after deployment.'
       }
     ],
@@ -2470,7 +2252,7 @@ export const serviceData: Record<string, ServicePageData> = {
       note: 'Focused application: $25K–$75K; complex portal/platform: $75K–$250K+'
     },
     
-    internalLinks: ['/web-development-services', '/saas-development', '/custom-web-development'],
+    internalLinks: ['/web-development-services', '/saas-development', '/custom-web-development', '/api-development'],
     
     schema: {
       serviceType: 'Web Application Development',
@@ -2499,7 +2281,7 @@ export const serviceData: Record<string, ServicePageData> = {
     uniquePositioning: 'High-volume Shopify Plus builds have less room for error; a checkout bug during a major sale event costs real revenue. We bring enterprise-level testing discipline to every Plus project, so your store holds up under pressure.',
     
     hero: {
-      heading: 'Shopify Plus Development for Brands That Have Outgrown Standard Shopify',
+      heading: 'Shopify Plus Development for Brands That Outgrew Standard Shopify',
       subheading: 'Shopify Plus earns its premium when you need control standard Shopify won\'t give you — a customizable checkout, real B2B, scripting, and automation at volume. We build Plus stores around those capabilities, engineered for the conversion and operational gains that justify the spend.',
       credibilityBar: [
         'Checkout & Functions customization',
@@ -2609,7 +2391,7 @@ export const serviceData: Record<string, ServicePageData> = {
     },
     
     comparison: {
-      heading: 'Why Brands Choose Us for Plus Over a Generalist or an Enterprise Platform',
+      heading: 'Why Brands Choose Us for Plus Over a Generalist or Enterprise Platform',
       intro: 'At the Plus level, you\'re weighing a Plus specialist against a generalist agency or a heavier enterprise platform. Here\'s the honest comparison.',
       options: [
         {
@@ -2670,32 +2452,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A scaling brand doing several thousand orders a month had outgrown standard Shopify: it couldn\'t optimize its checkout, ran wholesale through clunky workarounds, and handled promotions and fulfillment routing manually.',
-      solution: 'We migrated to Plus, customized the checkout and used Functions to optimize the conversion step, built native B2B for wholesale, and automated promotional and fulfillment workflows with Flow.',
-      metrics: [
-        {
-          kpi: 'Checkout conversion',
-          result: 'Up materially',
-          whyItMatters: 'Gains on the highest-traffic revenue step'
-        },
-        {
-          kpi: 'B2B revenue',
-          result: 'Workaround → first-class channel',
-          whyItMatters: 'Wholesale captured efficiently and grown'
-        },
-        {
-          kpi: 'Manual ops work',
-          result: 'Largely automated',
-          whyItMatters: 'Labor cost decoupled from order growth'
-        },
-        {
-          kpi: 'Peak reliability',
-          result: 'Held through spikes',
-          whyItMatters: 'No lost sales during high-traffic events'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Shopify Plus Business Case',
@@ -2907,32 +2663,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A content-driven brand with strong WordPress traffic was selling through a bloated WooCommerce setup — slow, repeatedly flagged for security issues, and poorly integrated with the content that drove its audience.',
-      solution: 'We rebuilt on a lean custom Woo store, replaced redundant extensions with targeted custom code, hardened security and re-architected hosting, engineered Core Web Vitals, and deeply integrated content with commerce.',
-      metrics: [
-        {
-          kpi: 'Load time',
-          result: 'Cut by ~55%',
-          whyItMatters: 'Higher conversion and better rankings'
-        },
-        {
-          kpi: 'Extensions',
-          result: 'Cut by ~half',
-          whyItMatters: 'Faster, more secure, far less fragile'
-        },
-        {
-          kpi: 'Content-to-sale path',
-          result: 'Disconnected → integrated',
-          whyItMatters: 'Audience converting into customers'
-        },
-        {
-          kpi: 'Security incidents',
-          result: 'Recurring → none',
-          whyItMatters: 'Breach risk and firefighting removed'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The WooCommerce Business Case',
@@ -2948,6 +2678,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'Is WooCommerce a good fit for a growing online store?',
+        faqPage: 'best-platform-for-online-store',
         answer: 'WooCommerce works well for merchants who want the flexibility of WordPress combined with strong content marketing capabilities. We can help evaluate if it fits your specific catalog and growth plans.'
       },
       {
@@ -2956,10 +2687,12 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'How do you keep WooCommerce stores fast?',
+        faqPage: 'how-to-make-website-load-faster',
         answer: 'We use optimized hosting, minimize unnecessary plugins, implement caching, and write efficient custom code to maintain fast load speeds.'
       },
       {
         question: 'Can you migrate my store to WooCommerce from another platform?',
+        faqPage: 'how-to-migrate-website',
         answer: 'Yes, we handle full migrations, including products, customer data, and SEO redirects to preserve your search rankings.'
       }
     ],
@@ -3026,7 +2759,7 @@ export const serviceData: Record<string, ServicePageData> = {
     },
     
     problemSection: {
-      heading: 'When Your Commerce Complexity Outgrows Lighter Platforms — and When It Hasn\'t',
+      heading: 'When Your Commerce Outgrows Lighter Platforms — and When It Hasn\'t',
       content: [
         'Some commerce operations are genuinely too complex for lighter platforms, and forcing them onto one is its own expensive mistake. A catalog of hundreds of thousands of SKUs with complex attributes and relationships. B2B pricing with customer-specific catalogs, tiered pricing, quotes, and approval workflows. Multiple storefronts across brands and regions sharing inventory and logic. When this is your reality, a platform that can\'t handle it means workarounds, manual labor, and lost revenue at scale.',
         'But Magento\'s power is also its cost. It\'s expensive to build, expensive to host, and demands real expertise to run well — a poorly built or under-resourced Magento store is slow, fragile, and a money pit. Many businesses end up on Magento for complexity they don\'t actually have, paying enterprise overhead for capabilities they never use, when Shopify Plus would have served them at a fraction of the total cost.',
@@ -3129,32 +2862,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A B2B distributor with a six-figure SKU count, customer-specific pricing, and multiple regional storefronts was on an under-resourced Magento build — slow, unreliable, and unable to keep its catalog and pricing manageable.',
-      solution: 'We re-engineered the catalog architecture, rebuilt B2B pricing and quoting properly, consolidated regional storefronts onto a shared multi-store setup, and engineered performance and hosting for reliability at scale.',
-      metrics: [
-        {
-          kpi: 'Catalog performance',
-          result: 'Slow → fast at scale',
-          whyItMatters: 'Usable, manageable six-figure catalog'
-        },
-        {
-          kpi: 'B2B pricing & quoting',
-          result: 'Manual → automated',
-          whyItMatters: 'Complex B2B revenue captured efficiently'
-        },
-        {
-          kpi: 'Regional storefronts',
-          result: 'Siloed → unified',
-          whyItMatters: 'Shared inventory and logic; lower overhead'
-        },
-        {
-          kpi: 'Reliability',
-          result: 'Unstable → stable',
-          whyItMatters: 'No lost sales to downtime'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Magento Business Case',
@@ -3170,6 +2877,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'Is Magento a good fit for my business?',
+        faqPage: 'best-platform-for-online-store',
         answer: 'Magento tends to fit merchants with large catalogs, complex B2B requirements, or multi-store needs. For smaller catalogs, a platform like Shopify may be more cost-effective, and we can help you decide.'
       },
       {
@@ -3352,32 +3060,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A content-driven DTC brand had genuinely outgrown its monolithic platform: it needed page speed the platform couldn\'t deliver, a content-rich experience its templating blocked, and consistent selling across web and app.',
-      solution: 'We built a composable stack — keeping a proven commerce engine headless, adding a headless CMS for rich content, on a fast modern front end — and engineered for performance and maintainability so the brand\'s team could run it.',
-      metrics: [
-        {
-          kpi: 'Page speed',
-          result: 'Step-change improvement',
-          whyItMatters: 'Higher conversion; better rankings'
-        },
-        {
-          kpi: 'Content experience',
-          result: 'Constrained → fully custom',
-          whyItMatters: 'Brand storytelling that converts'
-        },
-        {
-          kpi: 'Omnichannel',
-          result: 'Web-only → web + app consistent',
-          whyItMatters: 'Consistent commerce across channels'
-        },
-        {
-          kpi: 'Maintainability',
-          result: 'Built for the team to run',
-          whyItMatters: 'Architecture as asset, not dependency'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Headless Business Case',
@@ -3393,6 +3075,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'What\'s the difference between headless commerce and a traditional platform?',
+        faqPage: 'what-is-a-headless-website',
         answer: 'A traditional platform bundles the front end and back end together, while headless commerce separates them, connected by APIs, giving you more flexibility over each layer independently.'
       },
       {
@@ -3405,6 +3088,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'Can headless commerce improve my site\'s SEO?',
+        faqPage: 'does-website-speed-affect-seo',
         answer: 'Yes, headless architectures often allow for faster page speeds and more control over technical SEO elements, both of which are ranking factors for Google.'
       }
     ],
@@ -3422,7 +3106,7 @@ export const serviceData: Record<string, ServicePageData> = {
       note: 'Build: $75K–$200K; complex composable/omnichannel: $200K–$300K+'
     },
     
-    internalLinks: ['/ecommerce-development', '/shopify-plus-development', '/cms-development', '/web-development-services'],
+    internalLinks: ['/ecommerce-development', '/shopify-plus-development', '/cms-development', '/web-development-services', '/api-development'],
     
     schema: {
       serviceType: 'Headless Commerce Development',
@@ -3576,32 +3260,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A content-driven organization on an ill-fitting CMS needed a developer for every change, couldn\'t model its real content types, and couldn\'t deliver content across its several sites and an app from one source.',
-      solution: 'After a platform-agnostic assessment, we migrated to a headless CMS that fit their content model, built a clean team authoring experience, and architected one content source to power all their sites and the app.',
-      metrics: [
-        {
-          kpi: 'Publish time',
-          result: 'Developer-gated → self-serve',
-          whyItMatters: 'Content ships at marketing speed'
-        },
-        {
-          kpi: 'Content model fit',
-          result: 'Forced → natural',
-          whyItMatters: 'Team works with the system, not against it'
-        },
-        {
-          kpi: 'Channels from one source',
-          result: '1 → many',
-          whyItMatters: 'Consistent content across sites and app'
-        },
-        {
-          kpi: 'Page performance',
-          result: 'Improved',
-          whyItMatters: 'Better experience and rankings'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The CMS Business Case',
@@ -3617,6 +3275,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'Should I use a headless CMS or a traditional CMS?',
+        faqPage: 'what-is-a-headless-website',
         answer: 'A traditional CMS is simpler and works well for standard websites, while a headless CMS offers more flexibility for delivering content across multiple channels like web, app, and other platforms. We can help determine which fits your needs.'
       },
       {
@@ -3625,6 +3284,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'How easy will it be for my non-technical team to use?',
+        faqPage: 'can-i-update-my-website-myself',
         answer: 'Our CMS builds prioritize intuitive editing interfaces, so your team can manage content without needing technical training beyond an initial walkthrough.'
       },
       {
@@ -3798,32 +3458,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A company wanted to \'add AI\' under competitive pressure but had no clear use case — risking spend on a feature that wouldn\'t be used or trusted.',
-      solution: 'We identified the one genuinely high-value use case — automating a time-consuming, repetitive process — and built a production-grade, cost-engineered AI feature for it, with reliable handling of uncertain cases, rather than scattering AI superficially across the product.',
-      metrics: [
-        {
-          kpi: 'Process time',
-          result: 'Cut dramatically',
-          whyItMatters: 'Real time recovered on a genuine workflow'
-        },
-        {
-          kpi: 'Feature adoption',
-          result: 'High and sustained',
-          whyItMatters: 'Used daily, not abandoned after launch'
-        },
-        {
-          kpi: 'AI running cost',
-          result: 'Engineered and controlled',
-          whyItMatters: 'Sustainable, not a ballooning liability'
-        },
-        {
-          kpi: 'Output reliability',
-          result: 'Trusted by users',
-          whyItMatters: 'Adopted because it\'s dependable'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The AI Business Case',
@@ -4020,32 +3654,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A company\'s support volume was overwhelming its team, but a previous off-the-shelf chatbot had frustrated customers so badly it was switched off, leaving the team wary of trying again.',
-      solution: 'We built a chatbot grounded in their real support knowledge that accurately resolved common issues, recognized what it couldn\'t handle, and handed those off to human agents gracefully — measured on genuine resolution, not deflection.',
-      metrics: [
-        {
-          kpi: 'Support tickets resolved by bot',
-          result: 'Substantial share, accurately',
-          whyItMatters: 'Real cost reduction, not deflection'
-        },
-        {
-          kpi: 'Customer satisfaction',
-          result: 'Improved vs. prior bot',
-          whyItMatters: 'Customers genuinely helped'
-        },
-        {
-          kpi: 'Human handoff',
-          result: 'Graceful, when needed',
-          whyItMatters: 'No trapped or frustrated customers'
-        },
-        {
-          kpi: 'Team load',
-          result: 'Materially reduced',
-          whyItMatters: 'Agents focus on complex issues'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Chatbot Business Case',
@@ -4241,32 +3849,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A growing company\'s internal systems were connected by brittle, undocumented, insecure APIs that broke constantly, blocked partner integrations, and couldn\'t handle rising load.',
-      solution: 'We re-engineered the API layer with well-designed, versioned, secure, documented APIs, architected for scale, and built a clean public-facing API so partners could integrate.',
-      metrics: [
-        {
-          kpi: 'API stability',
-          result: 'Breaking → stable & versioned',
-          whyItMatters: 'Integrations stopped breaking on change'
-        },
-        {
-          kpi: 'Security posture',
-          result: 'Vulnerable → hardened',
-          whyItMatters: 'Prime attack surface protected'
-        },
-        {
-          kpi: 'Partner integration',
-          result: 'Blocked → enabled',
-          whyItMatters: 'Ecosystem and partnerships unlocked'
-        },
-        {
-          kpi: 'Scale',
-          result: 'Bottleneck → headroom',
-          whyItMatters: 'Supports growth without re-engineering'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The API Business Case',
@@ -4463,32 +4045,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A B2B company\'s site looked dated and converted poorly, but leadership feared — reasonably — that a redesign would lose the search traffic and conversion paths they depended on.',
-      solution: 'We audited what was working, redesigned around conversion data while preserving the converting paths and ranking pages, executed a rigorous SEO migration, and measured before and after.',
-      metrics: [
-        {
-          kpi: 'Conversion rate',
-          result: 'Up materially',
-          whyItMatters: 'More leads from the same traffic'
-        },
-        {
-          kpi: 'Organic traffic',
-          result: 'Preserved through launch',
-          whyItMatters: 'No SEO loss — the common redesign disaster avoided'
-        },
-        {
-          kpi: 'Brand perception',
-          result: 'Dated → credible',
-          whyItMatters: 'Trust that supports conversion'
-        },
-        {
-          kpi: 'Page performance',
-          result: 'Improved',
-          whyItMatters: 'Faster site; better rankings and UX'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Redesign Business Case',
@@ -4508,10 +4064,12 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'How do I know if my website needs a redesign?',
+        faqPage: 'how-often-redesign-website',
         answer: 'Common signs include outdated design, poor mobile performance, slow load speeds, declining conversion rates, or a site that no longer reflects your current brand or offerings.'
       },
       {
         question: 'How long does a website redesign take?',
+        faqPage: 'how-long-to-build-a-website',
         answer: 'Most redesigns take six to twelve weeks depending on site size and complexity, including audit, design, development, and testing phases.'
       },
       {
@@ -4699,32 +4257,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'An eCommerce site was loading slowly, failing Core Web Vitals, suffering high mobile bounce, and — unknown to the team — losing conversions and rankings to its speed.',
-      solution: 'We diagnosed the real bottlenecks, engineered Core Web Vitals into the green, optimized images and front-end delivery, improved server response, and cleaned up inefficient code, measuring throughout.',
-      metrics: [
-        {
-          kpi: 'Load time',
-          result: 'Cut by ~60%',
-          whyItMatters: 'Higher conversion; lower bounce'
-        },
-        {
-          kpi: 'Core Web Vitals',
-          result: 'Failing → passing',
-          whyItMatters: 'Ranking benefit and better UX'
-        },
-        {
-          kpi: 'Mobile conversion',
-          result: 'Up materially',
-          whyItMatters: 'Recovered the majority-traffic segment'
-        },
-        {
-          kpi: 'Organic visibility',
-          result: 'Improved',
-          whyItMatters: 'CWV-driven ranking gains'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Speed Business Case',
@@ -4740,10 +4272,12 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'Why does website speed matter for SEO?',
+        faqPage: 'does-website-speed-affect-seo',
         answer: 'Google uses Core Web Vitals, which measure loading performance, interactivity, and visual stability, as a ranking factor. Faster sites tend to rank better and convert more visitors.'
       },
       {
         question: 'How much can page speed optimization improve my load time?',
+        faqPage: 'how-to-make-website-load-faster',
         answer: 'Improvements vary based on your site\'s current state, but many sites see load times cut significantly through image optimization, caching, and code cleanup.'
       },
       {
@@ -4935,32 +4469,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A business relied on its site for leads and sales but had no real maintenance — it had suffered a security scare, occasional unnoticed downtime, and once lost weeks of leads to a silently broken form.',
-      solution: 'We onboarded the site with a security hardening pass, set up uptime and functionality monitoring with alerting, established tested backups, and moved them to proactive SLA-backed care with continuous improvement.',
-      metrics: [
-        {
-          kpi: 'Security incidents',
-          result: 'Scare → none',
-          whyItMatters: 'Breach risk and recovery cost avoided'
-        },
-        {
-          kpi: 'Broken-functionality losses',
-          result: 'Weeks unnoticed → caught in minutes',
-          whyItMatters: 'No more silent lost leads or sales'
-        },
-        {
-          kpi: 'Uptime',
-          result: 'Unmonitored → monitored & high',
-          whyItMatters: 'Reliable revenue-generating asset'
-        },
-        {
-          kpi: 'Site trajectory',
-          result: 'Decaying → improving',
-          whyItMatters: 'Ahead of static competitors'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Maintenance Business Case',
@@ -4976,6 +4484,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'What does website maintenance actually include?',
+        faqPage: 'do-i-need-to-maintain-my-website',
         answer: 'Typically it includes software and security updates, backups, uptime monitoring, performance checks, and prompt fixes for bugs or technical issues as they arise.'
       },
       {
@@ -5171,32 +4680,6 @@ export const serviceData: Record<string, ServicePageData> = {
       ]
     },
     
-    outcome: {
-      challenge: 'A company\'s product had been built across separate front-end, back-end, and infrastructure providers — it lacked architectural coherence, suffered constant integration friction, and every problem triggered finger-pointing between vendors.',
-      solution: 'We took over as one accountable full-stack team, re-architected the layers to fit coherently, eliminated the integration friction, and gave the company a single owner for the entire stack.',
-      metrics: [
-        {
-          kpi: 'Accountability',
-          result: 'Blame triangle → one owner',
-          whyItMatters: 'Problems fixed, not debated'
-        },
-        {
-          kpi: 'Architectural coherence',
-          result: 'Fragmented → coherent',
-          whyItMatters: 'Technical debt and friction reduced'
-        },
-        {
-          kpi: 'Integration overhead',
-          result: 'Constant → eliminated',
-          whyItMatters: 'Time and budget recovered'
-        },
-        {
-          kpi: 'Delivery speed',
-          result: 'Improved',
-          whyItMatters: 'One coordinated team moves faster'
-        }
-      ]
-    },
     
     businessCase: {
       heading: 'The Full-Stack Business Case',
@@ -5220,6 +4703,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'What technologies do you use for full-stack development?',
+        faqPage: 'best-tech-stack-for-web-app',
         answer: 'We select the stack based on your project\'s needs, commonly working with technologies like React, Node.js, Python, and cloud platforms such as AWS or GCP.'
       },
       {
@@ -5241,7 +4725,7 @@ export const serviceData: Record<string, ServicePageData> = {
       note: 'Focused build: $25K–$75K; complex application/platform: $75K–$250K+'
     },
     
-    internalLinks: ['/web-development-services', '/web-application-development', '/saas-development'],
+    internalLinks: ['/web-development-services', '/web-application-development', '/saas-development', '/api-development'],
     
     schema: {
       serviceType: 'Full-Stack Development',

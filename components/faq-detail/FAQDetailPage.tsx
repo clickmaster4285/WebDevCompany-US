@@ -22,7 +22,7 @@ export function FAQDetailPage({ faq }: FAQDetailPageProps) {
       <section className="relative overflow-hidden px-4 pb-10 pt-28 sm:px-6 sm:pb-14 sm:pt-32 lg:pb-20 lg:pt-36">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(124,92,255,0.18),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(99,102,241,0.12),transparent_35%)]" />
 
-        <div className="relative layout-container px-17">
+        <div className="relative layout-container px-4 sm:px-6 md:px-17">
           {/* Breadcrumb */}
           <div className="mb-6">
             <div className="inline-flex rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2 backdrop-blur-sm">
@@ -125,12 +125,13 @@ export function FAQDetailPage({ faq }: FAQDetailPageProps) {
               >
                 <Image
                   src="/assets/faqside.webp"
-                  alt="FAQ Hero"
+                  alt=""
                   width={520}
                   height={520}
                   sizes="(max-width: 520px) 100vw, 520px"
                   quality={60}
                   priority
+                  fetchPriority="high"
                   className="h-auto w-full max-w-[520px] rounded-[2rem] object-contain drop-shadow-[0_35px_90px_rgba(0,0,0,0.35)]"
                 />
               </motion.div>
@@ -157,7 +158,7 @@ export function FAQDetailPage({ faq }: FAQDetailPageProps) {
       </section>
 
       {/* Main Body Content & Sidebar */}
-      <section className="layout-container px-18 py-10 lg:py-12">
+      <section className="layout-container px-4 sm:px-6 md:px-18 py-10 lg:py-12">
         <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_330px]">
           {/* Main Column */}
           <div className="grid min-w-0 gap-7">
@@ -249,7 +250,7 @@ export function FAQDetailPage({ faq }: FAQDetailPageProps) {
                     key={row.point}
                     className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3 last:border-0 last:pb-0"
                   >
-                    <span className="text-sm font-semibold text-slate-500">
+                    <span className="text-sm font-semibold text-slate-600">
                       {row.point}
                     </span>
                     <span className="text-right text-sm font-black text-slate-950">
@@ -288,7 +289,7 @@ export function FAQDetailPage({ faq }: FAQDetailPageProps) {
 
         {/* CTA Banner */}
         <section className="mt-10 rounded-[1.5rem] bg-slate-950 p-6 text-white shadow-2xl sm:rounded-[2rem] sm:p-10">
-          <p className="text-sm font-black uppercase tracking-[0.22em] text-violet-600">
+          <p className="text-sm font-black uppercase tracking-[0.22em] text-violet-400">
             Specific Question
           </p>
           <h2 className="mt-4 text-2xl font-black tracking-[-0.04em] sm:text-3xl md:text-4xl">
@@ -350,8 +351,8 @@ function SideCard({ title, children }: { title: string; children: React.ReactNod
 function InfoBox({ title, text, tone }: { title: string; text: string; tone: "red" | "green" }) {
   const styles =
     tone === "red"
-      ? "border-red-100 bg-red-50 text-red-500"
-      : "border-emerald-100 bg-emerald-50 text-emerald-600";
+      ? "border-red-100 bg-red-50 text-red-700"
+      : "border-emerald-100 bg-emerald-50 text-emerald-700";
 
   return (
     <div className={`rounded-2xl border p-5 ${styles}`}>
@@ -398,7 +399,7 @@ function DataTable({
             </div>
             {headers.map((header, valIndex) => (
               <div key={header} className="flex flex-col gap-1 border-b border-slate-50 pb-2 last:border-0 last:pb-0">
-                <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">
                   {header.replace(/([A-Z])/g, " $1")}
                 </span>
                 <span className={`text-sm ${valIndex === 0 ? "font-black text-slate-950" : "font-medium text-slate-600"}`}>

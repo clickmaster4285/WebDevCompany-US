@@ -159,6 +159,7 @@ export function Breadcrumb({
             ) : (
               <Link
                 href={item.href}
+                prefetch={item.href === "/" ? false : undefined}
                 className={cn(
                   "flex items-center gap-1.5 text-ink-mute text-sm transition-colors duration-200",
                   "hover:text-violet",

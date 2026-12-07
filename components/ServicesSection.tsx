@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { useGsap } from "@/lib/gsap";
+import { withGsapNear } from "@/lib/gsap";
 import { ArrowUpRight } from "lucide-react";
 
 // Import images
@@ -52,6 +52,13 @@ const FEATURED_SERVICES = [
   },
 ];
 
+const MORE_SERVICES = [
+  { label: "API Development", href: "/api-development" },
+  { label: "AI Chatbot Development", href: "/ai-chatbot-development" },
+  { label: "AI Web Development", href: "/ai-web-development" },
+  { label: "CMS Development", href: "/cms-development" },
+];
+
 // Blueprint grid backdrop — fine 16px grid + coarse 96px grid, tinted with the theme's primary color
 const BLUEPRINT_GRID: React.CSSProperties = {
   backgroundImage: `
@@ -71,7 +78,9 @@ export function ServicesSection() {
 
   // Horizontal scroll for featured services
   useEffect(() => {
-    const { gsap } = useGsap();
+    const el = root.current;
+    if (!el) return;
+    return withGsapNear(el, ({ gsap }) => {
     const ctx = gsap.context(() => {
       const isDesktop = window.matchMedia("(min-width: 900px)").matches;
       if (!isDesktop || !track.current || !root.current) return;
@@ -97,6 +106,7 @@ export function ServicesSection() {
       });
     }, root);
     return () => ctx.revert();
+    });
   }, []);
 
   return (
@@ -157,7 +167,7 @@ export function ServicesSection() {
                   />
                   <Image
                     src={s.img}
-                    alt={s.title}
+                    alt=""
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-700 group-hover:scale-105"
                     fill
@@ -190,6 +200,20 @@ export function ServicesSection() {
             </div>
           </div>
         </div>
+
+        {/* More services: plain links so every service is one click from home */}
+        <nav aria-label="More services" className="mb-10 flex flex-wrap items-center justify-center gap-3">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">Also:</span>
+          {MORE_SERVICES.map((m) => (
+            <Link
+              key={m.href}
+              href={m.href}
+              className="border border-white/15 bg-white/[0.02] px-4 py-2 text-sm text-white/75 transition-colors duration-300 hover:border-primary/50 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/50"
+            >
+              {m.label}
+            </Link>
+          ))}
+        </nav>
 
         {/* View All Services CTA */}
         <div className="flex justify-center">

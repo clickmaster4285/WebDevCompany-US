@@ -27,6 +27,8 @@ export interface CostFAQ {
 export interface CostPageData {
   slug: string;
   title: string;
+  /** Optional <title> text when the on-page title is too short for search results. */
+  metaTitle?: string;
   metaDescription: string;
   description: string;
   priceRange: string;
@@ -208,6 +210,7 @@ export const costData: Record<string, CostPageData> = {
   "website-cost": {
     slug: "website-cost",
     title: "Website Cost",
+    metaTitle: "How Much Does a Website Cost?",
     metaDescription: "How much does a website cost? Complete guide from DIY builders to custom agency sites with real numbers and honest fit guidance.",
     description: "It's the most-asked question in web development, and most answers are useless. Here's the full honest spectrum — from DIY builders to custom agency builds — with real numbers, what each level gets you, and how to find where your business actually fits.",
     priceRange: "$0 – $250,000+",
@@ -483,7 +486,7 @@ export const costData: Record<string, CostPageData> = {
   "ecommerce-website-cost": {
     slug: "ecommerce-website-cost",
     title: "eCommerce Website Cost",
-    metaDescription: "How much does an eCommerce website cost? Complete pricing guide for eCommerce development across Shopify, WooCommerce, Magento, and headless platforms.",
+    metaDescription: "eCommerce website cost guide: pricing for Shopify, WooCommerce, Magento, and headless builds, and what drives each range.",
     description: "From a starter Shopify store to an enterprise headless build, here's the honest cost of eCommerce across platforms — including the platform and transaction fees most guides skip.",
     priceRange: "$15,000 – $250,000+",
     timeline: "8-24 weeks",

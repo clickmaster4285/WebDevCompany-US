@@ -26,16 +26,6 @@ export type IndustryPageData = {
     ourPosition: string;
   }[];
   process: string[];
-  outcome: {
-    disclosure: string;
-    challenge: string;
-    solution: string;
-    kpis: {
-      kpi: string;
-      result: string;
-      whyMatters: string;
-    }[];
-  };
   businessCase: string;
   faqs: {
     question: string;
@@ -146,37 +136,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing direct-booking share and recovered commission margin optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Hospitality engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Hospitality organization had a generic Shopify store that ignored booking/PMS integration and failed to address driving direct bookings to cut third-party commissions — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with the fastest path to a converting store with low operational overhead and genuine Hospitality fluency, accounting for booking/PMS integration and engineering for direct-booking share and recovered commission margin.",
-      kpis: [
-        {
-          kpi: "direct-booking share and recovered commission margin",
-          result: "Up materially",
-          whyMatters:
-            "Addressed driving direct bookings to cut third-party commissions"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Hospitality's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Hospitality, the ROI of sector-built Shopify store comes from direct-booking share and recovered commission margin — outcomes a generic build can't deliver because it ignores booking/PMS integration. A Shopify store engineered for the sector drives direct-booking share and recovered commission margin, fits Hospitality's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Hospitality engagement around the return — direct-booking share and recovered commission margin — combining the fastest path to a converting store with low operational overhead with sector fluency, so the investment is justified by what it does for your Hospitality business specifically.",
     faqs: [
@@ -317,37 +276,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing qualified B2B pipeline from buyer research optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Manufacturing & Industrial engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Manufacturing & Industrial organization had a generic online store that ignored complex product catalogs and failed to address generating qualified leads from technical buyers who research extensively — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with revenue-per-visitor engineering across the right commerce platform and genuine Manufacturing & Industrial fluency, accounting for complex product catalogs and engineering for qualified B2B pipeline from buyer research.",
-      kpis: [
-        {
-          kpi: "qualified B2B pipeline from buyer research",
-          result: "Up materially",
-          whyMatters:
-            "Addressed generating qualified leads from technical buyers who research extensively"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Manufacturing & Industrial's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Manufacturing & Industrial, the ROI of sector-built online store comes from qualified B2B pipeline from buyer research — outcomes a generic build can't deliver because it ignores complex product catalogs. A online store engineered for the sector drives qualified B2B pipeline from buyer research, fits Manufacturing & Industrial's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Manufacturing & Industrial engagement around the return — qualified B2B pipeline from buyer research — combining revenue-per-visitor engineering across the right commerce platform with sector fluency, so the investment is justified by what it does for your Manufacturing & Industrial business specifically.",
     faqs: [
@@ -491,37 +419,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing booked patient appointments and reduced compliance risk optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Healthcare engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Healthcare organization had a generic SaaS product that ignored HIPAA compliance and failed to address handling protected health information compliantly while converting patients — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with multi-tenant, scalable architecture built to survive success and genuine Healthcare fluency, accounting for HIPAA compliance and engineering for booked patient appointments and reduced compliance risk.",
-      kpis: [
-        {
-          kpi: "booked patient appointments and reduced compliance risk",
-          result: "Up materially",
-          whyMatters:
-            "Addressed handling protected health information compliantly while converting patients"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Healthcare's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Healthcare, the ROI of sector-built SaaS product comes from booked patient appointments and reduced compliance risk — outcomes a generic build can't deliver because it ignores HIPAA compliance. A SaaS product engineered for the sector drives booked patient appointments and reduced compliance risk, fits Healthcare's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Healthcare engagement around the return — booked patient appointments and reduced compliance risk — combining multi-tenant, scalable architecture built to survive success with sector fluency, so the investment is justified by what it does for your Healthcare business specifically.",
     faqs: [
@@ -660,37 +557,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing passed security reviews optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Fintech & Financial Services engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Fintech & Financial Services organization had a generic SaaS product that ignored PCI-DSS and failed to address meeting financial-grade security and compliance while earning user trust — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with multi-tenant, scalable architecture built to survive success and genuine Fintech & Financial Services fluency, accounting for PCI-DSS and engineering for passed security reviews.",
-      kpis: [
-        {
-          kpi: "passed security reviews",
-          result: "Up materially",
-          whyMatters:
-            "Addressed meeting financial-grade security and compliance while earning user trust"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Fintech & Financial Services's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Fintech & Financial Services, the ROI of sector-built SaaS product comes from passed security reviews, unlocked enterprise deals, and reduced breach risk — outcomes a generic build can't deliver because it ignores PCI-DSS. A SaaS product engineered for the sector drives passed security reviews, fits Fintech & Financial Services's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Fintech & Financial Services engagement around the return — passed security reviews, unlocked enterprise deals, and reduced breach risk — combining multi-tenant, scalable architecture built to survive success with sector fluency, so the investment is justified by what it does for your Fintech & Financial Services business specifically.",
     faqs: [
@@ -832,37 +698,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing a sellable optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Startups engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Startups organization had a generic SaaS product that ignored real MVPs on scalable architecture and failed to address proving the model fast on an architecture that survives success — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with multi-tenant, scalable architecture built to survive success and genuine Startups fluency, accounting for real MVPs on scalable architecture and engineering for a sellable.",
-      kpis: [
-        {
-          kpi: "a sellable",
-          result: "Up materially",
-          whyMatters:
-            "Addressed proving the model fast on an architecture that survives success"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Startups's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Startups, the ROI of sector-built SaaS product comes from a sellable, fundable product built without the rebuild tax — outcomes a generic build can't deliver because it ignores real MVPs on scalable architecture. A SaaS product engineered for the sector drives a sellable, fits Startups's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Startups engagement around the return — a sellable, fundable product built without the rebuild tax — combining multi-tenant, scalable architecture built to survive success with sector fluency, so the investment is justified by what it does for your Startups business specifically.",
     faqs: [
@@ -1003,37 +838,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing booked patient appointments and reduced compliance risk optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Healthcare engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Healthcare organization had a generic web application that ignored HIPAA compliance and failed to address handling protected health information compliantly while converting patients — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with custom functionality and integration built for real operational needs and genuine Healthcare fluency, accounting for HIPAA compliance and engineering for booked patient appointments and reduced compliance risk.",
-      kpis: [
-        {
-          kpi: "booked patient appointments and reduced compliance risk",
-          result: "Up materially",
-          whyMatters:
-            "Addressed handling protected health information compliantly while converting patients"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Healthcare's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Healthcare, the ROI of sector-built web application comes from booked patient appointments and reduced compliance risk — outcomes a generic build can't deliver because it ignores HIPAA compliance. A web application engineered for the sector drives booked patient appointments and reduced compliance risk, fits Healthcare's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Healthcare engagement around the return — booked patient appointments and reduced compliance risk — combining custom functionality and integration built for real operational needs with sector fluency, so the investment is justified by what it does for your Healthcare business specifically.",
     faqs: [
@@ -1172,37 +976,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing passed security reviews optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Fintech & Financial Services engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Fintech & Financial Services organization had a generic web application that ignored PCI-DSS and failed to address meeting financial-grade security and compliance while earning user trust — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with custom functionality and integration built for real operational needs and genuine Fintech & Financial Services fluency, accounting for PCI-DSS and engineering for passed security reviews.",
-      kpis: [
-        {
-          kpi: "passed security reviews",
-          result: "Up materially",
-          whyMatters:
-            "Addressed meeting financial-grade security and compliance while earning user trust"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Fintech & Financial Services's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Fintech & Financial Services, the ROI of sector-built web application comes from passed security reviews, unlocked enterprise deals, and reduced breach risk — outcomes a generic build can't deliver because it ignores PCI-DSS. A web application engineered for the sector drives passed security reviews, fits Fintech & Financial Services's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Fintech & Financial Services engagement around the return — passed security reviews, unlocked enterprise deals, and reduced breach risk — combining custom functionality and integration built for real operational needs with sector fluency, so the investment is justified by what it does for your Fintech & Financial Services business specifically.",
     faqs: [
@@ -1345,37 +1118,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing qualified B2B pipeline from buyer research optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Manufacturing & Industrial engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Manufacturing & Industrial organization had a generic web application that ignored complex product catalogs and failed to address generating qualified leads from technical buyers who research extensively — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with custom functionality and integration built for real operational needs and genuine Manufacturing & Industrial fluency, accounting for complex product catalogs and engineering for qualified B2B pipeline from buyer research.",
-      kpis: [
-        {
-          kpi: "qualified B2B pipeline from buyer research",
-          result: "Up materially",
-          whyMatters:
-            "Addressed generating qualified leads from technical buyers who research extensively"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Manufacturing & Industrial's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Manufacturing & Industrial, the ROI of sector-built web application comes from qualified B2B pipeline from buyer research — outcomes a generic build can't deliver because it ignores complex product catalogs. A web application engineered for the sector drives qualified B2B pipeline from buyer research, fits Manufacturing & Industrial's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Manufacturing & Industrial engagement around the return — qualified B2B pipeline from buyer research — combining custom functionality and integration built for real operational needs with sector fluency, so the investment is justified by what it does for your Manufacturing & Industrial business specifically.",
     faqs: [
@@ -1517,37 +1259,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing captured leads and speed-to-lead conversion optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Real Estate engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Real Estate organization had a generic web application that ignored IDX/MLS integration and failed to address capturing high-intent leads from listing and property-search traffic — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with custom functionality and integration built for real operational needs and genuine Real Estate fluency, accounting for IDX/MLS integration and engineering for captured leads and speed-to-lead conversion.",
-      kpis: [
-        {
-          kpi: "captured leads and speed-to-lead conversion",
-          result: "Up materially",
-          whyMatters:
-            "Addressed capturing high-intent leads from listing and property-search traffic"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Real Estate's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Real Estate, the ROI of sector-built web application comes from captured leads and speed-to-lead conversion — outcomes a generic build can't deliver because it ignores IDX/MLS integration. A web application engineered for the sector drives captured leads and speed-to-lead conversion, fits Real Estate's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Real Estate engagement around the return — captured leads and speed-to-lead conversion — combining custom functionality and integration built for real operational needs with sector fluency, so the investment is justified by what it does for your Real Estate business specifically.",
     faqs: [
@@ -1688,37 +1399,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing intake inquiries and signed high-value cases optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Law Firms engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Law Firms organization had a generic custom website that ignored credibility engineering and failed to address converting high-value clients while respecting legal advertising ethics — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with conversion engineering, integration, and differentiation beyond templates and genuine Law Firms fluency, accounting for credibility engineering and engineering for intake inquiries and signed high-value cases.",
-      kpis: [
-        {
-          kpi: "intake inquiries and signed high-value cases",
-          result: "Up materially",
-          whyMatters:
-            "Addressed converting high-value clients while respecting legal advertising ethics"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Law Firms's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Law Firms, the ROI of sector-built custom website comes from intake inquiries and signed high-value cases — outcomes a generic build can't deliver because it ignores credibility engineering. A custom website engineered for the sector drives intake inquiries and signed high-value cases, fits Law Firms's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Law Firms engagement around the return — intake inquiries and signed high-value cases — combining conversion engineering, integration, and differentiation beyond templates with sector fluency, so the investment is justified by what it does for your Law Firms business specifically.",
     faqs: [
@@ -1857,37 +1537,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing passed security reviews optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Fintech & Financial Services engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Fintech & Financial Services organization had a generic custom website that ignored PCI-DSS and failed to address meeting financial-grade security and compliance while earning user trust — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with conversion engineering, integration, and differentiation beyond templates and genuine Fintech & Financial Services fluency, accounting for PCI-DSS and engineering for passed security reviews.",
-      kpis: [
-        {
-          kpi: "passed security reviews",
-          result: "Up materially",
-          whyMatters:
-            "Addressed meeting financial-grade security and compliance while earning user trust"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Fintech & Financial Services's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Fintech & Financial Services, the ROI of sector-built custom website comes from passed security reviews, unlocked enterprise deals, and reduced breach risk — outcomes a generic build can't deliver because it ignores PCI-DSS. A custom website engineered for the sector drives passed security reviews, fits Fintech & Financial Services's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Fintech & Financial Services engagement around the return — passed security reviews, unlocked enterprise deals, and reduced breach risk — combining conversion engineering, integration, and differentiation beyond templates with sector fluency, so the investment is justified by what it does for your Fintech & Financial Services business specifically.",
     faqs: [
@@ -2030,37 +1679,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing qualified B2B pipeline from buyer research optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Manufacturing & Industrial engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Manufacturing & Industrial organization had a generic custom website that ignored complex product catalogs and failed to address generating qualified leads from technical buyers who research extensively — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with conversion engineering, integration, and differentiation beyond templates and genuine Manufacturing & Industrial fluency, accounting for complex product catalogs and engineering for qualified B2B pipeline from buyer research.",
-      kpis: [
-        {
-          kpi: "qualified B2B pipeline from buyer research",
-          result: "Up materially",
-          whyMatters:
-            "Addressed generating qualified leads from technical buyers who research extensively"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Manufacturing & Industrial's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Manufacturing & Industrial, the ROI of sector-built custom website comes from qualified B2B pipeline from buyer research — outcomes a generic build can't deliver because it ignores complex product catalogs. A custom website engineered for the sector drives qualified B2B pipeline from buyer research, fits Manufacturing & Industrial's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Manufacturing & Industrial engagement around the return — qualified B2B pipeline from buyer research — combining conversion engineering, integration, and differentiation beyond templates with sector fluency, so the investment is justified by what it does for your Manufacturing & Industrial business specifically.",
     faqs: [
@@ -2204,37 +1822,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing booked patient appointments and reduced compliance risk optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Healthcare engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Healthcare organization had a generic custom website that ignored HIPAA compliance and failed to address handling protected health information compliantly while converting patients — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with conversion engineering, integration, and differentiation beyond templates and genuine Healthcare fluency, accounting for HIPAA compliance and engineering for booked patient appointments and reduced compliance risk.",
-      kpis: [
-        {
-          kpi: "booked patient appointments and reduced compliance risk",
-          result: "Up materially",
-          whyMatters:
-            "Addressed handling protected health information compliantly while converting patients"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Healthcare's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Healthcare, the ROI of sector-built custom website comes from booked patient appointments and reduced compliance risk — outcomes a generic build can't deliver because it ignores HIPAA compliance. A custom website engineered for the sector drives booked patient appointments and reduced compliance risk, fits Healthcare's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Healthcare engagement around the return — booked patient appointments and reduced compliance risk — combining conversion engineering, integration, and differentiation beyond templates with sector fluency, so the investment is justified by what it does for your Healthcare business specifically.",
     faqs: [
@@ -2374,37 +1961,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing conversion rate optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical E-commerce & Retail engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A E-commerce & Retail organization had a generic website design that ignored conversion engineering and failed to address growing revenue per visitor while building a distinctive brand — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with design engineered for conversion, not just aesthetics and genuine E-commerce & Retail fluency, accounting for conversion engineering and engineering for conversion rate.",
-      kpis: [
-        {
-          kpi: "conversion rate",
-          result: "Up materially",
-          whyMatters:
-            "Addressed growing revenue per visitor while building a distinctive brand"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met E-commerce & Retail's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For E-commerce & Retail, the ROI of sector-built website design comes from conversion rate, average order value, and repeat-purchase retention — outcomes a generic build can't deliver because it ignores conversion engineering. A website design engineered for the sector drives conversion rate, fits E-commerce & Retail's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every E-commerce & Retail engagement around the return — conversion rate, average order value, and repeat-purchase retention — combining design engineered for conversion, not just aesthetics with sector fluency, so the investment is justified by what it does for your E-commerce & Retail business specifically.",
     faqs: [
@@ -2548,37 +2104,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing direct-booking share and recovered commission margin optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Hospitality engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Hospitality organization had a generic website design that ignored booking/PMS integration and failed to address driving direct bookings to cut third-party commissions — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with design engineered for conversion, not just aesthetics and genuine Hospitality fluency, accounting for booking/PMS integration and engineering for direct-booking share and recovered commission margin.",
-      kpis: [
-        {
-          kpi: "direct-booking share and recovered commission margin",
-          result: "Up materially",
-          whyMatters:
-            "Addressed driving direct bookings to cut third-party commissions"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Hospitality's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Hospitality, the ROI of sector-built website design comes from direct-booking share and recovered commission margin — outcomes a generic build can't deliver because it ignores booking/PMS integration. A website design engineered for the sector drives direct-booking share and recovered commission margin, fits Hospitality's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Hospitality engagement around the return — direct-booking share and recovered commission margin — combining design engineered for conversion, not just aesthetics with sector fluency, so the investment is justified by what it does for your Hospitality business specifically.",
     faqs: [
@@ -2719,37 +2244,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing intake inquiries and signed high-value cases optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Law Firms engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Law Firms organization had a generic website design that ignored credibility engineering and failed to address converting high-value clients while respecting legal advertising ethics — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with design engineered for conversion, not just aesthetics and genuine Law Firms fluency, accounting for credibility engineering and engineering for intake inquiries and signed high-value cases.",
-      kpis: [
-        {
-          kpi: "intake inquiries and signed high-value cases",
-          result: "Up materially",
-          whyMatters:
-            "Addressed converting high-value clients while respecting legal advertising ethics"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Law Firms's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Law Firms, the ROI of sector-built website design comes from intake inquiries and signed high-value cases — outcomes a generic build can't deliver because it ignores credibility engineering. A website design engineered for the sector drives intake inquiries and signed high-value cases, fits Law Firms's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Law Firms engagement around the return — intake inquiries and signed high-value cases — combining design engineered for conversion, not just aesthetics with sector fluency, so the investment is justified by what it does for your Law Firms business specifically.",
     faqs: [
@@ -2891,37 +2385,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing completed applications and reduced accessibility-legal risk optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Education engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Education organization had a generic website design that ignored enrollment conversion and failed to address converting prospects into applicants while meeting accessibility law — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with design engineered for conversion, not just aesthetics and genuine Education fluency, accounting for enrollment conversion and engineering for completed applications and reduced accessibility-legal risk.",
-      kpis: [
-        {
-          kpi: "completed applications and reduced accessibility-legal risk",
-          result: "Up materially",
-          whyMatters:
-            "Addressed converting prospects into applicants while meeting accessibility law"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Education's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Education, the ROI of sector-built website design comes from completed applications and reduced accessibility-legal risk — outcomes a generic build can't deliver because it ignores enrollment conversion. A website design engineered for the sector drives completed applications and reduced accessibility-legal risk, fits Education's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Education engagement around the return — completed applications and reduced accessibility-legal risk — combining design engineered for conversion, not just aesthetics with sector fluency, so the investment is justified by what it does for your Education business specifically.",
     faqs: [
@@ -3063,37 +2526,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing completed applications and reduced accessibility-legal risk optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Education engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Education organization had a generic WordPress site that ignored enrollment conversion and failed to address converting prospects into applicants while meeting accessibility law — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with lean, performance-engineered WordPress your team can run and genuine Education fluency, accounting for enrollment conversion and engineering for completed applications and reduced accessibility-legal risk.",
-      kpis: [
-        {
-          kpi: "completed applications and reduced accessibility-legal risk",
-          result: "Up materially",
-          whyMatters:
-            "Addressed converting prospects into applicants while meeting accessibility law"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Education's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Education, the ROI of sector-built WordPress site comes from completed applications and reduced accessibility-legal risk — outcomes a generic build can't deliver because it ignores enrollment conversion. A WordPress site engineered for the sector drives completed applications and reduced accessibility-legal risk, fits Education's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Education engagement around the return — completed applications and reduced accessibility-legal risk — combining lean, performance-engineered WordPress your team can run with sector fluency, so the investment is justified by what it does for your Education business specifically.",
     faqs: [
@@ -3234,37 +2666,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing intake inquiries and signed high-value cases optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Law Firms engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Law Firms organization had a generic WordPress site that ignored credibility engineering and failed to address converting high-value clients while respecting legal advertising ethics — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with lean, performance-engineered WordPress your team can run and genuine Law Firms fluency, accounting for credibility engineering and engineering for intake inquiries and signed high-value cases.",
-      kpis: [
-        {
-          kpi: "intake inquiries and signed high-value cases",
-          result: "Up materially",
-          whyMatters:
-            "Addressed converting high-value clients while respecting legal advertising ethics"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Law Firms's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Law Firms, the ROI of sector-built WordPress site comes from intake inquiries and signed high-value cases — outcomes a generic build can't deliver because it ignores credibility engineering. A WordPress site engineered for the sector drives intake inquiries and signed high-value cases, fits Law Firms's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Law Firms engagement around the return — intake inquiries and signed high-value cases — combining lean, performance-engineered WordPress your team can run with sector fluency, so the investment is justified by what it does for your Law Firms business specifically.",
     faqs: [
@@ -3406,37 +2807,6 @@ export const pages: Record<string, IndustryPageData> = {
       "Launch — Controlled, monitored deployment.",
       "Optimization — Ongoing booked patient appointments and reduced compliance risk optimization."
     ],
-    outcome: {
-      disclosure:
-        "Illustrative of typical Healthcare engagements; representative, not a specific named client. Published project outcomes are in the case studies.",
-      challenge:
-        "A Healthcare organization had a generic WordPress site that ignored HIPAA compliance and failed to address handling protected health information compliantly while converting patients — built by a provider who didn't understand the sector.",
-      solution:
-        "We rebuilt it with lean, performance-engineered WordPress your team can run and genuine Healthcare fluency, accounting for HIPAA compliance and engineering for booked patient appointments and reduced compliance risk.",
-      kpis: [
-        {
-          kpi: "booked patient appointments and reduced compliance risk",
-          result: "Up materially",
-          whyMatters:
-            "Addressed handling protected health information compliantly while converting patients"
-        },
-        {
-          kpi: "Sector fit",
-          result: "Generic → tailored",
-          whyMatters: "Met Healthcare's requirements"
-        },
-        {
-          kpi: "Conversion",
-          result: "Improved",
-          whyMatters: "Built to convert sector buyers"
-        },
-        {
-          kpi: "Ownership",
-          result: "Full, no lock-in",
-          whyMatters: "Client controls the build"
-        }
-      ]
-    },
     businessCase:
       "For Healthcare, the ROI of sector-built WordPress site comes from booked patient appointments and reduced compliance risk — outcomes a generic build can't deliver because it ignores HIPAA compliance. A WordPress site engineered for the sector drives booked patient appointments and reduced compliance risk, fits Healthcare's specific requirements, and avoids the cost of a build that misses what the sector needs. We frame every Healthcare engagement around the return — booked patient appointments and reduced compliance risk — combining lean, performance-engineered WordPress your team can run with sector fluency, so the investment is justified by what it does for your Healthcare business specifically.",
     faqs: [

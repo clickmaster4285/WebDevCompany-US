@@ -241,7 +241,7 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
                         key={cellIndex}
                         className="border-b border-slate-100 py-3 last:border-b-0"
                       >
-                        <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                        <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
                           {block.columns[cellIndex]}
                         </p>
 
@@ -381,6 +381,7 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
 
               <Link
                 href={block.href}
+                prefetch={block.href === "/" || block.href.startsWith("/#") ? false : undefined}
                 className="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950"
               >
                 {block.buttonText}

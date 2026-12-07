@@ -2,8 +2,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { SectionHeader } from './SectionHeader';
+import { FaqPanel } from '@/components/ui/faq-panel';
 
 interface FAQItem {
   question: string;
@@ -28,6 +29,8 @@ const FAQAccordion: React.FC<{ item: FAQItem; index: number }> = ({ item, index 
     >
       <button
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-controls={`location-faq-answer-${index}`}
         className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-white/5 transition-colors"
       >
         <span className="font-medium text-ink">{item.question}</span>
@@ -37,20 +40,11 @@ const FAQAccordion: React.FC<{ item: FAQItem; index: number }> = ({ item, index 
           </svg>
         </span>
       </button>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="px-6 pb-4 text-ink-soft leading-relaxed">
-              {item.answer}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <FaqPanel open={isOpen} id={`location-faq-answer-${index}`}>
+        <div className="px-6 pb-4 text-ink-soft leading-relaxed">
+          {item.answer}
+        </div>
+      </FaqPanel>
     </motion.div>
   );
 };
@@ -66,7 +60,7 @@ export const FAQ: React.FC<FAQProps> = ({ items, city }) => {
     >
       <SectionHeader
         title={`Common Questions: Web Development in ${city}`}
-        subtitle="Objection Handling + AEO"
+        subtitle="Straight answers to the questions buyers ask most."
       />
 
       <div className="space-y-4 mt-8">
@@ -92,7 +86,7 @@ export const getDefaultFAQs = (
   return [
     {
       question: `Do you work with ${city} businesses specifically?`,
-      answer: `Yes — we serve ${city} and ${region} with senior, conversion-focused web development and genuine fluency in the local market's dominant sectors (${primarySectors[0]} and more). Whether we're working with you remotely or locally, we bring real understanding of ${region}'s economy and buyers, which generic out-of-market agencies lack.`
+      answer: `Yes — we serve ${city} and ${region} with senior, conversion-focused web development and genuine fluency in the local market's dominant sectors (${primarySectors[0]} and more). We bring real understanding of ${region}'s economy and buyers, which generic out-of-market agencies lack.`
     },
     {
       question: `How much does web development cost in ${city}?`,
@@ -112,7 +106,7 @@ export const getDefaultFAQs = (
     },
     {
       question: `Can you work with us remotely or do you meet in person?`,
-      answer: `Both work — we serve ${city} and ${region} clients effectively whether remotely or with local meetings, depending on your preference. Modern web development is largely collaborative-online regardless of location, and what matters most is our genuine understanding of your ${region} market and sector, which we bring either way.`
+      answer: `We serve ${city} and ${region} clients remotely. Modern web development is largely collaborative-online regardless of location, and what matters most is our genuine understanding of your ${region} market and sector. If in-person meetings matter to you, mention it when you contact us so we can confirm what is possible for your project.`
     }
   ];
 };

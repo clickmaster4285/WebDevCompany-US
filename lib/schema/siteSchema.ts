@@ -1,7 +1,10 @@
-// lib/schema/homeSchema.ts
+// lib/schema/siteSchema.ts
+// Organization + WebSite JSON-LD, emitted on every page by app/layout.tsx so
+// every `provider` / `publisher` / `mainEntity` reference to
+// ${SITE_URL}/#organization resolves on the page that makes it.
 import { siteConfig } from "@/lib/siteConfig";
 
-export function generateHomeSchema() {
+export function generateSiteSchema() {
   const SITE_URL = siteConfig.url.replace(/\/$/, ""); // Removes trailing slash if present
 
   return {

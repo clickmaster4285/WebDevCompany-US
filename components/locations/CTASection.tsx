@@ -3,6 +3,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { CTA_ASSURANCE } from '@/lib/cta-copy';
 
 interface CTASectionProps {
   city: string;
@@ -60,7 +61,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
 
           <p className="mt-6 text-sm text-ink-mute max-w-xl mx-auto">
             <span className="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse mr-2"></span>
-            No cost, no obligation. Risk-free consultation.
+            {CTA_ASSURANCE}
           </p>
 
           <div className="mt-6 pt-6 border-t border-white/5">

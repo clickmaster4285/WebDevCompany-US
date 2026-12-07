@@ -79,9 +79,9 @@ export function CostHero({
           {/* Left Side - Content */}
           <motion.div
             variants={containerVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
-            className="text-center lg:text-left"
+            className="hero-rise text-center lg:text-left"
           >
             {/* Breadcrumb */}
             <motion.div variants={itemVariants} className="mb-6">
@@ -171,10 +171,10 @@ export function CostHero({
 
           {/* Right Side - Image */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: easeOutExpo }}
-            className="relative"
+            className="hero-rise relative"
           >
             <div className="relative aspect-[4/3] w-full max-w-2xl mx-auto lg:mx-0">
               {/* Image container with decorative elements */}
@@ -182,11 +182,13 @@ export function CostHero({
                 <Image
                   src="/costimage.webp"
                   alt="Web development cost visualization and pricing breakdown"
-                  fill
+                  width={1200}
+                  height={670}
                   sizes="(max-width: 1024px) 100vw, 688px"
                   quality={60}
-                  className="object-cover"
+                  className="h-full w-full object-cover"
                   priority
+                  fetchPriority="high"
                 />
                 
                 {/* Overlay gradient for depth */}
@@ -207,10 +209,10 @@ export function CostHero({
 
               {/* Optional: Floating badge */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={false}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.8, duration: 0.5 }}
-                className="absolute -bottom-4 -right-4 bg-surface-1/95 backdrop-blur-sm border border-border rounded-xl px-4 py-3 shadow-lg"
+                className="hero-rise absolute -bottom-4 -right-4 bg-surface-1/95 backdrop-blur-sm border border-border rounded-xl px-4 py-3 shadow-lg"
               >
                 <div className="flex items-center gap-2">
                   {/* <div className="flex -space-x-2">

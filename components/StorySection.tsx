@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { useGsap } from "@/lib/gsap";
+import { withGsapNear } from "@/lib/gsap";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { Sparkles, Code2, Palette, Target, ArrowRight } from "lucide-react";
 import storyImg from "@/public/assets/story-workstation.jpg";
@@ -105,7 +105,11 @@ export function StorySection() {
   useEffect(() => {
     if (shouldReduceMotion) return;
 
-    const { gsap, ScrollTrigger } = useGsap();
+    const el = root.current;
+
+    if (!el) return;
+
+    return withGsapNear(el, ({ gsap, ScrollTrigger }) => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         imgWrap.current,
@@ -144,6 +148,7 @@ export function StorySection() {
       });
     }, root);
     return () => ctx.revert();
+    });
   }, [shouldReduceMotion]);
 
   const motionProps = shouldReduceMotion

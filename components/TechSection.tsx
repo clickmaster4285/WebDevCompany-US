@@ -2,29 +2,30 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { whenNearViewport } from "@/lib/when-near-viewport";
 import type * as THREE_TYPE from "three";
 
 const TECH = [
-  { name: "React", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-  { name: "Next.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
-  { name: "TypeScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-  { name: "Node.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
-  { name: "Three.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg" },
+  { name: "React", logo: "/logos/react-original.svg" },
+  { name: "Next.js", logo: "/logos/nextjs-original.svg" },
+  { name: "TypeScript", logo: "/logos/typescript-original.svg" },
+  { name: "Node.js", logo: "/logos/nodejs-original.svg" },
+  { name: "Three.js", logo: "/logos/threejs-original.svg" },
   { name: "GSAP", logo: "/logos/gsap.svg" },
-  { name: "Tailwind", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" },
-  { name: "Postgres", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
-  { name: "MongoDB", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" },
-  { name: "GraphQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" },
-  { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
-  { name: "Kubernetes", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" },
+  { name: "Tailwind", logo: "/logos/tailwindcss-original.svg" },
+  { name: "Postgres", logo: "/logos/postgresql-original.svg" },
+  { name: "MongoDB", logo: "/logos/mongodb-original.svg" },
+  { name: "GraphQL", logo: "/logos/graphql-plain.svg" },
+  { name: "Docker", logo: "/logos/docker-original.svg" },
+  { name: "Kubernetes", logo: "/logos/kubernetes-plain.svg" },
   { name: "AWS", logo: "/logos/aws.svg" },
-  { name: "Redis", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" },
-  { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-  { name: "Go", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg" },
-  { name: "Rust", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-plain.svg" },
-  { name: "Vue.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" },
-  { name: "Angular", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" },
-  { name: "Svelte", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg" },
+  { name: "Redis", logo: "/logos/redis-original.svg" },
+  { name: "Python", logo: "/logos/python-original.svg" },
+  { name: "Go", logo: "/logos/go-original.svg" },
+  { name: "Rust", logo: "/logos/rust-original.svg" },
+  { name: "Vue.js", logo: "/logos/vuejs-original.svg" },
+  { name: "Angular", logo: "/logos/angularjs-original.svg" },
+  { name: "Svelte", logo: "/logos/svelte-original.svg" },
 ];
 
 export function TechSection() {
@@ -36,9 +37,12 @@ export function TechSection() {
     
     let raf = 0;
     let cleanup = () => {};
+    let cancelled = false;
 
-    (async () => {
+    // three.js is loaded only when the section nears the viewport.
+    const init = async () => {
       const THREE = await import("three");
+      if (cancelled) return;
       
       const w = el.clientWidth;
       const h = el.clientHeight;
@@ -136,9 +140,10 @@ export function TechSection() {
       window.addEventListener("resize", onResize);
 
       // Animation Loop
-      const clock = new THREE.Clock();
+      const clock = new THREE.Timer();
       const animate = () => {
-        const t = clock.getElapsedTime();
+        clock.update();
+        const t = clock.getElapsed();
         mouse.x += (mouse.tx - mouse.x) * 0.05;
         mouse.y += (mouse.ty - mouse.y) * 0.05;
         
@@ -179,9 +184,14 @@ export function TechSection() {
           el.removeChild(renderer.domElement);
         }
       };
-    })();
-    
-    return () => cleanup();
+    };
+    const cancelWait = whenNearViewport(el, () => void init());
+
+    return () => {
+      cancelled = true;
+      cancelWait();
+      cleanup();
+    };
   }, []);
 
   return (

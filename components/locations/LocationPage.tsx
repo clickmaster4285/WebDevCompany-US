@@ -12,7 +12,6 @@ import { HowWeServe } from './HowWeServe';
 import { ServicesTable, getDefaultServices } from './ServicesTable';
 import { ComparisonTable, getDefaultComparisonOptions } from './ComparisonTable';
 import { ProcessSteps, getDefaultProcessSteps } from './ProcessSteps';
-import { CaseStudy } from './CaseStudy';
 import { BusinessCase } from './BusinessCase';
 import { FAQ, getDefaultFAQs } from './FAQ';
 import { CTASection } from './CTASection';
@@ -91,8 +90,6 @@ export const LocationPage: React.FC<LocationPageProps> = ({ data }) => {
 
           <ProcessSteps steps={processSteps} city={city} />
 
-          <CaseStudy region={region} primarySectors={primarySectors} />
-
           <BusinessCase city={city} region={region} primarySector={primarySectors[0]} />
 
           <FAQ items={faqs} city={city} />
@@ -123,7 +120,7 @@ function RelatedCities({ currentSlug, state }: { currentSlug: string; state: str
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
         The same senior team covers these markets. Start with the{" "}
-        <Link href="/web-development-services" className="text-violet-soft underline-offset-2 hover:underline">
+        <Link href="/web-development-services" className="text-violet-soft underline underline-offset-2 hover:no-underline">
           web development services
         </Link>{" "}
         overview, or open another city.
@@ -135,7 +132,8 @@ function RelatedCities({ currentSlug, state }: { currentSlug: string; state: str
               href={`/locations/${page.slug}`}
               className="block rounded-2xl border border-white/10 px-4 py-3 text-sm text-ink transition hover:border-violet/40"
             >
-              {page.city}, {page.state}
+              {page.city} web development company
+              <span className="block text-xs text-ink-mute">{page.city}, {page.state}</span>
             </Link>
           </li>
         ))}

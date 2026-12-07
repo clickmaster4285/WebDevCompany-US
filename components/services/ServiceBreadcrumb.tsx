@@ -23,6 +23,7 @@ export function ServiceBreadcrumb({ items }: ServiceBreadcrumbProps) {
           <li>
             <Link
               href="/"
+              prefetch={false}
               className="flex items-center gap-1 text-muted-foreground transition-colors hover:text-primary"
             >
               <Home className="h-3.5 w-3.5" />

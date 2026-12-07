@@ -250,6 +250,7 @@ export function Nav() {
         <div className="flex items-center justify-between rounded-full border border-slate-200 bg-white/95 px-4 py-3 shadow-[0_14px_45px_rgba(15,23,42,0.08)] backdrop-blur-xl">
           <Link
             href="/"
+            prefetch={false}
             className="flex items-center gap-2 text-slate-950"
             onClick={() => setMobileOpen(false)}
           >
@@ -267,6 +268,7 @@ export function Nav() {
           <nav className="hidden items-center gap-1 text-sm lg:flex">
             <Link
               href="/"
+              prefetch={false}
               className="rounded-full px-4 py-2 font-semibold text-slate-700 transition-all duration-300 ease-out hover:bg-slate-100 hover:text-blue-600 hover:-translate-y-0.5 min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
             >
               Solutions
@@ -359,6 +361,7 @@ export function Nav() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  prefetch={link.href === "/" ? false : undefined}
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center justify-between rounded-2xl px-4 py-4 text-sm font-bold text-slate-700 transition-all duration-300 ease-out hover:bg-slate-50 hover:text-blue-600 hover:-translate-y-0.5 min-h-[48px] focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
                 >

@@ -5,6 +5,7 @@ import { getMetadata } from "@/lib/metadata";
 import { FAQDetailPage } from "@/components/faq-detail/FAQDetailPage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RelatedPages } from "@/components/seo/RelatedPages";
+import { relatedFaqLinks } from "@/lib/related";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { withEditedSeo } from "@/lib/cms/metadata";
 import { contextualBlogLinks } from "@/lib/cms/blog-posts";
@@ -32,8 +33,9 @@ async function baseGenerateMetadata({ params }: FAQDetailRouteProps): Promise<Me
   }
 
   return getMetadata({
-    title: faq.page.title,
-    description: faq.aboveTheFold.directAnswer,
+    // Optional per-page overrides keep the <title>/description inside SERP widths.
+    title: ("metaTitle" in faq.page && faq.page.metaTitle) || faq.page.title,
+    description: ("metaDescription" in faq.page && faq.page.metaDescription) || faq.aboveTheFold.directAnswer,
     slug: `faqs/${slug}`,
   });
 }
@@ -46,14 +48,8 @@ export default async function Page({ params }: FAQDetailRouteProps) {
     notFound();
   }
 
-  const index = faqPages.findIndex((item) => item.slug === slug);
-  const neighbors = faqPages
-    .filter((_, itemIndex) => itemIndex !== index)
-    .slice(0, 4)
-    .map((item) => ({
-      href: `/faqs/${item.slug}`,
-      label: item.page.title,
-    }));
+  // Topically related FAQs (previously the same first four FAQs on every page).
+  const neighbors = relatedFaqLinks(slug);
 
   const serviceHref = faq.aboveTheFold?.secondaryCta?.url?.replace(/\/$/, "") || "";
   const related = [

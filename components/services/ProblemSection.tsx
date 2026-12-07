@@ -162,7 +162,7 @@ export function ProblemSection({
   rightVisual = "form",
   onFormSubmit,
   formTitle = "Get a Free Audit",
-  formSubtitle = "Tell us what is broken. We'll reply within one business day.",
+  formSubtitle = "Tell us what is broken. We'll get back to you as soon as possible.",
 }: ProblemSectionProps) {
   const shouldReduceMotion = useReducedMotion();
   const isReduced = Boolean(shouldReduceMotion);
@@ -395,7 +395,7 @@ function AuditForm({ isReduced, title, subtitle, onSubmit }: { isReduced: boolea
             </div>
             <h4 className="mt-4 text-base font-semibold text-ink">Audit request received</h4>
             <p className="mt-1 max-w-[240px] text-sm text-ink-mute">
-              We'll review your site and get back to you within one business day.
+              We'll review your site and get back to you as soon as possible.
             </p>
             <button
               type="button"

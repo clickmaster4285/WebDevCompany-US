@@ -14,15 +14,16 @@ import {
   Zap,
 } from "lucide-react";
 import { useRef, useState } from "react";
+import { CTA_NO_OBLIGATION, CTA_PRICING } from "@/lib/cta-copy";
 
 /* ─────────────────────────────────────────────
    DATA
    ───────────────────────────────────────────── */
 
 const trustSignals = [
-  { icon: CheckCircle2, text: "No-obligation consultation" },
-  { icon: TrendingUp, text: "Fixed-scope pricing" },
-  { icon: Zap, text: "48-hour response" },
+  { icon: CheckCircle2, text: CTA_NO_OBLIGATION.replace(/\.$/, "") },
+  { icon: TrendingUp, text: CTA_PRICING.replace(/\.$/, "") },
+  { icon: Zap, text: "Direct US, UK & PK phone lines" },
 ];
 
 const statsPreview = [
@@ -319,7 +320,7 @@ export function CTASection({ heading, primary, secondary }: CTASectionProps) {
                       <div className="flex items-center gap-1.5">
                         <MessageCircle className="h-3.5 w-3.5 text-white/30" />
                         <span className="text-[11px] text-white/40">
-                          Reply within 2hr
+                          Call or message us
                         </span>
                       </div>
                     </div>

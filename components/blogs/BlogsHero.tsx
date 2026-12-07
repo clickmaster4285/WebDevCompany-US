@@ -113,12 +113,13 @@ export function BlogsHero() {
           >
             <Image
               src={blogHeroImg}
-              alt="Blog Hero"
+              alt=""
               width={520}
               height={520}
               sizes="(max-width: 1024px) 90vw, 520px"
               quality={60}
               priority
+              fetchPriority="high"
               className="h-auto w-full rounded-[2rem] object-contain drop-shadow-[0_35px_90px_rgba(0,0,0,0.35)]"
             />
           </motion.div>

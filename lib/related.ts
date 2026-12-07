@@ -3,6 +3,9 @@ import { getServiceBySlug, type ServicePageData } from "@/data/services";
 import { costData } from "@/data/costdata";
 import { comparisons } from "@/data/comparisons";
 import { getAllLocationPages } from "@/data/locationdata";
+import { faqPages } from "@/data/faq-pages";
+import { blogs } from "@/data/blogs";
+import { caseStudies } from "@/data/case-studies";
 
 export const INDUSTRY_HUBS: Record<string, { href: string; label: string }> = {
   healthcare: { href: "/industries/healthcare-web-development", label: "Healthcare" },
@@ -32,6 +35,23 @@ const SERVICE_COST: Record<string, string> = {
   "shopify-plus-development": "shopify-plus-cost",
 };
 
+// Blog guides that cover exactly the topic of a service page.
+const SERVICE_GUIDES: Record<string, readonly string[]> = {
+  "website-speed-optimization": ["core-web-vitals-guide"],
+  "web-design-services": ["web-design-examples"],
+  "saas-development": ["what-is-saas-development"],
+  "custom-web-development": ["what-is-custom-web-development"],
+  "wordpress-development": ["wordpress-alternatives"],
+  "cms-development": ["wordpress-alternatives"],
+  "shopify-development": ["best-shopify-development-companies"],
+  "ai-chatbot-development": ["best-ai-chatbot-platforms"],
+};
+
+// Case studies whose project is the service itself.
+const SERVICE_CASE_STUDIES: Record<string, readonly string[]> = {
+  "ecommerce-development": ["ecommerce-fashion-marketplace-platform"],
+};
+
 export type RelatedLink = {
   href: string;
   label: string;
@@ -47,6 +67,13 @@ export function serviceIndustryPages(serviceSlug: string): RelatedLink[] {
       description: page.hero.description,
     }));
 }
+
+/** Descriptive anchor text for service links where the page title alone is generic. */
+const SERVICE_LINK_LABELS: Record<string, string> = {
+  "shopify-development": "Shopify web development services",
+  "ecommerce-development": "eCommerce web development services",
+  "custom-web-development": "Custom web development services",
+};
 
 export function relatedLinksForService(service: ServicePageData): RelatedLink[] {
   const links: RelatedLink[] = [];
@@ -66,7 +93,7 @@ export function relatedLinksForService(service: ServicePageData): RelatedLink[] 
     const related = getServiceBySlug(slug);
     links.push({
       href: `/${slug}`,
-      label: related?.title ?? slug.replace(/-/g, " "),
+      label: SERVICE_LINK_LABELS[slug] ?? related?.title ?? slug.replace(/-/g, " "),
     });
   }
 
@@ -76,6 +103,20 @@ export function relatedLinksForService(service: ServicePageData): RelatedLink[] 
       label: "What to look for in a web development company",
       description: "How to compare firms before you hire",
     });
+  }
+
+  for (const slug of SERVICE_GUIDES[service.slug] ?? []) {
+    const post = blogs.find((item) => item.slug === slug);
+    if (post) {
+      links.push({ href: `/blogs/${post.slug}`, label: post.title, description: "Related guide" });
+    }
+  }
+
+  for (const slug of SERVICE_CASE_STUDIES[service.slug] ?? []) {
+    const study = caseStudies.find((item) => item.slug === slug);
+    if (study) {
+      links.push({ href: `/case-studies/${study.slug}`, label: study.title, description: "Case study" });
+    }
   }
 
   links.push(
@@ -115,7 +156,7 @@ function dedupe(links: RelatedLink[]): RelatedLink[] {
 const COMPARISONS_FOR_SERVICE: Record<string, string[]> = {
   "web-development-services": ["custom-vs-template-website", "nextjs-vs-react"],
   "custom-web-development": ["custom-vs-template-website", "mern-vs-laravel", "nextjs-vs-react"],
-  "web-application-development": ["mern-vs-laravel", "nextjs-vs-react"],
+  "web-application-development": ["mern-vs-laravel", "nextjs-vs-react", "react-vs-angular"],
   "full-stack-development": ["mern-vs-laravel", "nextjs-vs-react"],
   "wordpress-development": ["wordpress-vs-shopify", "webflow-vs-wordpress", "wordpress-vs-webflow-vs-shopify"],
   "shopify-development": ["wordpress-vs-shopify", "shopify-vs-woocommerce", "shopify-vs-magento", "wordpress-vs-webflow-vs-shopify"],
@@ -125,7 +166,7 @@ const COMPARISONS_FOR_SERVICE: Record<string, string[]> = {
   "headless-commerce-development": ["headless-vs-traditional-commerce"],
   "shopify-plus-development": ["shopify-vs-magento", "headless-vs-traditional-commerce"],
   "web-design-services": ["webflow-vs-wordpress", "custom-vs-template-website", "wordpress-vs-webflow-vs-shopify"],
-  "saas-development": ["custom-vs-template-website", "nextjs-vs-react"],
+  "saas-development": ["custom-vs-template-website", "nextjs-vs-react", "react-vs-angular"],
 };
 
 function comparisonLink(slug: string): RelatedLink | undefined {
@@ -179,7 +220,7 @@ export function serviceLinksForComparison(comparisonSlug: string): RelatedLink[]
 export function locationLinks(): RelatedLink[] {
   return getAllLocationPages().map((location) => ({
     href: `/locations/${location.slug}`,
-    label: `${location.city} web development`,
+    label: `${location.city} web development company`,
     description: `${location.city}, ${location.state}`,
   }));
 }
@@ -230,4 +271,64 @@ export function comboLinksForIndustrySlug(industrySlug: string): RelatedLink[] {
         description: page.hero.description,
       })),
   );
+}
+
+const TOPIC_STOPWORDS = new Set(
+  "a an the to of for is it my i do does how what why can should vs website web site your you be in on and or isnt cost".split(" "),
+);
+const topicWords = (slug: string) =>
+  new Set(slug.split("-").filter((word) => !TOPIC_STOPWORDS.has(word)));
+
+/**
+ * Ranks sibling pages by topic: shared slug words (x2), then `bonus`
+ * (e.g. same linked service), then closeness in the list, so every page in
+ * a set gets linked from its nearest topical neighbours rather than every
+ * page linking to the same first few entries.
+ */
+function rankSiblings<T>(
+  items: T[],
+  slugOf: (item: T) => string,
+  slug: string,
+  count: number,
+  bonus: (current: T, other: T) => number = () => 0,
+): T[] {
+  const index = items.findIndex((item) => slugOf(item) === slug);
+  if (index === -1) return [];
+  const current = items[index];
+  const words = topicWords(slug);
+  const total = items.length;
+  return items
+    .map((item, i) => {
+      const shared = [...topicWords(slugOf(item))].filter((word) => words.has(word)).length;
+      const distance = Math.min((i - index + total) % total, (index - i + total) % total);
+      return { item, i, score: shared * 2 + bonus(current, item), distance };
+    })
+    .filter(({ i }) => i !== index)
+    .sort((a, b) => b.score - a.score || a.distance - b.distance || b.i - a.i)
+    .slice(0, count)
+    .map(({ item }) => item);
+}
+
+const faqServiceUrl = (faq: (typeof faqPages)[number]) =>
+  faq.aboveTheFold?.secondaryCta?.url?.replace(/\/$/, "") ?? "";
+
+/** Five topically related FAQ pages: each FAQ page then has 2+ FAQ inlinks. */
+export function relatedFaqLinks(slug: string, count = 5): RelatedLink[] {
+  return rankSiblings(faqPages, (faq) => faq.slug, slug, count, (a, b) =>
+    faqServiceUrl(a) !== "" && faqServiceUrl(a) === faqServiceUrl(b) ? 2 : 0,
+  ).map((faq) => ({ href: `/faqs/${faq.slug}`, label: faq.page.title }));
+}
+
+/** Five topically related cost guides (previously always the first four). */
+export function relatedCostLinks(slug: string, count = 5): RelatedLink[] {
+  return rankSiblings(Object.values(costData), (cost) => cost.slug, slug, count).map(
+    (cost) => ({ href: `/costs/${cost.slug}`, label: cost.title }),
+  );
+}
+
+/** Three related blog posts: same category first, then topic and list proximity. */
+export function relatedBlogLinks(slug: string, count = 3): RelatedLink[] {
+  return rankSiblings(blogs, (post) => post.slug, slug, count, (a, b) =>
+    a.category === b.category ? 2 : 0,
+  ).map((post) => ({ href: `/blogs/${post.slug}`, label: post.title }));
 }

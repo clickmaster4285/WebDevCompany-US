@@ -69,7 +69,6 @@ export function IndustryProblemSection({ data }: IndustryProblemSectionProps) {
                   width={600}
                   height={400}
                   className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  priority
                 />
                 <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10" />
                 {/* Subtle overlay gradient */}

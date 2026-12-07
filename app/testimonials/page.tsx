@@ -706,7 +706,7 @@ export default function TestimonialsPage() {
   <div className="absolute -top-32 -left-32 h-80 w-80 rounded-full bg-violet/20 blur-[110px]" />
   <div className="absolute -bottom-32 -right-32 h-80 w-80 rounded-full bg-fuchsia-500/10 blur-[110px]" />
 
-  <div className="relative z-10 layout-container px-10 md:px-18">
+  <div className="relative z-10 layout-container px-4 sm:px-6 md:px-18">
     <div className="rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-xl px-6 py-12 sm:px-10 md:px-16 md:py-16 text-center shadow-[0_24px_90px_rgba(124,58,237,0.22)]">
       <div className="inline-flex items-center gap-2 bg-white/10 text-white px-4 py-2 rounded-full text-sm font-medium mb-6 border border-white/10">
         <MessageSquare className="w-4 h-4 text-violet-300" />

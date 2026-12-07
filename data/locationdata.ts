@@ -301,7 +301,7 @@ export const atlantaLocation: LocationPageData = {
 export const losAngelesLocation: LocationPageData = {
   slug: "web-development-company-los-angeles",
   title: "Web Development Company Los Angeles",
-  metaDescription: "Senior-led web development company serving Los Angeles and Greater Los Angeles. Conversion-engineered sites for media, consumer brands, and e-commerce. Fair, transparent pricing.",
+  metaDescription: "Web development company serving Greater Los Angeles: conversion-engineered sites for media, consumer brands, and e-commerce.",
   city: "Los Angeles",
   state: "CA",
   region: "Greater Los Angeles",
@@ -481,7 +481,7 @@ export const sanJoseLocation: LocationPageData = {
 export const washingtonDcLocation: LocationPageData = {
   slug: "web-development-company-washington-dc",
   title: "Web Development Company Washington, D.C.",
-  metaDescription: "Senior-led web development company serving Washington, D.C. and DC Metro / DMV. Conversion-engineered sites for government, nonprofits, and associations. Fair, transparent pricing.",
+  metaDescription: "Senior-led web development company serving Washington, D.C. and the DMV: sites for government, nonprofits, and associations. Transparent pricing.",
   city: "Washington, D.C.",
   state: "DC",
   region: "DC Metro / DMV",

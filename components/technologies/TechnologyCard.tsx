@@ -25,7 +25,7 @@ export function TechnologyCard({ technology }: TechnologyCardProps) {
               {technology.category}
             </p>
 
-            <p className="mt-1.5 font-mono text-[10px] font-bold text-slate-300 sm:mt-2 sm:text-[11px]">
+            <p className="mt-1.5 font-mono text-[10px] font-bold text-slate-500 sm:mt-2 sm:text-[11px]">
               / {String(technology.id).padStart(2, "0")}
             </p>
           </div>

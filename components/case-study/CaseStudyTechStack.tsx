@@ -1,13 +1,14 @@
 // components/case-study/CaseStudyTechStack.tsx
 interface CaseStudyTechStackProps {
   techStack: string[];
+  label?: string;
 }
 
-export function CaseStudyTechStack({ techStack }: CaseStudyTechStackProps) {
+export function CaseStudyTechStack({ techStack, label = "Tech Stack" }: CaseStudyTechStackProps) {
   return (
     <section className="space-y-4">
       <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-mute">
-        Tech Stack
+        {label}
       </h2>
       <div className="flex flex-wrap gap-2">
         {techStack.map((tech) => (
