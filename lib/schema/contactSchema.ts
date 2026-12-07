@@ -21,37 +21,6 @@ export function generateContactSchema() {
             { "@type": "ListItem", "position": 2, "name": "Contact", "item": contactUrl }
           ]
         }
-      },
-      {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        "name": "ClickMasters",
-        "url": SITE_URL,
-        "logo": `${SITE_URL}/logo.webp`,
-        "email": "sales@clickmasterswebdevelopmentcompany.com",
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "telephone": "+1-325-202-4074",
-            "contactType": "sales",
-            "areaServed": "US",
-            "availableLanguage": ["English"]
-          },
-          {
-            "@type": "ContactPoint",
-            "telephone": "+44-7988-576086",
-            "contactType": "sales",
-            "areaServed": "GB",
-            "availableLanguage": ["English"]
-          },
-          {
-            "@type": "ContactPoint",
-            "telephone": "+92-332-5394285",
-            "contactType": "sales",
-            "areaServed": "PK",
-            "availableLanguage": ["English"]
-          }
-        ]
       }
     ]
   };

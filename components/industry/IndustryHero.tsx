@@ -108,13 +108,14 @@ export function IndustryHero({ data }: IndustryHeroProps) {
             <div className="relative aspect-[4/3] w-full overflow-hidden">
               <Image
                 src="/foridustryherosection.webp"
-                alt="Industry hero illustration"
+                alt=""
                 width={1024}
                 height={1536}
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 512px"
                 quality={60}
                 className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                 priority
+                fetchPriority="high"
               />
             </div>
             <div className="absolute inset-0 rounded-2xl md:rounded-3xl ring-1 ring-inset ring-border/60" />

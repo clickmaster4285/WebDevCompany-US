@@ -60,13 +60,14 @@ export function HeroSection({
               <div className="relative aspect-[1408/768] w-full">
                 <Image
                   src="/batch9.webp"
-                  alt="Service illustration"
+                  alt=""
                   width={1200}
                   height={655}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 704px"
                   quality={60}
                   className="h-full w-full rounded-3xl object-cover shadow-2xl shadow-blue-900/50"
                   priority
+                  fetchPriority="high"
                 />
               </div>
             </div>

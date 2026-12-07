@@ -227,6 +227,7 @@ const STATIC_PAGES = [
   { loc: `${BASE_URL}/about`, changefreq: 'monthly', priority: 0.6 },
   { loc: `${BASE_URL}/contact`, changefreq: 'monthly', priority: 0.6 },
   { loc: `${BASE_URL}/privacy`, changefreq: 'yearly', priority: 0.3 },
+  { loc: `${BASE_URL}/terms`, changefreq: 'yearly', priority: 0.3 },
   { loc: `${BASE_URL}/testimonials`, changefreq: 'weekly', priority: 0.7 },
 ];
 

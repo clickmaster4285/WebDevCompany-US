@@ -120,9 +120,12 @@ function blogPostingJsonLd(post: {
       ? { dateModified: post.dateModified || post.datePublished }
       : {}),
     // Site convention: posts are authored by the company (see "Written by").
+    // No named author exists for these posts, so the author is the shared
+    // Organization node (root layout) rather than an invented Person.
     author: {
       "@type": "Organization",
-      name: "Clickmasters Web Development Company",
+      "@id": `${SITE_URL}/#organization`,
+      name: "ClickMasters",
       url: SITE_URL,
     },
     publisher: ORGANIZATION,
@@ -432,7 +435,11 @@ type BlogHeroProps = {
   badge: string;
   readTime: string;
   author: string;
+  /** Shown under the author name when the post data provides one. */
+  authorRole?: string;
   date: string;
+  /** Last substantive update; shown only when it differs from `date`. */
+  updated?: string;
   category: string;
   credibility: string[];
 };
@@ -446,7 +453,9 @@ function BlogHero({
   badge,
   readTime,
   author,
+  authorRole,
   date,
+  updated,
   category,
   credibility,
 }: BlogHeroProps) {
@@ -513,14 +522,30 @@ function BlogHero({
                   Written by
                 </p>
                 <p className="mt-1 font-semibold text-white">{author}</p>
+                {authorRole ? (
+                  <p className="text-sm text-white/55">{authorRole}</p>
+                ) : null}
               </div>
 
               <div>
                 <p className="text-xs uppercase tracking-widest text-white/35">
                   Published
                 </p>
-                <p className="mt-1 font-semibold text-white">{date}</p>
+                <p className="mt-1 font-semibold text-white">
+                  <time dateTime={date}>{date}</time>
+                </p>
               </div>
+
+              {updated && updated !== date ? (
+                <div>
+                  <p className="text-xs uppercase tracking-widest text-white/35">
+                    Updated
+                  </p>
+                  <p className="mt-1 font-semibold text-white">
+                    <time dateTime={updated}>{updated}</time>
+                  </p>
+                </div>
+              ) : null}
 
               <div>
                 <p className="text-xs uppercase tracking-widest text-white/35">
@@ -659,6 +684,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
     if (!article) notFound();
     return <ErpBlogDetail article={article} />;
   }
+  // Optional per-post fields (not every post has them).
+  const blogExtras = blog as { updated?: string; authorRole?: string };
 
   const ctas = getBlogCtas(blog);
 
@@ -699,7 +726,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
           description: blog.hero?.description || blog.excerpt || blog.title,
           image: blog.image,
           datePublished: blog.date,
-          dateModified: blog.date,
+          dateModified: blogExtras.updated || blog.date,
         })}
       />
       {blog.faqs?.length > 0 ? (
@@ -726,7 +753,9 @@ export default async function BlogDetailPage({ params }: PageProps) {
           badge={blog.hero?.badge || blog.category}
           readTime={blog.readTime}
           author={blog.author}
+          authorRole={blogExtras.authorRole}
           date={blog.date}
+          updated={blogExtras.updated}
           category={blog.category}
           credibility={blog.credibility ?? []}
         />

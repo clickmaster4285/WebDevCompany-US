@@ -366,7 +366,7 @@ export function HeroSection({
               <div className="absolute inset-0 rounded-3xl bg-linear-to-tr from-violet/15 via-transparent to-indigo-500/10" />
               <Image
                 src={rightImage}
-                alt="Hero visual"
+                alt=""
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="rounded-2xl object-cover"

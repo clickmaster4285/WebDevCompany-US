@@ -21,16 +21,6 @@ export function generateAboutSchema() {
             { "@type": "ListItem", "position": 2, "name": "About", "item": aboutUrl }
           ]
         }
-      },
-      {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        "name": "ClickMasters",
-        "legalName": "Clickmasters Web Development Company",
-        "url": SITE_URL,
-        "logo": `${SITE_URL}/logo.webp`,
-        "email": "sales@clickmasterswebdevelopmentcompany.com",
-        "telephone": "+1-325-202-4074",
       }
     ]
   };

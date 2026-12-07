@@ -536,6 +536,7 @@ export default function AboutPage() {
                 quality={60}
                 className="h-full w-full object-center"
                 priority
+                fetchPriority="high"
               />
               
               {/* Optional: Overlay gradient for better aesthetics */}

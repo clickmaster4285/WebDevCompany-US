@@ -358,16 +358,26 @@ export function ButtonRow({
 /* Images, rich text, cards, icons                                      */
 /* ------------------------------------------------------------------ */
 
+function positiveInt(v: unknown): number | undefined {
+  const n = typeof v === "string" ? Number(v) : v;
+  return typeof n === "number" && Number.isFinite(n) && n > 0 ? Math.round(n) : undefined;
+}
+
 export function CmsImage({
   src,
   alt,
   className,
   eager = false,
+  width,
+  height,
 }: {
   src: unknown;
   alt?: unknown;
   className?: string;
   eager?: boolean;
+  /** Intrinsic size, when the CMS provides it (avoids layout shift). */
+  width?: unknown;
+  height?: unknown;
 }) {
   const url = safeImageUrl(src);
   if (!url) return null;
@@ -377,6 +387,8 @@ export function CmsImage({
     <img
       src={url}
       alt={text(alt)}
+      width={positiveInt(width)}
+      height={positiveInt(height)}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       className={className}

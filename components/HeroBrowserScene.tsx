@@ -357,7 +357,7 @@ export function HeroBrowserScene() {
       if ("requestIdleCallback" in window) {
         idle = window.requestIdleCallback(() => void init(), { timeout: 2000 });
       } else {
-        idle = window.setTimeout(() => void init(), 200);
+        idle = setTimeout(() => void init(), 200) as unknown as number;
       }
     });
 
@@ -365,7 +365,7 @@ export function HeroBrowserScene() {
       mounted = false;
       cancelWait();
       if ("cancelIdleCallback" in window) window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
+      else clearTimeout(idle);
       cleanup();
     };
   }, []);

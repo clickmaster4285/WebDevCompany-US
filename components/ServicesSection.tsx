@@ -167,7 +167,7 @@ export function ServicesSection() {
                   />
                   <Image
                     src={s.img}
-                    alt={s.title}
+                    alt=""
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-700 group-hover:scale-105"
                     fill

@@ -240,6 +240,10 @@ export function Footer() {
             <Link href="/privacy" className="hover:text-blue-400">
               Privacy
             </Link>
+            {" · "}
+            <Link href="/terms" className="hover:text-blue-400">
+              Terms
+            </Link>
           </div>
 
           <div className="flex items-center gap-4">

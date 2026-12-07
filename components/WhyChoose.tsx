@@ -137,7 +137,7 @@ export function WhyChooseSection() {
       <div className="absolute inset-0 z-0">
         <Image
           src="/why.jpg"
-          alt="Why choose ClickMasters"
+          alt=""
           fill
           sizes="100vw"
           quality={60}

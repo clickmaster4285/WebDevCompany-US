@@ -24,6 +24,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { generateContactSchema } from "@/lib/schema/contactSchema";
+import { track } from "@/lib/analytics";
 // ─── CRM lead endpoint config ───────────────────────────────────────────────
 const WEBSITE = "clickmasterswebdevelopmentcompany.com";
 const SERVICE = "Software Development";

@@ -32,6 +32,7 @@ function HeroPanel() {
         quality={60}
         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         priority
+        fetchPriority="high"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
       <div 

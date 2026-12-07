@@ -65,7 +65,7 @@ export function TechnologyHero({ technology, parentTechnology }: Props) {
             {technology.category}
           </p>
 
-          <h1 className="mt-5 max-w-3xl text-[2.25rem] font-black leading-[0.98] tracking-[-0.05em] text-white md:mt-7 md:text-5xl md:tracking-[-0.06em] lg:text-7xl">
+          <h1 className="mt-5 max-w-3xl text-[clamp(2rem,1rem+3vw,4.25rem)] font-black leading-[1.02] tracking-[-0.04em] text-white md:mt-7">
             {headline}
           </h1>
 
@@ -148,10 +148,11 @@ export function TechnologyHero({ technology, parentTechnology }: Props) {
           >
             <Image
               src={imageSrc}
-              alt="Technologies Hero"
+              alt=""
               width={520}
               height={520}
               priority
+              fetchPriority="high"
               className="h-auto w-full rounded-[1.5rem] object-contain drop-shadow-[0_35px_90px_rgba(0,0,0,0.35)] md:rounded-[2rem]"
             />
           </motion.div>

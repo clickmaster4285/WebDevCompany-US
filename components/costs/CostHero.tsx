@@ -188,6 +188,7 @@ export function CostHero({
                   quality={60}
                   className="h-full w-full object-cover"
                   priority
+                  fetchPriority="high"
                 />
                 
                 {/* Overlay gradient for depth */}

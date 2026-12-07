@@ -16,7 +16,6 @@ interface ServiceLayoutProps {
   breadcrumbItems: BreadcrumbItem[];
 }
 
-const COMPANY_NAME = "Your Company Name";
 const SITE_URL = "https://yourdomain.com";
 
 export function ServiceLayout({ children, service, breadcrumbItems }: ServiceLayoutProps) {
@@ -25,11 +24,8 @@ export function ServiceLayout({ children, service, breadcrumbItems }: ServiceLay
     "@type": "Service",
     name: service.title,
     description: service.metaDescription,
-    provider: {
-      "@type": "Organization",
-      name: COMPANY_NAME,
-      url: SITE_URL,
-    },
+    // The one shared Organization node is emitted by the root layout.
+    provider: { "@id": `${SITE_URL}/#organization` },
     serviceType: service.schema.serviceType,
     audience: {
       "@type": "Audience",
