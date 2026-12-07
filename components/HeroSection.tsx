@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useGsap } from "@/lib/gsap";
+import { useEffect, useRef } from "react";
 import heroVideo from "@/public/assets/hero.mp4";
 import Link from "next/link";
 
@@ -9,24 +8,26 @@ import Link from "next/link";
 const POSTER_BASE64 =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3Crect fill='%230a0a0a' width='100%25' height='100%25'/%3E%3C/svg%3E";
 
+// The hero's entrance is CSS-only (.hero-rise / .hero-reveal in globals.css)
+// and must never depend on JavaScript. A previous GSAP intro set the headline,
+// subheading, CTAs and form to opacity 0 when this component hydrated, which
+// on slow phones happened ~10s after the server HTML was already showing,
+// leaving only the background video on screen. The video is decorative.
 export function HeroSection() {
-  const root = useRef<HTMLElement>(null);
-  const headline = useRef<HTMLHeadingElement>(null);
-  const browser = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoReady, setVideoReady] = useState(false);
 
-  // IntersectionObserver — only load/play video when hero scrolls into view
+  // IntersectionObserver — only load/play video when hero scrolls into view.
+  // Visitors who prefer reduced motion keep the static poster.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           video.preload = "auto";
           video.play().catch(() => {});
-          setVideoReady(true);
           observer.unobserve(video);
         }
       },
@@ -35,72 +36,6 @@ export function HeroSection() {
 
     observer.observe(video);
     return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const { gsap } = useGsap();
-
-    const ctx = gsap.context(() => {
-      const h = headline.current;
-
-      if (h) {
-        const wordSpans = h.querySelectorAll<HTMLElement>("[data-word]");
-        const allChars: HTMLElement[] = [];
-
-        wordSpans.forEach((span) => {
-          const text = span.textContent || "";
-          span.textContent = "";
-          [...text].forEach((char) => {
-            const charSpan = document.createElement("span");
-            charSpan.textContent = char === " " ? "\u00A0" : char;
-            charSpan.className = "inline-block";
-            span.appendChild(charSpan);
-            allChars.push(charSpan);
-          });
-        });
-
-        gsap.set(allChars, { yPercent: 110, opacity: 0 });
-        gsap.to(allChars, {
-          yPercent: 0,
-          opacity: 1,
-          duration: 1.2,
-          ease: "expo.out",
-          stagger: 0.02,
-          delay: 0.2,
-        });
-      }
-
-      gsap.from(".hero-fade", {
-        y: 24,
-        opacity: 0,
-        duration: 1,
-        ease: "expo.out",
-        stagger: 0.08,
-        delay: 0.5,
-      });
-      gsap.from(".cta-form", {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        ease: "expo.out",
-        delay: 0.15,
-      });
-
-      if (browser.current && root.current) {
-        gsap.to(browser.current, {
-          y: -40,
-          scale: 0.95,
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
-    }, root);
-
-    return () => ctx.revert();
   }, []);
 
   // Reusable handler for the spotlight effect
@@ -112,12 +47,11 @@ export function HeroSection() {
 
   return (
     <section
-      ref={root}
       id="top"
       className="relative mx-auto flex flex-col items-center justify-center overflow-x-hidden max-w-full min-h-[100dvh] w-full pt-20 pb-16 px-4 sm:px-6 sm:pt-24 sm:pb-20 md:px-10"
     >
       {/* Background Layer */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <video
           ref={videoRef}
           preload="metadata"
@@ -139,30 +73,29 @@ export function HeroSection() {
         {/* Left Column */}
         <div>
           <h1
-            ref={headline}
-            className="font-bold text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight text-left"
+            className="hero-rise font-bold text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight text-left"
           >
             {/* Line 1 */}
             <span className="block overflow-hidden pb-[0.12em]">
               <span className="inline-block">
-                <span data-word className="text-white">Web development company </span>
+                <span className="text-white">Web development company </span>
               </span>
             </span>
             <span className="block overflow-hidden pb-[0.12em]">
               <span className="inline-block">
-                <span data-word className="text-white">for US businesses</span>
+                <span className="text-white">for US businesses</span>
               </span>
             </span>
           </h1>
 
-          <h2 className="hero-fade mt-6 text-white/90 text-xl sm:text-2xl md:text-3xl leading-tight font-medium text-left">
+          <h2 className="hero-rise mt-6 text-white/90 text-xl sm:text-2xl md:text-3xl leading-tight font-medium text-left">
             <span className="text-primary">ClickMasters</span> is a{" "}
             <span className="text-primary/80">web development company in USA</span>{" "}
             helping ambitious brands build websites, web applications, and online
             stores that feel effortless and are built to last.
           </h2>
 
-          <div className="hero-fade mt-10 flex flex-wrap items-center gap-4">
+          <div className="hero-rise mt-10 flex flex-wrap items-center gap-4">
             {/* Start a project button */}
             <a
               href="tel:+13252024074"
@@ -201,7 +134,7 @@ export function HeroSection() {
             </Link>
           </div>
 
-          <div className="hero-fade mt-16 grid max-w-lg grid-cols-3 gap-6">
+          <div className="hero-reveal mt-16 grid max-w-lg grid-cols-3 gap-6">
             {[
               { val: "Call", label: "+1 325 202 4074", href: "tel:+13252024074", highlight: true },
               { val: "Work", label: "Case studies", href: "/case-studies", highlight: false },
@@ -224,7 +157,7 @@ export function HeroSection() {
         </div>
 
         {/* Right Column */}
-        <div className="cta-form">
+        <div className="hero-reveal">
           <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md p-6 md:p-8">
             <h3 className="text-lg sm:text-xl font-medium text-white">
               Ready to create something{" "}
