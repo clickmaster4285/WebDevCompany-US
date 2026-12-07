@@ -28,7 +28,7 @@ export const comparisons = [
           primaryCTA: "Get a platform recommendation for your project",
           secondaryCTA: "Request the platform decision guide",
           socialProof:
-            "[PLACEHOLDER: rating / projects on both platforms] · We build on both WordPress and Shopify.",
+            "We build on both WordPress and Shopify.",
         },
         featuredAnswerBlock: {
           content:
@@ -252,7 +252,7 @@ export const comparisons = [
           primaryCTA: "Get a platform recommendation",
           secondaryCTA: "Request the commerce decision guide",
           socialProof:
-            "[PLACEHOLDER: rating / stores on both] · We build on both Shopify and WooCommerce.",
+            "We build on both Shopify and WooCommerce.",
         },
         featuredAnswerBlock: {
           content:
@@ -472,7 +472,7 @@ export const comparisons = [
         "credibilityBar": "Built by experts in both · Criteria-by-criteria · Team-and-project fit · No framework bias · Technical decision guidance",
         "primaryCTA": "Get a framework recommendation",
         "secondaryCTA": "Request the framework decision guide",
-        "socialProof": "[PLACEHOLDER: rating / projects in both] · We build in both React and Angular."
+        "socialProof": "We build in both React and Angular."
       },
       "featuredAnswerBlock": {
         "content": "Choose React for flexibility, the largest ecosystem and talent pool, and freedom to assemble your own stack — it's the lower-risk default for most teams and projects. Choose Angular for a comprehensive, opinionated, all-in-one framework with strong structure and conventions — well-suited to large enterprise applications and big teams that benefit from consistency. React leads on ecosystem and hiring; Angular leads on built-in structure. The right choice depends on your team's skills and your project's scale."
@@ -681,7 +681,7 @@ export const comparisons = [
         primaryCTA: "Get a platform recommendation",
         secondaryCTA: "Request the platform decision guide",
         socialProof:
-          "[PLACEHOLDER: rating / stores on both] · We build on both Shopify and Magento.",
+          "We build on both Shopify and Magento.",
       },
       featuredAnswerBlock: {
         content:
@@ -905,7 +905,7 @@ export const comparisons = [
         primaryCTA: "Get a platform recommendation",
         secondaryCTA: "Request the platform decision guide",
         socialProof:
-          "[PLACEHOLDER: rating / sites on both] · We build on both Webflow and WordPress.",
+          "We build on both Webflow and WordPress.",
       },
       featuredAnswerBlock: {
         content:
@@ -1128,7 +1128,7 @@ export const comparisons = [
         primaryCTA: "Get a stack recommendation",
         secondaryCTA: "Request the stack decision guide",
         socialProof:
-          "[PLACEHOLDER: rating / projects in both] · We build in both MERN and Laravel.",
+          "We build in both MERN and Laravel.",
       },
       featuredAnswerBlock: {
         content:
@@ -1354,7 +1354,7 @@ export const comparisons = [
         primaryCTA: "Find out which you need",
         secondaryCTA: "Request the custom-vs-template guide",
         socialProof:
-          "[PLACEHOLDER: rating / projects delivered] · We build custom — and recommend templates when they fit.",
+          "We build custom — and recommend templates when they fit.",
       },
       featuredAnswerBlock: {
         content:
@@ -1581,7 +1581,7 @@ export const comparisons = [
         primaryCTA: "Get an architecture recommendation",
         secondaryCTA: "Request the headless-vs-traditional guide",
         socialProof:
-          "[PLACEHOLDER: rating / commerce builds] · We build both headless and traditional commerce.",
+          "We build both headless and traditional commerce.",
       },
       featuredAnswerBlock: {
         content:
@@ -1809,7 +1809,7 @@ export const comparisons = [
         primaryCTA: "Get a recommendation for your project",
         secondaryCTA: "Request the React/Next.js guide",
         socialProof:
-          "[PLACEHOLDER: rating / projects in both] · We build both plain React and Next.js.",
+          "We build both plain React and Next.js.",
       },
       featuredAnswerBlock: {
         content:
@@ -2033,7 +2033,7 @@ export const comparisons = [
         primaryCTA: "Get a platform recommendation",
         secondaryCTA: "Request the platform decision guide",
         socialProof:
-          "[PLACEHOLDER: rating / sites across all three] · We build on WordPress, Webflow, and Shopify.",
+          "We build on WordPress, Webflow, and Shopify.",
       },
       featuredAnswerBlock: {
         content:

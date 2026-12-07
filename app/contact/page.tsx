@@ -334,6 +334,7 @@ export default function ContactPage() {
       });
 
       if (res.ok) {
+        track("generate_lead", { form_id: "contact" });
         setSubmitted(true);
         setFormState({
           name: "",

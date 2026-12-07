@@ -27,7 +27,6 @@ export function Footer() {
                   width={256}
                   height={51}
                   className="h-12 w-auto object-contain brightness-0 invert"
-                  priority
                 />
               </div>
             </Link>

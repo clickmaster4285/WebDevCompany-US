@@ -34,7 +34,7 @@ export const faqPages = [
       url: "/web-development-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -163,7 +163,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "how long does it take to build a website?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -327,7 +327,7 @@ export const faqPages = [
       url: "/custom-web-development/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -456,7 +456,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "is it cheaper to build or buy a website?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -620,7 +620,7 @@ export const faqPages = [
       url: "/web-development-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -749,7 +749,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "why is web development so expensive?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -914,7 +914,7 @@ export const faqPages = [
       url: "/web-development-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -1043,7 +1043,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "how do i choose a web development company?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -1207,7 +1207,7 @@ export const faqPages = [
       url: "/web-development-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -1336,7 +1336,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "what should i look for in a web developer?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -1500,7 +1500,7 @@ export const faqPages = [
       url: "/web-development-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -1629,7 +1629,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "do i own my website after it\'s built?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -1793,7 +1793,7 @@ export const faqPages = [
       url: "/web-development-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -1922,7 +1922,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "which programming language is best for web development?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -2086,7 +2086,7 @@ export const faqPages = [
       url: "/web-application-development/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -2215,7 +2215,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "what is the best tech stack for a web app?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -2379,7 +2379,7 @@ export const faqPages = [
       url: "/custom-web-development/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -2508,7 +2508,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "should i use wordpress or build a custom website?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -2672,7 +2672,7 @@ export const faqPages = [
       url: "/website-speed-optimization/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -2801,7 +2801,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "does website speed affect seo?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -2965,7 +2965,7 @@ export const faqPages = [
       url: "/website-speed-optimization/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -3094,7 +3094,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "how do i make my website load faster?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -3258,7 +3258,7 @@ export const faqPages = [
       url: "/ecommerce-development/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -3387,7 +3387,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "what is the best platform for an online store?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -3553,7 +3553,7 @@ export const faqPages = [
       url: "/ecommerce-development/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -3682,7 +3682,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "how much does it cost to build an online store?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -3846,7 +3846,7 @@ export const faqPages = [
       url: "/web-development-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -3975,7 +3975,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "can ai build a website?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -4139,7 +4139,7 @@ export const faqPages = [
       url: "/headless-commerce-development/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -4268,7 +4268,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "what is a headless website?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -4432,7 +4432,7 @@ export const faqPages = [
       url: "/website-maintenance-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -4561,7 +4561,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "do i need to maintain my website?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -4725,7 +4725,7 @@ export const faqPages = [
       url: "/website-redesign-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -4854,7 +4854,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "how often should i redesign my website?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -5018,7 +5018,7 @@ export const faqPages = [
       url: "/website-speed-optimization",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -5147,7 +5147,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "why isn\'t my website converting?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -5311,7 +5311,7 @@ export const faqPages = [
       url: "/web-development-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -5440,7 +5440,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "what makes a good business website?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -5604,7 +5604,7 @@ export const faqPages = [
       url: "/web-design-services",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -5733,7 +5733,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "should my website be mobile-first?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -5897,7 +5897,7 @@ export const faqPages = [
       url: "/website-redesign-services",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -6026,7 +6026,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "how do i migrate my website to a new platform?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -6190,7 +6190,7 @@ export const faqPages = [
       url: "/web-application-development/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -6319,7 +6319,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "what is the difference between a website and a web application?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -6483,7 +6483,7 @@ export const faqPages = [
       url: "/website-maintenance-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -6612,7 +6612,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "how much does website maintenance cost?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -6776,7 +6776,7 @@ export const faqPages = [
       url: "/web-development-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -6905,7 +6905,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "can i update my website myself?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -7069,7 +7069,7 @@ export const faqPages = [
       url: "/web-design-services",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -7198,7 +7198,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "what is ux design and why does it matter?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -7362,7 +7362,7 @@ export const faqPages = [
       url: "/website-speed-optimization",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -7491,7 +7491,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "how do i get more leads from my website?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -7655,7 +7655,7 @@ export const faqPages = [
       url: "/web-development-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -7784,7 +7784,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "is it worth investing in a professional website?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:
@@ -7948,7 +7948,7 @@ export const faqPages = [
       url: "/web-development-services/",
     },
     socialProof: {
-      rating: "[PLACEHOLDER: rating]",
+      rating: "",
       text: "Answered accurately by our team.",
     },
   },
@@ -8077,7 +8077,7 @@ export const faqPages = [
   bottomLine: {
     title: "The Bottom Line",
     proofDisclosure:
-      "A direct summary. [PLACEHOLDER: add a verified example if relevant.]",
+      "A direct summary.",
     challenge:
       'Many people researching "what should a website cost for a small business?" get vague, sales-driven, or conflicting answers that don\'t help them decide.',
     solution:

@@ -530,10 +530,11 @@ export default function AboutPage() {
               <Image
                 src="/about-sm.jpeg"
                 alt="ClickMasters team and office"
-                fill
+                width={1200}
+                height={800}
                 sizes="(max-width: 1024px) 100vw, 560px"
                 quality={60}
-                className="object-center"
+                className="h-full w-full object-center"
                 priority
               />
               

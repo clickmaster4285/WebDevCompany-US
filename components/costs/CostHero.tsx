@@ -182,10 +182,11 @@ export function CostHero({
                 <Image
                   src="/costimage.webp"
                   alt="Web development cost visualization and pricing breakdown"
-                  fill
+                  width={1200}
+                  height={670}
                   sizes="(max-width: 1024px) 100vw, 688px"
                   quality={60}
-                  className="object-cover"
+                  className="h-full w-full object-cover"
                   priority
                 />
                 

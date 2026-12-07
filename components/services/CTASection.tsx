@@ -14,14 +14,15 @@ import {
   Zap,
 } from "lucide-react";
 import { useRef, useState } from "react";
+import { CTA_NO_OBLIGATION, CTA_PRICING } from "@/lib/cta-copy";
 
 /* ─────────────────────────────────────────────
    DATA
    ───────────────────────────────────────────── */
 
 const trustSignals = [
-  { icon: CheckCircle2, text: "No-obligation consultation" },
-  { icon: TrendingUp, text: "Fixed-scope pricing" },
+  { icon: CheckCircle2, text: CTA_NO_OBLIGATION.replace(/\.$/, "") },
+  { icon: TrendingUp, text: CTA_PRICING.replace(/\.$/, "") },
   { icon: Zap, text: "Direct US, UK & PK phone lines" },
 ];
 

@@ -61,10 +61,11 @@ export function HeroSection({
                 <Image
                   src="/batch9.webp"
                   alt="Service illustration"
-                  fill
+                  width={1200}
+                  height={655}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 704px"
                   quality={60}
-                  className="rounded-3xl object-cover shadow-2xl shadow-blue-900/50"
+                  className="h-full w-full rounded-3xl object-cover shadow-2xl shadow-blue-900/50"
                   priority
                 />
               </div>

@@ -196,6 +196,14 @@ export function FAQSection({ faqs }: FAQSectionProps) {
                         <p className="leading-relaxed text-ink-soft">
                           {faq.answer}
                         </p>
+                        {faq.faqPage ? (
+                          <Link
+                            href={`/faqs/${faq.faqPage}`}
+                            className="mt-3 inline-flex text-sm font-semibold text-violet transition-colors hover:text-violet/80"
+                          >
+                            Read the full answer →
+                          </Link>
+                        ) : null}
                       </div>
                     </FaqPanel>
                   </div>

@@ -26,10 +26,11 @@ function HeroPanel() {
       <Image 
         src="/services/serviceshero.webp" 
         alt="ClickMasters Web Development Services" 
-        fill 
+        width={1200}
+        height={800}
         sizes="(max-width: 1024px) 100vw, 640px"
         quality={60}
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         priority
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />

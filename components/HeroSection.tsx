@@ -54,6 +54,8 @@ export function HeroSection() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <video
           ref={videoRef}
+          width={1280}
+          height={720}
           preload="metadata"
           loop
           muted
@@ -73,7 +75,7 @@ export function HeroSection() {
         {/* Left Column */}
         <div>
           <h1
-            className="hero-rise font-bold text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight text-left"
+            className="font-bold text-white text-[clamp(2rem,1.25rem+3.2vw,4rem)] leading-[1.1] tracking-tight text-left"
           >
             {/* Line 1 */}
             <span className="block overflow-hidden pb-[0.12em]">
@@ -95,7 +97,7 @@ export function HeroSection() {
             stores that feel effortless and are built to last.
           </p>
 
-          <div className="hero-rise mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             {/* Start a project button */}
             <a
               href="tel:+13252024074"

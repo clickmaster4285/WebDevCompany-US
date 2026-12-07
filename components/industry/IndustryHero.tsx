@@ -109,10 +109,11 @@ export function IndustryHero({ data }: IndustryHeroProps) {
               <Image
                 src="/foridustryherosection.webp"
                 alt="Industry hero illustration"
-                fill
+                width={1024}
+                height={1536}
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 512px"
                 quality={60}
-                className="object-cover transition-transform duration-700 hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                 priority
               />
             </div>

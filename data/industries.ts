@@ -108,7 +108,7 @@ export const industriesData: Record<string, IndustryPage> = {
       ],
       primaryCTA: 'Book a healthcare web consultation',
       secondaryCTA: 'Request a HIPAA & patient-conversion checklist',
-      socialProof: '[PLACEHOLDER: healthcare client logos / rating] · Representative work across providers, multi-location practices, and health-tech.'
+      socialProof: 'Representative work across providers, multi-location practices, and health-tech.'
     },
     featuredAnswer: {
       question: 'What is healthcare web development?',
@@ -279,7 +279,7 @@ export const industriesData: Record<string, IndustryPage> = {
       ],
       primaryCTA: 'Book a law firm web consultation',
       secondaryCTA: 'Request a legal intake-conversion guide',
-      socialProof: '[PLACEHOLDER: firm logos / rating] · Representative work across litigation, transactional, and multi-practice firms.'
+      socialProof: 'Representative work across litigation, transactional, and multi-practice firms.'
     },
     featuredAnswer: {
       question: 'What is law firm web development?',
@@ -450,7 +450,7 @@ export const industriesData: Record<string, IndustryPage> = {
       ],
       primaryCTA: 'Book a real estate web consultation',
       secondaryCTA: 'Request a real estate lead-conversion guide',
-      socialProof: '[PLACEHOLDER: client logos / rating] · Representative work across brokerages, developers, and proptech.'
+      socialProof: 'Representative work across brokerages, developers, and proptech.'
     },
     featuredAnswer: {
       question: 'What is real estate web development?',
@@ -621,7 +621,7 @@ export const industriesData: Record<string, IndustryPage> = {
       ],
       primaryCTA: 'Book a fintech web consultation',
       secondaryCTA: 'Request a fintech security & compliance overview',
-      socialProof: '[PLACEHOLDER: fintech client logos / rating] · Representative work across fintech, payments, lending, and financial-services firms.'
+      socialProof: 'Representative work across fintech, payments, lending, and financial-services firms.'
     },
     featuredAnswer: {
       question: 'What is fintech web development?',
@@ -792,7 +792,7 @@ export const industriesData: Record<string, IndustryPage> = {
       ],
       primaryCTA: 'Book a SaaS web consultation',
       secondaryCTA: 'Request a SaaS conversion & activation guide',
-      socialProof: '[PLACEHOLDER: SaaS client logos / rating] · Representative work across B2B SaaS marketing sites and products.'
+      socialProof: 'Representative work across B2B SaaS marketing sites and products.'
     },
     featuredAnswer: {
       question: 'What is SaaS web development?',
@@ -963,7 +963,7 @@ export const industriesData: Record<string, IndustryPage> = {
       ],
       primaryCTA: 'Book a manufacturing web consultation',
       secondaryCTA: 'Request an industrial lead-generation guide',
-      socialProof: '[PLACEHOLDER: manufacturer logos / rating] · Representative work across manufacturers, industrial suppliers, and distributors.'
+      socialProof: 'Representative work across manufacturers, industrial suppliers, and distributors.'
     },
     featuredAnswer: {
       question: 'What is manufacturing web development?',
@@ -1134,7 +1134,7 @@ export const industriesData: Record<string, IndustryPage> = {
       ],
       primaryCTA: 'Book a retail commerce consultation',
       secondaryCTA: 'Request a retail conversion & retention guide',
-      socialProof: '[PLACEHOLDER: brand logos / rating] · Representative work across DTC, retail, and consumer brands.'
+      socialProof: 'Representative work across DTC, retail, and consumer brands.'
     },
     featuredAnswer: {
       question: 'What is eCommerce and retail web development?',
@@ -1305,7 +1305,7 @@ export const industriesData: Record<string, IndustryPage> = {
       ],
       primaryCTA: 'Book a hospitality web consultation',
       secondaryCTA: 'Request a direct-booking strategy guide',
-      socialProof: '[PLACEHOLDER: hospitality client logos / rating] · Representative work across hotels, restaurant groups, and hospitality.'
+      socialProof: 'Representative work across hotels, restaurant groups, and hospitality.'
     },
     featuredAnswer: {
       question: 'What is hospitality web development?',
@@ -1476,7 +1476,7 @@ export const industriesData: Record<string, IndustryPage> = {
       ],
       primaryCTA: 'Book an education web consultation',
       secondaryCTA: 'Request an enrollment-conversion & accessibility guide',
-      socialProof: '[PLACEHOLDER: institution logos / rating] · Representative work across schools, universities, and edtech.'
+      socialProof: 'Representative work across schools, universities, and edtech.'
     },
     featuredAnswer: {
       question: 'What is education web development?',
@@ -1647,7 +1647,7 @@ export const industriesData: Record<string, IndustryPage> = {
       ],
       primaryCTA: 'Book a dental web consultation',
       secondaryCTA: 'Request a new-patient acquisition guide',
-      socialProof: '[PLACEHOLDER: practice logos / rating] · Representative work across practices and DSOs.'
+      socialProof: 'Representative work across practices and DSOs.'
     },
     featuredAnswer: {
       question: 'What is dental web development?',
@@ -1818,7 +1818,7 @@ export const industriesData: Record<string, IndustryPage> = {
       ],
       primaryCTA: 'Book a construction web consultation',
       secondaryCTA: 'Request a construction lead-generation guide',
-      socialProof: '[PLACEHOLDER: company logos / rating] · Representative work across contractors, construction firms, and trades.'
+      socialProof: 'Representative work across contractors, construction firms, and trades.'
     },
     featuredAnswer: {
       question: 'What is construction web development?',
@@ -1989,7 +1989,7 @@ export const industriesData: Record<string, IndustryPage> = {
       ],
       primaryCTA: 'Book a nonprofit web consultation',
       secondaryCTA: 'Request a donation-conversion guide',
-      socialProof: '[PLACEHOLDER: organization logos / rating] · Representative work across nonprofits and mission-driven organizations.'
+      socialProof: 'Representative work across nonprofits and mission-driven organizations.'
     },
     featuredAnswer: {
       question: 'What is nonprofit web development?',

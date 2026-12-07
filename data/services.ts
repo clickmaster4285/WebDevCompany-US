@@ -85,6 +85,8 @@ export interface BusinessCaseData {
 export interface FAQ {
   question: string;
   answer: string;
+  /** Slug of the /faqs page with the full answer, when one covers it. */
+  faqPage?: string;
 }
 
 export interface CTAData {
@@ -342,10 +344,12 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'How much does professional web development cost in the US?',
+        faqPage: 'why-is-web-development-expensive',
         answer: 'Pricing typically depends on scope: a small business site may start in the low thousands, while a custom enterprise build with integrations and custom functionality runs higher. We scope every project individually after understanding your requirements.'
       },
       {
         question: 'How long does it take to build a website?',
+        faqPage: 'how-long-to-build-a-website',
         answer: 'A standard business website usually takes four to eight weeks from kickoff to launch. Larger, custom-built platforms with complex integrations can take longer, depending on scope.'
       },
       {
@@ -354,6 +358,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'Do you build websites for specific platforms like WordPress or Shopify?',
+        faqPage: 'wordpress-vs-custom-website',
         answer: 'Yes, we develop on WordPress, Shopify, custom frameworks, and headless architectures depending on what best fits your business needs.'
       }
     ],
@@ -803,6 +808,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'What tech stack do you use for SaaS development?',
+        faqPage: 'best-tech-stack-for-web-app',
         answer: 'We select the stack based on your product\'s needs, commonly using modern frameworks like React or Vue on the front end with Node.js, Python, or Ruby on the back end, deployed on cloud infrastructure like AWS or GCP.'
       },
       {
@@ -815,6 +821,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'Will we own the IP and code?',
+        faqPage: 'do-i-own-my-website',
         answer: 'Entirely — code, infrastructure, and documentation. For a company whose value is its product, anything less is unacceptable, and we agree. No lock-in, full handoff to your team whenever you hire, and we earn the relationship by being worth keeping.'
       }
     ],
@@ -1035,10 +1042,12 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'What eCommerce platforms do you build on?',
+        faqPage: 'best-platform-for-online-store',
         answer: 'We work with Shopify, Shopify Plus, WooCommerce, Magento, and fully custom headless commerce builds, depending on your catalog size and business needs. We recommend the platform that offers the best return for your specific stage.'
       },
       {
         question: 'Can you migrate my existing store to a new platform?',
+        faqPage: 'how-to-migrate-website',
         answer: 'Yes, we handle full store migrations, including products, customer data, and SEO redirects, to avoid ranking loss during the switch. We treat traffic preservation as a core deliverable.'
       },
       {
@@ -1271,6 +1280,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'Can you migrate my store from another platform to Shopify?',
+        faqPage: 'how-to-migrate-website',
         answer: 'Yes, we handle migrations from WooCommerce, Magento, and other platforms, preserving your SEO rankings and customer data. We treat traffic preservation as a core deliverable, not an afterthought.'
       },
       {
@@ -1279,6 +1289,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'How much does custom Shopify development cost?',
+        faqPage: 'cost-to-build-online-store',
         answer: 'Costs vary based on design complexity and required functionality. A custom theme build typically runs $15K–$60K; a Shopify Plus or app-heavy build $60K–$150K+. We provide a detailed quote after understanding your specific requirements.'
       }
     ],
@@ -1499,6 +1510,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'Is WordPress a good choice for my business website?',
+        faqPage: 'wordpress-vs-custom-website',
         answer: 'WordPress is a strong choice for content-heavy sites and businesses that want an easy-to-manage CMS with strong SEO capabilities. We can help you determine if it fits your specific goals, but for most US businesses focused on content and SEO, it is a highly effective platform.'
       },
       {
@@ -1511,6 +1523,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'Will my WordPress site be fast?',
+        faqPage: 'how-to-make-website-load-faster',
         answer: 'Yes, we prioritize lightweight custom code, image optimization, and caching configurations to keep load times fast. Because we avoid bloated pre-built themes and excessive plugins, your site stays fast even as you add content, which also supports better SEO rankings.'
       }
     ],
@@ -1572,8 +1585,8 @@ export const serviceData: Record<string, ServicePageData> = {
     },
     
     featuredAnswer: {
-      question: 'What are web design services (UI/UX)?',
-      answer: 'Web design (UI/UX) is the discipline of designing how a website looks and functions from a user\'s perspective. UI, or user interface, covers the visual layout, colors, and interactive elements, while UX, or user experience, focuses on how intuitive and efficient the overall journey feels for a visitor trying to complete a task.'
+      question: 'What Does a Web Design and Development Company Do?',
+      answer: 'A web design and development company designs how your site looks and works, then builds it. Web design (UI/UX) is the discipline of designing how a website looks and functions from a user\'s perspective. UI, or user interface, covers the visual layout, colors, and interactive elements, while UX, or user experience, focuses on how intuitive and efficient the overall journey feels for a visitor trying to complete a task.'
     },
     
     problemSection: {
@@ -1731,18 +1744,22 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'What\'s the difference between UI and UX design?',
+        faqPage: 'what-is-ux-design',
         answer: 'UI (User Interface) design focuses on the visual interface, like colors, buttons, and layout. UX (User Experience) design focuses on the overall experience and how easily users can accomplish their goals on your site. We handle both to ensure your site is both beautiful and highly usable.'
       },
       {
         question: 'Do you redesign existing websites or only build new ones?',
+        faqPage: 'how-often-redesign-website',
         answer: 'Both. We handle full redesigns of existing sites to improve performance and usability, as well as design for brand-new websites from the ground up.'
       },
       {
         question: 'How long does a website design project take?',
+        faqPage: 'how-long-to-build-a-website',
         answer: 'Most design projects take three to six weeks depending on the number of page templates required and the rounds of revisions needed. We establish a clear timeline during our initial strategy call.'
       },
       {
         question: 'Will the design be responsive on mobile devices?',
+        faqPage: 'should-website-be-mobile-first',
         answer: 'Yes, every design we deliver is fully responsive. We design and test across mobile, tablet, and desktop breakpoints to ensure a flawless experience for all users, regardless of device.'
       }
     ],
@@ -1963,22 +1980,27 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'When does my business actually need custom web development?',
+        faqPage: 'build-vs-buy-website',
         answer: 'Custom development makes sense when your business has unique workflows, needs deep integrations with internal systems, or requires functionality that standard platforms and templates can\'t support. If a pre-built platform can handle your needs, we\'ll tell you to use that instead.'
       },
       {
         question: 'Is custom web development more expensive than using a platform like WordPress or Shopify?',
+        faqPage: 'wordpress-vs-custom-website',
         answer: 'Typically yes, since it involves building from scratch, but it also removes long-term platform limitations and manual workarounds. We\'ll help you determine if the investment fits your goals and ROI expectations.'
       },
       {
         question: 'What technologies do you use for custom builds?',
+        faqPage: 'best-language-for-web-development',
         answer: 'We select the stack based on your project\'s needs, commonly using modern frameworks like React, Vue, Node.js, and cloud infrastructure suited to your scale. The technology is chosen to serve the business requirements, not our preferences.'
       },
       {
         question: 'Can a custom-built site still be easy for my team to manage?',
+        faqPage: 'can-i-update-my-website-myself',
         answer: 'Yes, we build custom content management interfaces so your team can update content without needing a developer for routine changes. Empowering your team to manage the site independently is always a core design goal.'
       },
       {
         question: 'Do we own the code?',
+        faqPage: 'do-i-own-my-website',
         answer: 'Completely — all the code, infrastructure, and documentation, with no proprietary lock-in. You can take it in-house or move it anytime. With custom work especially, anything less would be unacceptable.'
       }
     ],
@@ -2199,6 +2221,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'What\'s the difference between a website and a web application?',
+        faqPage: 'website-vs-web-application',
         answer: 'A website primarily presents information, while a web application allows users to interact with data, complete tasks, and perform actions, like managing accounts, processing transactions, or running reports. Applications demand more from architecture, security, and reliability because people depend on them operationally.'
       },
       {
@@ -2211,6 +2234,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'Do you provide ongoing support after the application launches?',
+        faqPage: 'do-i-need-to-maintain-my-website',
         answer: 'Yes, we offer ongoing maintenance, bug fixes, and feature development to support your application as your needs evolve. We are here to ensure the application remains reliable and scalable long after deployment.'
       }
     ],
@@ -2654,6 +2678,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'Is WooCommerce a good fit for a growing online store?',
+        faqPage: 'best-platform-for-online-store',
         answer: 'WooCommerce works well for merchants who want the flexibility of WordPress combined with strong content marketing capabilities. We can help evaluate if it fits your specific catalog and growth plans.'
       },
       {
@@ -2662,10 +2687,12 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'How do you keep WooCommerce stores fast?',
+        faqPage: 'how-to-make-website-load-faster',
         answer: 'We use optimized hosting, minimize unnecessary plugins, implement caching, and write efficient custom code to maintain fast load speeds.'
       },
       {
         question: 'Can you migrate my store to WooCommerce from another platform?',
+        faqPage: 'how-to-migrate-website',
         answer: 'Yes, we handle full migrations, including products, customer data, and SEO redirects to preserve your search rankings.'
       }
     ],
@@ -2850,6 +2877,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'Is Magento a good fit for my business?',
+        faqPage: 'best-platform-for-online-store',
         answer: 'Magento tends to fit merchants with large catalogs, complex B2B requirements, or multi-store needs. For smaller catalogs, a platform like Shopify may be more cost-effective, and we can help you decide.'
       },
       {
@@ -3047,6 +3075,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'What\'s the difference between headless commerce and a traditional platform?',
+        faqPage: 'what-is-a-headless-website',
         answer: 'A traditional platform bundles the front end and back end together, while headless commerce separates them, connected by APIs, giving you more flexibility over each layer independently.'
       },
       {
@@ -3059,6 +3088,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'Can headless commerce improve my site\'s SEO?',
+        faqPage: 'does-website-speed-affect-seo',
         answer: 'Yes, headless architectures often allow for faster page speeds and more control over technical SEO elements, both of which are ranking factors for Google.'
       }
     ],
@@ -3245,6 +3275,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'Should I use a headless CMS or a traditional CMS?',
+        faqPage: 'what-is-a-headless-website',
         answer: 'A traditional CMS is simpler and works well for standard websites, while a headless CMS offers more flexibility for delivering content across multiple channels like web, app, and other platforms. We can help determine which fits your needs.'
       },
       {
@@ -3253,6 +3284,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'How easy will it be for my non-technical team to use?',
+        faqPage: 'can-i-update-my-website-myself',
         answer: 'Our CMS builds prioritize intuitive editing interfaces, so your team can manage content without needing technical training beyond an initial walkthrough.'
       },
       {
@@ -4032,10 +4064,12 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'How do I know if my website needs a redesign?',
+        faqPage: 'how-often-redesign-website',
         answer: 'Common signs include outdated design, poor mobile performance, slow load speeds, declining conversion rates, or a site that no longer reflects your current brand or offerings.'
       },
       {
         question: 'How long does a website redesign take?',
+        faqPage: 'how-long-to-build-a-website',
         answer: 'Most redesigns take six to twelve weeks depending on site size and complexity, including audit, design, development, and testing phases.'
       },
       {
@@ -4238,10 +4272,12 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'Why does website speed matter for SEO?',
+        faqPage: 'does-website-speed-affect-seo',
         answer: 'Google uses Core Web Vitals, which measure loading performance, interactivity, and visual stability, as a ranking factor. Faster sites tend to rank better and convert more visitors.'
       },
       {
         question: 'How much can page speed optimization improve my load time?',
+        faqPage: 'how-to-make-website-load-faster',
         answer: 'Improvements vary based on your site\'s current state, but many sites see load times cut significantly through image optimization, caching, and code cleanup.'
       },
       {
@@ -4448,6 +4484,7 @@ export const serviceData: Record<string, ServicePageData> = {
     faqs: [
       {
         question: 'What does website maintenance actually include?',
+        faqPage: 'do-i-need-to-maintain-my-website',
         answer: 'Typically it includes software and security updates, backups, uptime monitoring, performance checks, and prompt fixes for bugs or technical issues as they arise.'
       },
       {
@@ -4666,6 +4703,7 @@ export const serviceData: Record<string, ServicePageData> = {
       },
       {
         question: 'What technologies do you use for full-stack development?',
+        faqPage: 'best-tech-stack-for-web-app',
         answer: 'We select the stack based on your project\'s needs, commonly working with technologies like React, Node.js, Python, and cloud platforms such as AWS or GCP.'
       },
       {

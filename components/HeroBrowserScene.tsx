@@ -349,11 +349,23 @@ export function HeroBrowserScene() {
         }
       };
     };
-    const cancelWait = whenNearViewport(el, () => void init());
+    // Decorative only: never mounted on phones (<768px), and the three.js
+    // download starts when the browser is idle after the scene nears view.
+    if (window.matchMedia("(max-width: 767px)").matches) return;
+    let idle = 0;
+    const cancelWait = whenNearViewport(el, () => {
+      if ("requestIdleCallback" in window) {
+        idle = window.requestIdleCallback(() => void init(), { timeout: 2000 });
+      } else {
+        idle = window.setTimeout(() => void init(), 200);
+      }
+    });
 
     return () => {
       mounted = false;
       cancelWait();
+      if ("cancelIdleCallback" in window) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       cleanup();
     };
   }, []);
