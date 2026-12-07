@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useEffect, useRef } from "react";
+import { whenNearViewport } from "@/lib/when-near-viewport";
 import type * as THREE_TYPE from "three";
 
 /**
@@ -30,8 +31,8 @@ export function HeroBrowserScene() {
     let cleanup = () => {};
     let mounted = true;
 
-    // ── Async Three.js setup ───────────────────────────────────────────
-    (async () => {
+    // ── Async Three.js setup (only once the scene nears the viewport) ──
+    const init = async () => {
       // Guard: component unmounted before Three.js finished loading
       if (!mounted) return;
 
@@ -347,10 +348,12 @@ export function HeroBrowserScene() {
           el.removeChild(renderer.domElement);
         }
       };
-    })();
+    };
+    const cancelWait = whenNearViewport(el, () => void init());
 
     return () => {
       mounted = false;
+      cancelWait();
       cleanup();
     };
   }, []);

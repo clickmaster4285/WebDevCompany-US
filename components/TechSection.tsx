@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { whenNearViewport } from "@/lib/when-near-viewport";
 import type * as THREE_TYPE from "three";
 
 const TECH = [
@@ -36,9 +37,12 @@ export function TechSection() {
     
     let raf = 0;
     let cleanup = () => {};
+    let cancelled = false;
 
-    (async () => {
+    // three.js is loaded only when the section nears the viewport.
+    const init = async () => {
       const THREE = await import("three");
+      if (cancelled) return;
       
       const w = el.clientWidth;
       const h = el.clientHeight;
@@ -179,9 +183,14 @@ export function TechSection() {
           el.removeChild(renderer.domElement);
         }
       };
-    })();
-    
-    return () => cleanup();
+    };
+    const cancelWait = whenNearViewport(el, () => void init());
+
+    return () => {
+      cancelled = true;
+      cancelWait();
+      cleanup();
+    };
   }, []);
 
   return (
