@@ -167,26 +167,50 @@ export function HeroSection() {
               className="mt-6 space-y-4"
               onSubmit={(e) => e.preventDefault()}
             >
-              <input
-                type="text"
-                className="w-full rounded-xl bg-white/10 px-4 py-4 text-white placeholder:text-white/40 border border-white/5 focus:border-primary/50 focus:outline-none focus:bg-white/15 transition-all min-h-[48px]"
-                placeholder="Name"
-              />
-              <input
-                type="email"
-                className="w-full rounded-xl bg-white/10 px-4 py-4 text-white placeholder:text-white/40 border border-white/5 focus:border-primary/50 focus:outline-none focus:bg-white/15 transition-all min-h-[48px]"
-                placeholder="Email"
-              />
-              <input
-                type="tel"
-                className="w-full rounded-xl bg-white/10 px-4 py-4 text-white placeholder:text-white/40 border border-white/5 focus:border-primary/50 focus:outline-none focus:bg-white/15 transition-all min-h-[48px]"
-                placeholder="Phone number"
-              />
-              <textarea
-                className="w-full rounded-xl bg-white/10 px-4 py-4 text-white placeholder:text-white/40 border border-white/5 focus:border-primary/50 focus:outline-none focus:bg-white/15 transition-all min-h-[100px]"
-                rows={3}
-                placeholder="Project details"
-              />
+              <div>
+                <label htmlFor="hero-name" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-white/60">
+                  Name
+                </label>
+                <input
+                  id="hero-name"
+                  type="text"
+                  className="w-full rounded-xl bg-white/10 px-4 py-4 text-white placeholder:text-white/40 border border-white/5 focus:border-primary/50 focus:outline-none focus:bg-white/15 transition-all min-h-[48px]"
+                  placeholder="Name"
+                />
+              </div>
+              <div>
+                <label htmlFor="hero-email" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-white/60">
+                  Email
+                </label>
+                <input
+                  id="hero-email"
+                  type="email"
+                  className="w-full rounded-xl bg-white/10 px-4 py-4 text-white placeholder:text-white/40 border border-white/5 focus:border-primary/50 focus:outline-none focus:bg-white/15 transition-all min-h-[48px]"
+                  placeholder="Email"
+                />
+              </div>
+              <div>
+                <label htmlFor="hero-phone" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-white/60">
+                  Phone number
+                </label>
+                <input
+                  id="hero-phone"
+                  type="tel"
+                  className="w-full rounded-xl bg-white/10 px-4 py-4 text-white placeholder:text-white/40 border border-white/5 focus:border-primary/50 focus:outline-none focus:bg-white/15 transition-all min-h-[48px]"
+                  placeholder="Phone number"
+                />
+              </div>
+              <div>
+                <label htmlFor="hero-details" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-white/60">
+                  Project details
+                </label>
+                <textarea
+                  id="hero-details"
+                  className="w-full rounded-xl bg-white/10 px-4 py-4 text-white placeholder:text-white/40 border border-white/5 focus:border-primary/50 focus:outline-none focus:bg-white/15 transition-all min-h-[100px]"
+                  rows={3}
+                  placeholder="Project details"
+                />
+              </div>
               
               {/* Submit Button with Spotlight Effect */}
               <button
