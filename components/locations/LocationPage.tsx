@@ -132,7 +132,8 @@ function RelatedCities({ currentSlug, state }: { currentSlug: string; state: str
               href={`/locations/${page.slug}`}
               className="block rounded-2xl border border-white/10 px-4 py-3 text-sm text-ink transition hover:border-violet/40"
             >
-              {page.city}, {page.state}
+              {page.city} web development company
+              <span className="block text-xs text-ink-mute">{page.city}, {page.state}</span>
             </Link>
           </li>
         ))}

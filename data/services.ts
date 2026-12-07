@@ -172,7 +172,7 @@ export const serviceData: Record<string, ServicePageData> = {
     
     featuredAnswer: {
       question: 'What are web development services?',
-      answer: 'Web development is the process of building the functional backbone of a website: the code, databases, integrations, and infrastructure that let a design actually work in a browser. It covers everything from front-end interactivity to back-end logic, hosting, and security, and it’s the layer that determines whether a beautiful design actually performs under real traffic.'
+      answer: 'Web development is the process of building the functional backbone of a website: the code, databases, integrations, and infrastructure that let a design actually work in a browser. It covers everything from front-end interactivity to back-end logic, hosting, and security, and it’s the layer that determines whether a beautiful design actually performs under real traffic. As a full-service web development company, we offer front-end web development services (responsive, accessible interfaces that work on every screen), back-end and API development, e-commerce web development services on Shopify, WooCommerce, and Magento, and ongoing maintenance.'
     },
     
     problemSection: {
@@ -1558,7 +1558,7 @@ export const serviceData: Record<string, ServicePageData> = {
     
     hero: {
       heading: 'Web Design Services Focused on Usability and Conversion',
-      subheading: 'Good design isn\'t just how a website looks, it\'s how easily a visitor can find what they need and take action. Our web design services combine visual design with UI/UX research to build sites that are both attractive and genuinely easy to use. We design for US businesses across industries, translating brand identity into interfaces that reduce friction, guide attention, and increase conversions.',
+      subheading: 'Good design isn\'t just how a website looks, it\'s how easily a visitor can find what they need and take action. Our web design services combine visual design with UI/UX research to build sites that are both attractive and genuinely easy to use. We design for US businesses across industries, translating brand identity into interfaces that reduce friction, guide attention, and increase conversions. As a web design and web development company, we handle both in one team, so the site we design is the site that ships.',
       credibilityBar: [
         'Custom visual design',
         'Research & testing-based',
@@ -1805,7 +1805,7 @@ export const serviceData: Record<string, ServicePageData> = {
     
     featuredAnswer: {
       question: 'What is custom web development?',
-      answer: 'Custom web development means building a website or web application from the ground up using original code, rather than relying on pre-built themes, templates, or page builders. It gives businesses full control over functionality, performance, and scalability, which matters most when requirements go beyond what standard platforms support.'
+      answer: 'Custom web development means building a website or web application from the ground up using original code, rather than relying on pre-built themes, templates, or page builders. It gives businesses full control over functionality, performance, and scalability, which matters most when requirements go beyond what standard platforms support. The same applies to online stores: as a custom eCommerce web development company, we build bespoke storefronts and checkout flows when a platform theme can’t support how you sell.'
     },
     
     problemSection: {

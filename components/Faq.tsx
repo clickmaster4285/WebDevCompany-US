@@ -5,16 +5,32 @@ import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { ChevronDown, Sparkles } from "lucide-react";
 
-const faqs = [
+type HomeFaq = {
+  question: string;
+  answer: string;
+  /** Pages that go deeper on the answer; shown under it, not part of the FAQ schema text. */
+  links?: { href: string; label: string }[];
+};
+
+const faqs: HomeFaq[] = [
   {
     question: "What does a web development company actually do?",
     answer:
       "A web development company designs, builds, and maintains websites and web apps for businesses. That usually includes UI/UX design, front end and back end coding, online store setup, and ongoing site maintenance.",
+    links: [
+      { href: "/web-development-services", label: "Web development services" },
+      { href: "/custom-web-development", label: "Custom web development company services" },
+      { href: "/saas-development", label: "Cloud-based web development services (SaaS)" },
+    ],
   },
   {
     question: "How much do web development services cost in the USA?",
     answer:
       "It depends on the project. A custom website usually starts in the low five figures. Web apps, SaaS platforms, and larger online stores cost more, depending on how complex the project is and how long it takes.",
+    links: [
+      { href: "/faqs/how-to-choose-web-development-company", label: "How to choose the best web development company" },
+      { href: "/blogs/best-web-development-companies", label: "Comparing top web development companies" },
+    ],
   },
   {
     question:
@@ -26,6 +42,17 @@ const faqs = [
     question: "Do you build online stores on platforms other than Shopify?",
     answer:
       "Yes. We build stores on Shopify, Shopify Plus, WooCommerce, Magento, and fully custom setups, depending on what fits your products and how big you plan to grow.",
+  },
+  {
+    question: "Do you work with businesses in New York and other US cities?",
+    answer:
+      "Yes. We work with businesses across the United States, and each city page covers the local market, services, and pricing in more detail.",
+    links: [
+      { href: "/locations/web-development-company-new-york", label: "NYC web development company" },
+      { href: "/locations/web-development-company-philadelphia", label: "Philadelphia web development company" },
+      { href: "/locations/web-development-company-denver", label: "Denver web development company" },
+      { href: "/locations", label: "All US cities we serve" },
+    ],
   },
   {
     question: "How long does a web development project take?",
@@ -70,7 +97,7 @@ function FAQItem({
   onHoverStart,
   onHoverEnd,
 }: {
-  faq: (typeof faqs)[0];
+  faq: HomeFaq;
   index: number;
   isOpen: boolean;
   onToggle: () => void;
@@ -141,6 +168,7 @@ function FAQItem({
         className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
           isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
+        inert={!isOpen}
         itemScope
         itemProp="acceptedAnswer"
         itemType="https://schema.org/Answer"
@@ -150,6 +178,17 @@ function FAQItem({
             <p className="text-sm leading-relaxed text-white/60 sm:text-base" itemProp="text">
               {faq.answer}
             </p>
+            {faq.links && (
+              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+                {faq.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-primary underline-offset-2 hover:underline">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </div>

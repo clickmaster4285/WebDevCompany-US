@@ -101,7 +101,7 @@ const Testimonials = dynamic(
 const baseMetadata: Metadata = getMetadata({
   title: "USA Web Development Company",
   description:
-    "ClickMasters builds custom websites, web applications, and eCommerce stores for US businesses. Call +1 325 202 4074.",
+    "ClickMasters is a USA web development company building custom websites, web applications, and eCommerce stores for US businesses. Call +1 325 202 4074.",
   slug: "",
 });
 

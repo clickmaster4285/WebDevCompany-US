@@ -68,6 +68,13 @@ export function serviceIndustryPages(serviceSlug: string): RelatedLink[] {
     }));
 }
 
+/** Descriptive anchor text for service links where the page title alone is generic. */
+const SERVICE_LINK_LABELS: Record<string, string> = {
+  "shopify-development": "Shopify web development services",
+  "ecommerce-development": "eCommerce web development services",
+  "custom-web-development": "Custom web development services",
+};
+
 export function relatedLinksForService(service: ServicePageData): RelatedLink[] {
   const links: RelatedLink[] = [];
   const costSlug = SERVICE_COST[service.slug];
@@ -86,7 +93,7 @@ export function relatedLinksForService(service: ServicePageData): RelatedLink[] 
     const related = getServiceBySlug(slug);
     links.push({
       href: `/${slug}`,
-      label: related?.title ?? slug.replace(/-/g, " "),
+      label: SERVICE_LINK_LABELS[slug] ?? related?.title ?? slug.replace(/-/g, " "),
     });
   }
 
@@ -213,7 +220,7 @@ export function serviceLinksForComparison(comparisonSlug: string): RelatedLink[]
 export function locationLinks(): RelatedLink[] {
   return getAllLocationPages().map((location) => ({
     href: `/locations/${location.slug}`,
-    label: `${location.city} web development`,
+    label: `${location.city} web development company`,
     description: `${location.city}, ${location.state}`,
   }));
 }
