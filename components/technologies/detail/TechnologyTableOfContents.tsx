@@ -127,7 +127,7 @@ export function TechnologyTableOfContents({
         isCompact ? '' : 'sticky top-20 max-h-[calc(100vh-6rem)]'
       }`}>
         <div className="flex items-center justify-between px-1.5 xl:px-2">
-          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-400 xl:tracking-[0.25em]">
+          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 xl:tracking-[0.25em]">
             On this page
           </p>
 

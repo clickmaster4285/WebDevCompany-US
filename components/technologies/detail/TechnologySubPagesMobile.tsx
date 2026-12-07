@@ -59,7 +59,7 @@ export function TechnologySubPagesMobile({ parent, subPages }: Props) {
                   </div>
                 </div>
 
-                <div className="mt-2 flex items-center gap-1 text-[10px] font-medium text-slate-400 transition-colors group-hover:text-violet sm:mt-3 sm:text-xs">
+                <div className="mt-2 flex items-center gap-1 text-[10px] font-medium text-slate-500 transition-colors group-hover:text-violet sm:mt-3 sm:text-xs">
                   <span>View details</span>
                   <ChevronRight className="h-3 w-3" />
                 </div>
