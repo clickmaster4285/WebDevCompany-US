@@ -248,7 +248,7 @@ function CTASection({ cta }: { cta: any }) {
             <div className="relative border-t border-slate-100 bg-slate-50/80 p-7 backdrop-blur lg:border-l lg:border-t-0 lg:[transform:translateZ(42px)]">
               <div className="absolute right-5 top-5 h-16 w-16 rounded-2xl border border-violet/20 bg-white shadow-[0_18px_50px_rgba(124,92,255,0.15)] rotate-6" />
 
-              <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-400">
+              <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-600">
                 Fit Check
               </p>
 
@@ -262,7 +262,7 @@ function CTASection({ cta }: { cta: any }) {
                     key={label}
                     className="relative rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_14px_40px_rgba(15,23,42,0.05)] transition group-hover:-translate-y-0.5"
                   >
-                    <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                    <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
                       {label}
                     </p>
                     <p className="mt-1 text-sm font-semibold text-slate-850">
@@ -347,7 +347,7 @@ function CTASection({ cta }: { cta: any }) {
           </div>
 
           <div className="border-t border-slate-100 bg-slate-50 p-7 lg:border-l lg:border-t-0">
-            <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-400">
+            <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-600">
               Fit Check
             </p>
 
@@ -358,7 +358,7 @@ function CTASection({ cta }: { cta: any }) {
                 ["Timeline", "Launch-ready planning"],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-2xl bg-white p-4 shadow-sm">
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
                     {label}
                   </p>
                   <p className="mt-1 text-sm font-semibold text-slate-800">
@@ -411,7 +411,7 @@ function CTASection({ cta }: { cta: any }) {
           </div>
 
           <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5 backdrop-blur">
-            <p className="text-xs font-black uppercase tracking-[0.25em] text-white/40">
+            <p className="text-xs font-black uppercase tracking-[0.25em] text-white/65">
               Promise
             </p>
 
@@ -463,7 +463,7 @@ function BlogHero({
     <section className="relative overflow-hidden bg-background px-6 pb-20 pt-20 text-white md:px-10">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.35),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.08),transparent_30%)]" />
 
-      <div className="relative layout-container px-18 md:10">
+      <div className="relative layout-container px-4 sm:px-6 md:px-18">
         <div className="mt-15 text-left">
           <Breadcrumb
             customLabels={{

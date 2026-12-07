@@ -29,7 +29,7 @@ export function CompareCard({ comparison }: CompareCardProps) {
               {comparison.category}
             </p>
 
-            <p className="mt-2 font-mono text-[11px] font-bold text-slate-300">
+            <p className="mt-2 font-mono text-[11px] font-bold text-slate-500">
               / {String(comparison.id).padStart(2, "0")}
             </p>
           </div>
@@ -42,7 +42,7 @@ export function CompareCard({ comparison }: CompareCardProps) {
         <div className="relative mt-7 rounded-[1.3rem] border border-slate-200 bg-slate-50 p-3 sm:mt-8 sm:rounded-[1.5rem] sm:p-4">
           <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-[1fr_auto_1fr] min-[420px]:items-center">
             <div className="rounded-2xl bg-white p-4 text-center shadow-sm">
-              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
                 Option A
               </p>
 
@@ -56,7 +56,7 @@ export function CompareCard({ comparison }: CompareCardProps) {
             </div>
 
             <div className="rounded-2xl bg-white p-4 text-center shadow-sm">
-              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
                 Option B
               </p>
 
@@ -83,7 +83,7 @@ export function CompareCard({ comparison }: CompareCardProps) {
               {comparison.level || "Decision Guide"}
             </span>
 
-            <span className="flex items-center gap-2 text-sm font-black text-slate-500 transition-all duration-300 ease-out group-hover:text-violet">
+            <span className="flex items-center gap-2 text-sm font-black text-slate-600 transition-all duration-300 ease-out group-hover:text-violet">
               Compare
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 transition-all duration-300 ease-out group-hover:border-violet group-hover:bg-violet group-hover:text-white group-hover:scale-110">
                 ↗

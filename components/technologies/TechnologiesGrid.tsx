@@ -49,7 +49,7 @@ export function TechnologiesGrid({ technologies }: TechnologiesGridProps) {
             </div>
 
             <div className="shrink-0 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 md:px-5 md:py-4">
-              <p className="text-[10px] font-black uppercase tracking-[0.15em] text-slate-400 md:text-xs md:tracking-[0.18em]">
+              <p className="text-[10px] font-black uppercase tracking-[0.15em] text-slate-600 md:text-xs md:tracking-[0.18em]">
                 Showing
               </p>
 

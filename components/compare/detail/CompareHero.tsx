@@ -19,7 +19,7 @@ export function CompareHero({ comparison }: CompareHeroProps) {
       <div className="pointer-events-none absolute -right-24 top-24 h-80 w-80 rounded-full bg-violet/30 blur-3xl" />
       <div className="pointer-events-none absolute -left-24 bottom-10 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
 
-      <div className="relative layout-container px-18 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+      <div className="relative layout-container px-4 sm:px-6 md:px-18 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.28em] text-violet">
             {comparison.level || comparison.category}
@@ -69,7 +69,7 @@ export function CompareHero({ comparison }: CompareHeroProps) {
 
               <div className="mt-10 grid gap-4">
                 <div className="rounded-[1.4rem] border border-slate-200 bg-slate-50 p-5">
-                  <p className="text-xs font-black uppercase tracking-[0.22em] text-slate-400">
+                  <p className="text-xs font-black uppercase tracking-[0.22em] text-slate-600">
                     Option A
                   </p>
                   <p className="mt-3 text-4xl font-black tracking-[-0.05em]">
@@ -82,7 +82,7 @@ export function CompareHero({ comparison }: CompareHeroProps) {
                 </div>
 
                 <div className="rounded-[1.4rem] border border-slate-200 bg-slate-50 p-5">
-                  <p className="text-xs font-black uppercase tracking-[0.22em] text-slate-400">
+                  <p className="text-xs font-black uppercase tracking-[0.22em] text-slate-600">
                     Option B
                   </p>
                   <p className="mt-3 text-4xl font-black tracking-[-0.05em]">

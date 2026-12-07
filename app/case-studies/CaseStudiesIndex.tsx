@@ -243,6 +243,7 @@ export default function CaseStudiesPage() {
 
                 <input
                   type="text"
+                  aria-label="Search by title, tech, sector"
                   placeholder="Search by title, tech, sector..."
                   className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-11 pr-4 text-white backdrop-blur-sm transition-all placeholder:text-white/40 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
                   value={searchQuery}
@@ -250,8 +251,8 @@ export default function CaseStudiesPage() {
                 />
               </div>
 
-              <button className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-white/60 transition-colors hover:bg-white/10 hover:text-white">
-                <SlidersHorizontal className="h-5 w-5" />
+              <button type="button" aria-label="Filters" className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-white/60 transition-colors hover:bg-white/10 hover:text-white">
+                <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
                 <span className="hidden md:inline">Filters</span>
               </button>
             </motion.div>
@@ -264,7 +265,7 @@ export default function CaseStudiesPage() {
       <section className="relative bg-background py-12 md:py-20 lg:py-20">
         <div className="container mx-auto px-4 md:px-6">
           <div className="mb-8 flex items-center justify-between">
-            <p className="text-sm text-white/40">
+            <p className="text-sm text-white/65">
               Showing {paginatedStudies.length} of {filteredStudies.length} case
               studies
             </p>
@@ -273,7 +274,7 @@ export default function CaseStudiesPage() {
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="text-sm text-white/40 transition-colors hover:text-white"
+                className="text-sm text-white/65 transition-colors hover:text-white"
               >
                 Clear search
               </button>
@@ -311,7 +312,7 @@ export default function CaseStudiesPage() {
             >
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1">
                 <Sparkles className="h-4 w-4 text-white/40" />
-                <span className="text-sm text-white/40">No results found</span>
+                <span className="text-sm text-white/65">No results found</span>
               </div>
 
               <h3 className="text-xl font-semibold text-white/80">

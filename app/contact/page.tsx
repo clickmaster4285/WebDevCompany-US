@@ -648,7 +648,7 @@ export default function ContactPage() {
                   <p className="text-sm text-red-500 text-center">{error}</p>
                 )}
 
-                <p className="text-xs text-ink-mute/60 text-center">
+                <p className="text-xs text-ink-mute text-center">
                   By submitting, you agree to our{" "}
                   <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
                     privacy policy

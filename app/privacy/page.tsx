@@ -15,7 +15,7 @@ const baseMetadata: Metadata = getMetadata({
 });
 
 const LAST_UPDATED = "2026-12-07";
-const link = "text-violet underline-offset-2 hover:underline";
+const link = "text-violet underline underline-offset-2 hover:no-underline";
 const h2 = "text-2xl font-semibold text-ink";
 const EMAIL = "sales@clickmasterswebdevelopmentcompany.com";
 

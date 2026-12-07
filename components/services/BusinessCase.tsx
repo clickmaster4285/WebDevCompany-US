@@ -33,6 +33,7 @@ function ValueCard({ stream, index, shouldReduceMotion }: { stream: string; inde
     <motion.div
       variants={shouldReduceMotion ? reducedItemVariants : itemVariants}
       whileHover={shouldReduceMotion ? {} : { y: -10, scale: 1.02, transition: { type: "spring", stiffness: 350, damping: 15 } }}
+      role="listitem"
       className="group relative h-full"
     >
       <div className="relative flex h-full min-h-[260px] flex-col overflow-hidden rounded-2xl border border-border/60 bg-surface-1/60 p-6 shadow-lg backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-violet/30 hover:bg-surface-1/80 hover:shadow-2xl hover:shadow-violet/10 sm:min-h-[280px] sm:p-7">
@@ -91,7 +92,7 @@ export function BusinessCase({ heading, content, valueStreams }: BusinessCasePro
         <div className="absolute left-0 top-1/2 h-[600px] w-[500px] -translate-y-1/2 rounded-full bg-violet/[0.02] blur-3xl" />
       </div>
 
-      <div className="relative layout-container px-18">
+      <div className="relative layout-container px-4 sm:px-6 md:px-18">
         {/* WRAPPER UPDATED TO CENTER */}
         <motion.div 
           className="mb-14 flex flex-col items-center text-center sm:mb-16" 

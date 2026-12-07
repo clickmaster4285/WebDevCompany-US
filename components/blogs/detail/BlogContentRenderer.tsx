@@ -241,7 +241,7 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
                         key={cellIndex}
                         className="border-b border-slate-100 py-3 last:border-b-0"
                       >
-                        <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                        <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
                           {block.columns[cellIndex]}
                         </p>
 

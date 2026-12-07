@@ -21,7 +21,7 @@ export function TechnologySubPagesMobile({ parent, subPages }: Props) {
           <p className="text-[10px] font-black uppercase tracking-[0.22em] text-violet sm:tracking-[0.25em]">
             Industry Solutions
           </p>
-          <span className="flex items-center gap-1.5 text-[10px] text-slate-400 sm:text-xs">
+          <span className="flex items-center gap-1.5 text-[10px] text-slate-500 sm:text-xs">
             <span className="flex h-1.5 w-1.5 rounded-full bg-violet shadow-[0_0_8px_rgba(124,92,255,0.6)]" />
             {subPages.length} available
           </span>
@@ -53,7 +53,7 @@ export function TechnologySubPagesMobile({ parent, subPages }: Props) {
                     >
                       {subPage.title}
                     </p>
-                    <p className="mt-0.5 text-[10px] text-slate-400 line-clamp-1 sm:text-xs">
+                    <p className="mt-0.5 text-[10px] text-slate-500 line-clamp-1 sm:text-xs">
                       {subPage.excerpt}
                     </p>
                   </div>

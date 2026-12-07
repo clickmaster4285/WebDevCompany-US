@@ -410,7 +410,7 @@ export function FAQSection() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="mt-8"
             >
-              <p className="text-sm text-white/40">
+              <p className="text-sm text-white/65">
                 Still have questions?{" "}
                 <Link
                   href="/contact"

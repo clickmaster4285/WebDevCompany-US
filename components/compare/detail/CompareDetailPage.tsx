@@ -47,13 +47,13 @@ export function CompareDetailPage({
         topic={comparison.title}
       />
 
-      <section className="layout-container px-18 py-10 sm:py-12">
-  <div className="grid gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">
+      <section className="layout-container px-4 py-10 sm:px-6 sm:py-12 md:px-18">
+  <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">
           {/* Sticky TOC */}
           <CompareTableOfContents sections={page.sections} />
 
           {/* Main Content */}
-          <div className="grid gap-6">
+          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">
             <CompareTable
               title="Comparison Matrix"
               subtitle="A criteria-by-criteria view of both options."

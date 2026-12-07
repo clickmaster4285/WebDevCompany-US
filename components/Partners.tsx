@@ -20,7 +20,7 @@ export function Partners() {
   return (
     <section className="relative z-10 bg-black px-4 py-6 sm:px-6" aria-label="Tools we build with">
       <div className="layout-container">
-        <p className="pb-4 text-center text-xs uppercase tracking-[0.2em] text-white/40">
+        <p className="pb-4 text-center text-xs uppercase tracking-[0.2em] text-white/65">
           Tools we build with
         </p>
         <div

@@ -17,7 +17,7 @@ export function CompareGrid() {
   );
 
   return (
-    <section className="layout-container px-18 py-12 sm:py-16 ">
+    <section className="layout-container px-4 sm:px-6 md:px-18 py-12 sm:py-16 ">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.22em] text-violet sm:text-sm">
@@ -29,7 +29,7 @@ export function CompareGrid() {
           </h2>
         </div>
 
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-400">
           Showing <b>{visibleComparisons.length}</b> of{" "}
           <b>{comparisons.length}</b> comparisons
         </p>

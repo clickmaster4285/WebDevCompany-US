@@ -60,7 +60,7 @@ export function BlogsGrid({ posts }: { posts: BlogListItem[] }) {
             </h2>
           </div>
 
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-400">
             Showing <b>{visibleBlogs.length}</b> of <b>{filtered.length}</b> blogs
           </p>
         </div>

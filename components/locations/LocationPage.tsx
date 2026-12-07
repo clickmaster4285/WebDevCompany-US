@@ -120,7 +120,7 @@ function RelatedCities({ currentSlug, state }: { currentSlug: string; state: str
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
         The same senior team covers these markets. Start with the{" "}
-        <Link href="/web-development-services" className="text-violet-soft underline-offset-2 hover:underline">
+        <Link href="/web-development-services" className="text-violet-soft underline underline-offset-2 hover:no-underline">
           web development services
         </Link>{" "}
         overview, or open another city.

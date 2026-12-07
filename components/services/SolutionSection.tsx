@@ -94,7 +94,7 @@ export function SolutionSection({ heading, content, pillars = [] }: SolutionSect
         <div className="absolute left-0 top-1/2 h-[600px] w-[500px] -translate-y-1/2 rounded-full bg-violet/[0.03] blur-3xl" />
       </div>
 
-      <div className="relative layout-container px-18">
+      <div className="relative layout-container px-4 sm:px-6 md:px-18">
               {/* Changed inline-flex to flex w-fit mx-auto to center the badge */}
         <motion.span
           variants={fadeUpVariants}

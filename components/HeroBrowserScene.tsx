@@ -301,9 +301,10 @@ export function HeroBrowserScene() {
       document.addEventListener("visibilitychange", handleVisibilityChange);
 
       // ── Animation loop ───────────────────────────────────────────────
-      const clock = new THREE.Clock();
+      const clock = new THREE.Timer();
       const animate = () => {
-        const t = clock.getElapsedTime();
+        clock.update();
+        const t = clock.getElapsed();
 
         // Only update & render when visible — saves 100% GPU when offscreen
         if (isVisible) {

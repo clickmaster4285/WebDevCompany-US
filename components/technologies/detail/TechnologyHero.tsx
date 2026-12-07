@@ -103,7 +103,7 @@ export function TechnologyHero({ technology, parentTechnology }: Props) {
                 <p className="text-base font-black text-white md:text-xl">
                   {value}
                 </p>
-                <p className="mt-0.5 text-[10px] font-semibold text-white/45 md:mt-1 md:text-xs">
+                <p className="mt-0.5 text-[10px] font-semibold text-white/65 md:mt-1 md:text-xs">
                   {label}
                 </p>
               </div>

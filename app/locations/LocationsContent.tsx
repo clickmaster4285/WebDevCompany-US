@@ -38,7 +38,7 @@ export default function LocationsContent({ locations }: { locations: LocationPag
           <div className="absolute -top-40 -right-40 w-96 h-96 bg-violet/5 rounded-full blur-3xl"></div>
         </div>
 
-        <div className="relative layout-container px-18">
+        <div className="relative layout-container px-4 sm:px-6 md:px-18">
           <motion.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
@@ -69,6 +69,7 @@ export default function LocationsContent({ locations }: { locations: LocationPag
               <div className="relative">
                 <input
                   type="text"
+                  aria-label="Search by city, region, or industry"
                   placeholder="Search by city, region, or industry..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -102,7 +103,7 @@ export default function LocationsContent({ locations }: { locations: LocationPag
 
       {/* Locations Grid */}
       <section className="py-12">
-        <div className="layout-container px-18">
+        <div className="layout-container px-4 sm:px-6 md:px-18">
           <AnimatePresence mode="wait">
             {filteredLocations.length === 0 ? (
               <motion.div
@@ -195,7 +196,7 @@ export default function LocationsContent({ locations }: { locations: LocationPag
 
       {/* CTA Section */}
       <section className="py-16">
-        <div className="layout-container px-18 text-center">
+        <div className="layout-container px-4 sm:px-6 md:px-18 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

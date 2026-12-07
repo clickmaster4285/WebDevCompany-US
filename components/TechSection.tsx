@@ -140,9 +140,10 @@ export function TechSection() {
       window.addEventListener("resize", onResize);
 
       // Animation Loop
-      const clock = new THREE.Clock();
+      const clock = new THREE.Timer();
       const animate = () => {
-        const t = clock.getElapsedTime();
+        clock.update();
+        const t = clock.getElapsed();
         mouse.x += (mouse.tx - mouse.x) * 0.05;
         mouse.y += (mouse.ty - mouse.y) * 0.05;
         

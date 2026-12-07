@@ -84,7 +84,7 @@ export function AnimatedCTA({ cta }: { cta: any }) {
         </motion.div>
 
         <div className="relative border-t border-slate-100 bg-slate-50 p-7 lg:border-l lg:border-t-0">
-          <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-400">
+          <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-600">
             Fit Check
           </p>
 
@@ -102,7 +102,7 @@ export function AnimatedCTA({ cta }: { cta: any }) {
                 }}
                 className="rounded-2xl bg-white p-4 shadow-[0_18px_55px_rgba(15,23,42,0.08)]"
               >
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
                   {label}
                 </p>
                 <p className="mt-1 text-sm font-semibold text-slate-800">

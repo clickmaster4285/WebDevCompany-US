@@ -16,7 +16,7 @@ export function CompareSectionRenderer({
       id={createCompareSectionId(section.heading)}
       className="scroll-mt-24 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_14px_45px_rgba(15,23,42,0.045)] md:p-8"
     >
-      <p className="font-mono text-xs font-black text-slate-300">
+      <p className="font-mono text-xs font-black text-slate-500">
         / {String(index + 1).padStart(2, "0")}
       </p>
 

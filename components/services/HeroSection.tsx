@@ -208,7 +208,7 @@ export function HeroSection({
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-10 layout-container px-10 grid grid-cols-1 items-start gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12"
+        className="relative z-10 layout-container px-0 sm:px-6 md:px-10 grid grid-cols-1 items-start gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12"
       >
         {/* LEFT COLUMN */}
         <div className="flex flex-col items-start text-left pt-24 lg:pt-32">

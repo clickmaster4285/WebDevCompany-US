@@ -534,7 +534,7 @@ export default function AboutPage() {
                 height={800}
                 sizes="(max-width: 1024px) 100vw, 560px"
                 quality={60}
-                className="h-full w-full object-center"
+                className="h-full w-full object-cover object-center"
                 priority
                 fetchPriority="high"
               />

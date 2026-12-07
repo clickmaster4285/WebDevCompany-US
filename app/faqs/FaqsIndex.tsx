@@ -64,7 +64,7 @@ export default function FAQsPage() {
         <div className="pointer-events-none absolute -right-24 top-24 h-80 w-80 rounded-full bg-violet/30 blur-3xl" />
         <div className="pointer-events-none absolute -left-24 bottom-10 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
 
-        <div className="relative layout-container px-18">
+        <div className="relative layout-container px-4 sm:px-6 md:px-18">
           {/* Breadcrumb */}
           <div className="mb-6">
             <div className="inline-flex rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2 backdrop-blur-sm">
@@ -102,6 +102,7 @@ export default function FAQsPage() {
                     type="text"
                     value={searchTerm}
                     onChange={handleSearch}
+                    aria-label="Search questions"
                     placeholder="Search questions..."
                     className="w-full rounded-xl bg-white px-12 py-4 text-sm font-semibold text-slate-950 outline-none placeholder:text-slate-400"
                   />
@@ -181,7 +182,7 @@ export default function FAQsPage() {
         </div>
       </section>
 
-      <section className="layout-container px-18 py-16">
+      <section className="layout-container px-4 sm:px-6 md:px-18 py-16">
         <div className="mb-10 text-center">
           <p className="text-sm font-black uppercase tracking-[0.25em] text-violet">
             FAQ Library
@@ -268,17 +269,19 @@ export default function FAQsPage() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Back to top"
           className="fixed bottom-24 right-8 z-40 rounded-full border border-slate-200 bg-white p-3 text-slate-700 shadow-lg transition hover:scale-105 hover:text-violet"
         >
-          <ArrowUp className="h-5 w-5" />
+          <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </button>
       )}
 
       <a
         href="tel:+13252024074"
+        aria-label="Call the US desk: +1 325 202 4074"
         className="fixed bottom-8 right-8 z-40 flex items-center gap-2 rounded-full bg-violet p-4 text-white shadow-lg shadow-violet/20 transition hover:scale-105 hover:bg-violet/90"
       >
-        <MessageCircle className="h-6 w-6" />
+        <MessageCircle className="h-6 w-6" aria-hidden="true" />
         <span className="hidden text-sm font-black md:inline">Call the US desk</span>
       </a>
     </div>

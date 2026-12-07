@@ -1,53 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { withGsapNear } from "@/lib/gsap";
+import { useRef } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link"
 
 export function WhatWeDoIntro() {
   const sectionRef = useRef<HTMLElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    return withGsapNear(el, ({ gsap }) => {
-
-    const ctx = gsap.context(() => {
-      // Animate service cards with stagger
-      gsap.from(".service-feature", {
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        ease: "expo.out",
-        stagger: 0.12,
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top bottom-=80",
-          toggleActions: "play none none none",
-        },
-      });
-
-      // Animate stat numbers
-      gsap.from(".stat-number", {
-        scale: 0.5,
-        opacity: 0,
-        duration: 0.8,
-        ease: "back.out(1.7)",
-        stagger: 0.15,
-        scrollTrigger: {
-          trigger: ".stats-grid",
-          start: "top bottom-=60",
-          toggleActions: "play none none none",
-        },
-      });
-
-    }, sectionRef);
-
-    return () => ctx.revert();
-    });
-  }, []);
+  // The GSAP entrance for the service cards and stats was removed with them
+  // (cards are commented out below); it only logged "target not found".
 
   const services = [
     {
