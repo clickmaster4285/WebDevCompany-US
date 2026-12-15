@@ -107,7 +107,7 @@ export function ProcessSection() {
 
         <div className="mt-12 md:mt-20 grid grid-cols-1 gap-12 md:gap-16 lg:grid-cols-[1fr_1fr]">
           {/* Left side — sticky with dynamic content */}
-          <div className="relative order-2 lg:order-1">
+          <div className="relative hidden lg:order-1 lg:block" aria-hidden="true">
             <div className="sticky top-24 md:top-32 h-[50vh] md:h-[70vh]">
               {/* Vertical progress bar */}
               <div className="absolute left-0 top-0 h-full w-px bg-white/10">
@@ -144,7 +144,7 @@ export function ProcessSection() {
           </div>
 
           {/* Right side — scrollable list of steps */}
-          <div className="space-y-16 md:space-y-24 lg:space-y-40 order-1 lg:order-2">
+          <div className="space-y-12 md:space-y-16 lg:space-y-40 lg:order-2">
             {CAPABILITIES.map((s) => (
               <div key={s.n} className="process-step border-t border-white/10 pt-6 md:pt-8">
                 <div className="flex items-baseline justify-between">

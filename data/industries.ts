@@ -1459,18 +1459,19 @@ export const industriesData: Record<string, IndustryPage> = {
   'education-web-development': {
     slug: 'education-web-development',
     title: 'Education Web Development',
-    metaDescription: 'Education web development engineered for enrollment and accessibility — turning prospective students into applicants and enrollees, built to ADA/WCAG/Section 508 standards.',
+    // The live page is app/industries/education-web-development (dedicated route, 14 Dec 2026).
+    // This entry now only feeds the /industries index card and the sitemap script.
+    metaDescription: 'Education web development for schools, colleges, universities and training providers: responsive, accessible websites built around programs and admissions.',
     pageGoal: 'Convert schools, universities, edtech, and training providers into scoping engagements by demonstrating enrollment-conversion and accessibility expertise.',
     buyerPersona: 'Marketing, admissions, and digital leaders at schools, universities, edtech companies, and training providers.',
     searchIntent: 'Commercial / industry — evaluating a partner who understands enrollment, accessibility, and education platforms.',
     uniquePositioning: 'We build education websites and platforms engineered for enrollment and accessibility — because in education the website drives applications and enrollments, and accessibility isn\'t optional, it\'s required.',
     hero: {
-      heading: 'Education Web Development Engineered for Enrollment and Access',
+      heading: 'Education Web Development Services',
       subheading: 'In education, your website turns prospective students into applicants and enrollees — and it must be accessible to everyone by law and by mission. We build school, university, and edtech platforms engineered for enrollment conversion and built to accessibility standards from the start.',
       credibilityBar: [
-        'Enrollment-conversion engineered',
-        'Accessibility (ADA/WCAG/Section 508)',
-        'SIS/LMS integration',
+        'Schools, colleges and universities',
+        'Accessibility built in',
         'Mobile-first',
         'You own the build'
       ],

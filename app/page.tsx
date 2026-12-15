@@ -13,10 +13,6 @@ const WhatWeDoIntro = dynamic(
   () => import("@/components/WhatWeDo").then((m) => ({ default: m.WhatWeDoIntro })),
   { ssr: true }
 );
-const StorySection = dynamic(
-  () => import("@/components/StorySection").then((m) => ({ default: m.StorySection })),
-  { ssr: true }
-);
 const ServicesSection = dynamic(
   () => import("@/components/ServicesSection").then((m) => ({ default: m.ServicesSection })),
   { ssr: true }
@@ -44,26 +40,6 @@ const WorkSection = dynamic(
 );
 const ProcessSection = dynamic(
   () => import("@/components/ProcessSection").then((m) => ({ default: m.ProcessSection })),
-  { ssr: true }
-);
-const Process = dynamic(
-  () => import("@/components/Process").then((m) => ({ default: m.Process })),
-  { ssr: true }
-);
-const Projects = dynamic(
-  () => import("@/components/Projects").then((m) => ({ default: m.Projects })),
-  { ssr: true }
-);
-const ResultsSection = dynamic(
-  () => import("@/components/ResultsSection").then((m) => ({ default: m.ResultsSection })),
-  { ssr: true }
-);
-const TestimonialsSection = dynamic(
-  () => import("@/components/TestimonialsSection").then((m) => ({ default: m.TestimonialsSection })),
-  { ssr: true }
-);
-const AwardsSection = dynamic(
-  () => import("@/components/AwardsSection").then((m) => ({ default: m.AwardsSection })),
   { ssr: true }
 );
 const CtaSection = dynamic(
@@ -114,7 +90,7 @@ export default function HomePage() {
     {/* Organization + WebSite JSON-LD is emitted sitewide by app/layout.tsx. */}
 
 
-    <main className="relative w-full overflow-x-hidden bg-background text-ink">
+    <main id="main" className="relative w-full overflow-x-hidden bg-background text-ink">
       {/* Nav: client component (dropdowns, scroll state, mobile menu) */}
       <Nav />
 
@@ -125,10 +101,7 @@ export default function HomePage() {
       {/* Partners: direct import — above-the-fold, marquee starts instantly */}
       <Partners />
       <WhatWeDoIntro />
-            <ResultsSection />
 
-      {/* Above-the-fold: SSR + lazy JS */}
-      {/* <StorySection /> */}
       <ServicesSection />
       <WhyChoose />
       <TechSection />
@@ -136,13 +109,8 @@ export default function HomePage() {
       {/* Below-the-fold: all SSR + lazy JS */}
       <WorkSection />
       <ProcessSection />
-      {/* <Process /> */}
-     
-      <Projects />
       <Testimonials></Testimonials>
 
-      {/* <TestimonialsSection /> */}
-      {/* <AwardsSection /> */}
       <Faq/>
       <CtaSection />
       <Footer />

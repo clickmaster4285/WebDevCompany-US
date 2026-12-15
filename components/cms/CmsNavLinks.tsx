@@ -35,9 +35,9 @@ function NavAnchor({
   );
 }
 
-// Same classes as the Nav's own "About" / "Contact" links.
+// Matches the Nav's own top-level items (dark header).
 const DESKTOP_LINK =
-  "rounded-full px-4 py-2 font-semibold text-slate-700 transition-all duration-300 ease-out hover:bg-slate-100 hover:text-blue-600 hover:-translate-y-0.5 min-h-[44px] min-w-[44px] flex items-center justify-center gap-1 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background";
+  "rounded-full px-3.5 text-sm font-semibold text-white/80 transition-colors hover:bg-white/5 hover:text-white min-h-[44px] min-w-[44px] flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
 /** Extra top-level items for the desktop Nav (children open on hover/focus). */
 export function CmsHeaderLinks() {
@@ -48,26 +48,24 @@ export function CmsHeaderLinks() {
     <>
       {groups.map((group) =>
         group.items.length === 0 ? (
-          <NavAnchor
-            key={`${group.href}-${group.label}`}
-            link={group}
-            className={DESKTOP_LINK}
-          >
-            {group.label}
-          </NavAnchor>
+          <li key={`${group.href}-${group.label}`}>
+            <NavAnchor link={group} className={DESKTOP_LINK}>
+              {group.label}
+            </NavAnchor>
+          </li>
         ) : (
-          <div key={`${group.href}-${group.label}`} className="group relative">
+          <li key={`${group.href}-${group.label}`} className="group relative">
             <NavAnchor link={group} className={DESKTOP_LINK}>
               {group.label}
               <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:rotate-180" />
             </NavAnchor>
             <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <ul className="min-w-[220px] rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_20px_70px_rgba(15,23,42,0.14)]">
+              <ul className="min-w-[220px] rounded-2xl border border-white/10 bg-surface-1 p-2 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
                 {group.items.map((item) => (
                   <li key={`${item.href}-${item.label}`}>
                     <NavAnchor
                       link={item}
-                      className="block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-600"
+                      className="block rounded-lg px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
                     >
                       {item.label}
                     </NavAnchor>
@@ -75,7 +73,7 @@ export function CmsHeaderLinks() {
                 ))}
               </ul>
             </div>
-          </div>
+          </li>
         ),
       )}
     </>
@@ -93,15 +91,16 @@ export function CmsMobileLinks({ onNavigate }: { onNavigate: () => void }) {
   return (
     <>
       {links.map((link) => (
-        <NavAnchor
-          key={`${link.href}-${link.label}`}
-          link={link}
-          onClick={onNavigate}
-          className="flex items-center justify-between rounded-2xl px-4 py-4 text-sm font-bold text-slate-700 transition-all duration-300 ease-out hover:bg-slate-50 hover:text-blue-600 hover:-translate-y-0.5 min-h-[48px] focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
-        >
-          {link.label}
-          <ArrowRight className="h-4 w-4" />
-        </NavAnchor>
+        <li key={`${link.href}-${link.label}`}>
+          <NavAnchor
+            link={link}
+            onClick={onNavigate}
+            className="flex min-h-[52px] items-center justify-between rounded-xl px-4 text-base font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {link.label}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </NavAnchor>
+        </li>
       ))}
     </>
   );

@@ -12,8 +12,6 @@ import {
   Clock,
   Cpu,
   ArrowUpRight,
-  BadgeCheck,
-  CheckCircle,
 } from "lucide-react";
 
 // Reasons — content sourced directly from the brief, mapped to icons + spec codes
@@ -100,29 +98,12 @@ function ReasonRow({ reason, index }: { reason: (typeof REASONS)[number]; index:
           <h3 className="text-sm font-semibold text-white transition-colors duration-300 group-hover:text-primary/90 sm:text-base">
             {reason.title}
           </h3>
-          <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-primary/50 transition-colors duration-300 group-hover:text-primary/70">
-            {reason.code}
-          </span>
         </div>
-        <p className="text-xs leading-relaxed text-white/50 transition-colors duration-300 group-hover:text-white/60 sm:text-sm">
+        <p className="text-sm leading-relaxed text-white/75">
           {reason.desc}
         </p>
       </div>
 
-      {/* Checkmark indicator - moved to bottom right to avoid overlap */}
-      <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4">
-        <motion.div
-          initial={{ scale: 0, opacity: 0 }}
-          animate={isInView ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
-          transition={{ duration: 0.5, delay: index * 0.09 + 0.3, ease: [0.175, 0.885, 0.32, 1.275] }}
-          className="flex items-center gap-1.5"
-        >
-          <Link href="/case-studies" className="text-[8px] font-mono uppercase tracking-wider text-primary/50 underline-offset-2 hover:text-primary hover:underline">
-            Case studies
-          </Link>
-          <CheckCircle className="h-3.5 w-3.5 text-primary/40 transition-all duration-300 group-hover:text-primary group-hover:scale-110" />
-        </motion.div>
-      </div>
     </motion.div>
   );
 }
@@ -200,51 +181,32 @@ export function WhyChooseSection() {
                 animate={{ scale: [1, 1.5, 1] }}
                 transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               />
-              <span>Verification Log</span>
+              <span>Why ClickMasters</span>
             </div>
 
             <h2 className="mb-5 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-              Why Choose Clickmasters Web Development Company
+              Why choose ClickMasters
 
             </h2>
 
-            <p className="mb-8 max-w-md text-base leading-relaxed text-white/60 md:text-lg">
+            <p className="mb-8 max-w-md text-base leading-relaxed text-white/80 md:text-lg">
              As a web development services company, we bring together design and engineering to build things that actually work well for your users.
 
             </p>
-
-            {/* stat readout */}
-            <div className="relative mb-8 inline-flex items-end gap-4 border-l-2 border-primary/60 pl-4">
-              <div>
-                <motion.div 
-                  className="font-mono text-4xl font-bold text-primary sm:text-5xl"
-                  initial={{ scale: 0.5, opacity: 0 }}
-                  animate={listInView ? { scale: 1, opacity: 1 } : { scale: 0.5, opacity: 0 }}
-                  transition={{ duration: 0.8, delay: 0.4, ease: [0.68, -0.55, 0.265, 1.55] }}
-                >
-                  <Link href="/case-studies" className="hover:underline">See work</Link>
-                </motion.div>
-                <div className="mt-1 text-[10px] uppercase tracking-widest text-white/40">
-                  Case studies
-                </div>
-              </div>
-            </div>
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <Link
                 href="/contact"
                 className="group inline-flex items-center justify-center gap-2 bg-primary px-6 py-3 text-sm font-medium text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/25 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
               >
-                Start a project
+                Get a free estimate
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+              <Link href="/case-studies" className="text-sm font-medium text-white underline underline-offset-4 hover:text-primary">
+                Read our case studies
               </Link>
             </div>
 
-            {/* domain / verified credential stamp */}
-            <div className="mt-8 inline-flex items-center gap-2 border border-white/10 bg-black/30 backdrop-blur-sm px-3 py-2 font-mono text-[11px] text-white/40 transition-all duration-300 hover:border-primary/20 hover:bg-black/50">
-              <BadgeCheck className="h-3.5 w-3.5 text-primary/70" />
-              <span>clickmasterswebdevelopmentcompany.com</span>
-            </div>
           </div>
 
           {/* Right — checklist with a running trace line down the left edge */}

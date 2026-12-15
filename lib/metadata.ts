@@ -31,7 +31,7 @@ export function getMetadata({
 }: MetadataProps): Metadata {
   // The canonical path. Leading slash is added automatically.
   const canonicalPath = slug ? `/${slug}` : "/";
-  const imageUrl = imagePath || siteConfig.logo;
+  const imageUrl = imagePath || siteConfig.ogImage;
   const fullTitle = brandedTitle(title);
   const safeDescription = clampDescription(description);
 

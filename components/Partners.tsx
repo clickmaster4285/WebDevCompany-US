@@ -1,3 +1,4 @@
+// Platforms we build on. Plain names, not links: they are tools, not partnerships.
 const PARTNERS = [
   { name: "Google", href: "https://developers.google.com/" },
   { name: "HubSpot", href: "https://www.hubspot.com/" },
@@ -15,7 +16,6 @@ const PARTNERS = [
 ];
 
 export function Partners() {
-  const partnersRow = [...PARTNERS, ...PARTNERS];
 
   return (
     <section className="relative z-10 bg-black px-4 py-6 sm:px-6" aria-label="Tools we build with">
@@ -31,19 +31,24 @@ export function Partners() {
           }}
         >
           <div
-            className="marquee-track flex items-center gap-8 will-change-transform sm:gap-12 md:gap-16"
+            className="marquee-track flex w-max items-center will-change-transform"
             style={{ "--marquee-duration": "40s" } as React.CSSProperties}
           >
-            {partnersRow.map((partner, i) => (
-              <a
-                key={`${partner.name}-${i}`}
-                href={partner.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 text-sm font-medium tracking-wide text-white/70 transition hover:text-white"
+            {[0, 1].map((copy) => (
+              <ul
+                key={copy}
+                className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12 md:gap-16 md:pr-16"
+                aria-hidden={copy === 1 ? true : undefined}
               >
-                {partner.name}
-              </a>
+                {PARTNERS.map((partner) => (
+                  <li
+                    key={partner.name}
+                    className="shrink-0 text-sm font-medium tracking-wide text-white/75"
+                  >
+                    {partner.name}
+                  </li>
+                ))}
+              </ul>
             ))}
           </div>
         </div>

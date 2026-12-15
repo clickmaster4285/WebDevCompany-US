@@ -1,73 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { withGsapNear } from "@/lib/gsap";
 import { HeroBrowserScene } from "./HeroBrowserScene";
-
-function MagneticButton({
-  children,
-  onClick,
-}: {
-  children: React.ReactNode;
-  onClick?: () => void;
-}) {
-  const ref = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    let cachedRect: DOMRect | null = null;
-
-    const updateRect = () => {
-      if (el) cachedRect = el.getBoundingClientRect();
-    };
-
-    const onMove = (e: MouseEvent) => {
-      requestAnimationFrame(() => {
-        if (!cachedRect) updateRect();
-        const r = cachedRect!;
-        const x = e.clientX - r.left - r.width / 2;
-        const y = e.clientY - r.top - r.height / 2;
-        el.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
-      });
-    };
-
-    const onLeave = () => {
-      requestAnimationFrame(() => {
-        el.style.transform = "";
-      });
-    };
-
-    el.addEventListener("mousemove", onMove, { passive: true });
-    el.addEventListener("mouseleave", onLeave, { passive: true });
-    window.addEventListener("scroll", updateRect, { passive: true });
-    window.addEventListener("resize", updateRect, { passive: true });
-
-    return () => {
-      el.removeEventListener("mousemove", onMove);
-      el.removeEventListener("mouseleave", onLeave);
-      window.removeEventListener("scroll", updateRect);
-      window.removeEventListener("resize", updateRect);
-    };
-  }, []);
-
-  return (
-    <button
-      ref={ref}
-      onClick={onClick}
-      className="group inline-flex items-center gap-3 rounded-full bg-violet px-6 sm:px-8 py-4 text-sm sm:text-base font-medium text-white transition-all duration-300 ease-out violet-glow hover:bg-blue-600 hover:shadow-[0_40px_100px_-20px_var(--violet)] hover:-translate-y-0.5 hover:scale-105 min-h-[48px] min-w-[48px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
-    >
-      {children}
-    </button>
-  );
-}
 
 export function CtaSection() {
   const root = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
-  const router = useRouter();
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -115,22 +55,17 @@ export function CtaSection() {
       <div className="layout-container px-4 sm:px-6 md:px-10">
         <div className="text-center">
           <h2 className="text-display mx-auto max-w-none text-[clamp(2rem,6vw,7.2rem)] text-ink">
-            <span className="whitespace-nowrap sm:whitespace-normal">
-              {"Let's build something".split(" ").map((w, i) => (
-                <span
-                  key={i}
-                  className="inline-block overflow-hidden align-top mr-[0.2em]"
-                >
+            {"Tell us about your project.".split(" ").map((w, i) => (
+              <span key={i}>
+                <span className="inline-block overflow-hidden align-top">
                   <span className="cta-line inline-block">{w}</span>
-                </span>
-              ))}
-            </span>
-
+                </span>{" "}
+              </span>
+            ))}
             <br />
-
             <span className="inline-block overflow-hidden align-top">
-              <span className="cta-line inline-block text-violet-soft italic">
-                exceptional.
+              <span className="cta-line inline-block text-[0.6em] text-violet-soft italic">
+                Get a plan and a free estimate.
               </span>
             </span>
           </h2>
@@ -141,9 +76,12 @@ export function CtaSection() {
         </div>
 
         <div className="flex justify-center mt-8 md:mt-10">
-          <MagneticButton onClick={() => router.push("/contact")}>
-            Send brief →
-          </MagneticButton>
+          <Link
+            href="/contact"
+            className="group inline-flex items-center gap-3 rounded-full bg-violet px-6 sm:px-8 py-4 text-sm sm:text-base font-semibold text-white transition-all duration-300 ease-out violet-glow hover:bg-blue-600 hover:-translate-y-0.5 min-h-[48px] focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
+          >
+            Get a free estimate <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>

@@ -73,10 +73,6 @@ const BLUEPRINT_GRID: React.CSSProperties = {
   WebkitMaskImage: "radial-gradient(ellipse 90% 70% at 50% 20%, black 30%, transparent 100%)",
 };
 
-function polar(cx: number, cy: number, r: number, angleDeg: number) {
-  const rad = (angleDeg * Math.PI) / 180;
-  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
-}
 
 function CornerMarks() {
   return (
@@ -94,15 +90,11 @@ function FAQItem({
   index,
   isOpen,
   onToggle,
-  onHoverStart,
-  onHoverEnd,
 }: {
   faq: HomeFaq;
   index: number;
   isOpen: boolean;
   onToggle: () => void;
-  onHoverStart: () => void;
-  onHoverEnd: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-40px" });
@@ -113,12 +105,7 @@ function FAQItem({
       initial={{ opacity: 0, y: 16 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
       transition={{ duration: 0.5, delay: index * 0.06 }}
-      onMouseEnter={onHoverStart}
-      onMouseLeave={onHoverEnd}
       className="group relative border-b border-white/10 last:border-none"
-      itemScope
-      itemProp="mainEntity"
-      itemType="https://schema.org/Question"
     >
       {/* active accent bar */}
       <span
@@ -135,14 +122,13 @@ function FAQItem({
         <div className="flex items-start gap-4">
           <span
             className={`mt-0.5 font-mono text-xs transition-colors duration-300 ${
-              isOpen ? "text-primary" : "text-white/40 group-hover:text-primary/60"
+              isOpen ? "text-primary" : "text-white/70 group-hover:text-primary"
             }`}
           >
             {String(index + 1).padStart(2, "0")}
           </span>
           <span
             className="text-sm font-medium text-white/90 transition-colors duration-300 group-hover:text-white sm:text-base"
-            itemProp="name"
           >
             {faq.question}
           </span>
@@ -158,7 +144,7 @@ function FAQItem({
         >
           <ChevronDown
             className={`h-4 w-4 transition-colors duration-300 ${
-              isOpen ? "text-primary" : "text-white/40 group-hover:text-primary"
+              isOpen ? "text-primary" : "text-white/70 group-hover:text-primary"
             }`}
           />
         </motion.div>
@@ -169,13 +155,10 @@ function FAQItem({
           isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
         inert={!isOpen}
-        itemScope
-        itemProp="acceptedAnswer"
-        itemType="https://schema.org/Answer"
       >
         <div className={isOpen ? "overflow-hidden" : "overflow-hidden"}>
           <div className="pb-5 pl-10 pr-4 sm:pb-6 sm:pl-12">
-            <p className="text-sm leading-relaxed text-white/60 sm:text-base" itemProp="text">
+            <p className="text-sm leading-relaxed text-white/80 sm:text-base">
               {faq.answer}
             </p>
             {faq.links && (
@@ -196,136 +179,11 @@ function FAQItem({
   );
 }
 
-// Right-side graphic — a signal-monitor readout: rotating gauge needle + live waveform,
-// both react to whichever FAQ is active (hovered or open).
-function SignalMonitor({ activeIndex }: { activeIndex: number | null }) {
-  const cx = 50;
-  const cy = 50;
-  const r = 40;
-  const angleFor = (i: number) => -90 + i * (360 / faqs.length);
-  const needleAngle = activeIndex !== null ? angleFor(activeIndex) : -90;
-  const isActive = activeIndex !== null;
-
-  return (
-    <div className="relative hidden lg:block" aria-hidden="true">
-      <style>{`
-        @keyframes cm-wave-scroll {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .cm-wave-track { animation: none !important; }
-        }
-      `}</style>
-
-      <div className="relative border border-white/10 bg-white/[0.02] p-6">
-        <CornerMarks />
-
-        <div className="mb-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/30">
-          <span>Signal Monitor</span>
-          <span className={isActive ? "text-primary" : "text-white/30"}>
-            {isActive ? "Decoding" : "Idle"}
-          </span>
-        </div>
-
-        {/* ambient glow */}
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-3xl" />
-
-        {/* gauge */}
-        <div className="relative mx-auto mb-6 aspect-square w-full max-w-[240px]">
-          <svg viewBox="0 0 100 100" className="h-full w-full">
-            <circle cx={cx} cy={cy} r={r} stroke="rgba(255,255,255,0.08)" strokeWidth="0.6" fill="none" />
-            <circle cx={cx} cy={cy} r={r - 12} stroke="rgba(255,255,255,0.05)" strokeWidth="0.6" fill="none" />
-
-            {faqs.map((_, i) => {
-              const outer = polar(cx, cy, r, angleFor(i));
-              const inner = polar(cx, cy, r - 6, angleFor(i));
-              const lit = activeIndex === i;
-              return (
-                <line
-                  key={i}
-                  x1={inner.x}
-                  y1={inner.y}
-                  x2={outer.x}
-                  y2={outer.y}
-                  stroke={lit ? "rgba(94,168,255,0.95)" : "rgba(255,255,255,0.2)"}
-                  strokeWidth={lit ? 2 : 1}
-                  strokeLinecap="round"
-                />
-              );
-            })}
-
-            {/* needle */}
-            <motion.g
-              style={{ transformOrigin: "50px 50px" }}
-              animate={{ rotate: needleAngle }}
-              transition={{ type: "spring", stiffness: 120, damping: 14 }}
-            >
-              <line x1={cx} y1={cy} x2={cx} y2={cy - (r - 10)} stroke="#5EA8FF" strokeWidth="1.4" strokeLinecap="round" />
-            </motion.g>
-            <circle cx={cx} cy={cy} r="2.4" fill="#5EA8FF" />
-
-            {faqs.map((_, i) => {
-              const p = polar(cx, cy, r + 5, angleFor(i));
-              return (
-                <text
-                  key={i}
-                  x={p.x}
-                  y={p.y}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  className="font-mono"
-                  fontSize="3.4"
-                  fill={activeIndex === i ? "#5EA8FF" : "rgba(255,255,255,0.25)"}
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </text>
-              );
-            })}
-          </svg>
-        </div>
-
-        {/* waveform */}
-        <motion.div
-          className="relative h-14 overflow-hidden border-y border-white/10"
-          animate={{ scaleY: isActive ? 1.3 : 0.7 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          style={{ transformOrigin: "center" }}
-        >
-          <div
-            className="cm-wave-track flex h-full w-max items-center"
-            style={{ animation: "cm-wave-scroll 2.6s linear infinite" }}
-          >
-            {[0, 1].map((copy) => (
-              <svg key={copy} width="300" height="56" viewBox="0 0 300 56" className="shrink-0">
-                <path
-                  d="M0,28 Q18.75,8 37.5,28 T75,28 T112.5,28 T150,28 T187.5,28 T225,28 T262.5,28 T300,28"
-                  fill="none"
-                  stroke={isActive ? "rgba(94,168,255,0.9)" : "rgba(94,168,255,0.35)"}
-                  strokeWidth="1.6"
-                />
-              </svg>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* status line */}
-        <div className="mt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/30">
-          <span>Channel {activeIndex !== null ? String(activeIndex + 1).padStart(2, "0") : "—"}</span>
-          <span>{faqs.length} total</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function FAQSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-50px" });
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
 
-  const activeIndex = hoverIndex ?? openIndex;
 
   const faqPageSchema = {
     "@context": "https://schema.org",
@@ -350,7 +208,7 @@ export function FAQSection() {
       <div className="pointer-events-none absolute inset-0" style={BLUEPRINT_GRID} aria-hidden="true" />
 
       <div className="layout-container relative px-4 sm:px-6 md:px-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
+        <div className="mx-auto max-w-4xl">
           {/* Left — content */}
           <div>
             <motion.div
@@ -361,7 +219,6 @@ export function FAQSection() {
             >
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
               <span>FAQ</span>
-              <span className="text-white/30">/ {faqs.length} queries</span>
             </motion.div>
 
             <motion.h2
@@ -377,9 +234,9 @@ export function FAQSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.5, delay: 0.14 }}
-              className="mb-10 max-w-lg text-sm text-white/50 sm:text-base"
+              className="mb-10 max-w-lg text-sm text-white/75 sm:text-base"
             >
-              Everything you need to know about working with Clickmasters.
+              Everything you need to know about working with ClickMasters.
             </motion.p>
 
             <motion.div
@@ -397,8 +254,6 @@ export function FAQSection() {
                     index={index}
                     isOpen={openIndex === index}
                     onToggle={() => setOpenIndex(openIndex === index ? null : index)}
-                    onHoverStart={() => setHoverIndex(index)}
-                    onHoverEnd={() => setHoverIndex(null)}
                   />
                 ))}
               </div>
@@ -423,10 +278,6 @@ export function FAQSection() {
             </motion.div>
           </div>
 
-          {/* Right — animated graphic, offset from center by design */}
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <SignalMonitor activeIndex={activeIndex} />
-          </div>
         </div>
       </div>
     </section>

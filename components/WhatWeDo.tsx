@@ -105,29 +105,18 @@ export function WhatWeDoIntro() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-sm mb-6"
           >
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-xs uppercase tracking-widest text-white/70">What We Do</span>
+            <span className="text-xs uppercase tracking-widest text-white/80">What we do</span>
           </motion.div>
 
-          {/* H1 Heading */}
+          {/* Section heading (the badge above is the eyebrow) */}
           <motion.h2
             initial={{ opacity: 0, y: -30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-4"
+            className="text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-[1.1] mb-6"
           >
-            What We Do
-          </motion.h2>
-
-          {/* H2 Subheading */}
-          <motion.h2
-            initial={{ opacity: 0, y: -30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="text-2xl sm:text-3xl md:text-4xl font-medium text-white/90 leading-tight mb-6"
-          >
-            Web Development Services Built for Growth
+            Web development services built for growth
           </motion.h2>
 
           {/* Decorative line - Centered */}
@@ -147,7 +136,7 @@ export function WhatWeDoIntro() {
             viewport={{ once: true }}
             className="max-w-4xl mx-auto text-base md:text-lg leading-relaxed text-white/80"
           >
-            ClickMasters is a website development company in the USA. We design and build websites, web applications, and eCommerce platforms for startups and growing businesses. Our web development services include custom web development, WordPress and Shopify builds, SaaS platforms, AI powered tools, and ongoing website support, all handled by our own in house team of designers and engineers.
+            ClickMasters is a website development company in the USA. We design and build websites, web applications, and eCommerce platforms for startups and growing businesses. Our web development services include custom web development, WordPress and Shopify builds, SaaS platforms, AI-powered tools, and ongoing website support, all handled by our own in-house team of designers and engineers.
           </motion.p>
         </div>
 

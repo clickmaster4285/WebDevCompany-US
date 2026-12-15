@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Geist } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import { siteConfig } from "@/lib/siteConfig";
 import { GlobalSpotlight } from "@/components/GlobalSpotlight";
+import { ReducedMotion } from "@/components/ReducedMotion";
 import { ErpPageEdits } from "@/components/cms/ErpPageEdits";
 import { CmsNavProvider } from "@/components/cms/CmsNavContext";
 import { getCmsSiteInfo, getEditedPageSlugs } from "@/lib/cms/client";
@@ -17,14 +18,13 @@ import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/analyti
 import { generateSiteSchema } from "@/lib/schema/siteSchema";
 import "./globals.css";
 
-// ── Font optimization ──────────────────────────────────────────────────────
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-  preload: true,
-});
+// ── Font ───────────────────────────────────────────────────────────────────
+// Geist is self-hosted from the official `geist` package (next/font/local, one
+// variable woff2). next/font/google downloaded it from Google at build/dev
+// time; Google sometimes answers with /l/font?kit= URLs that Turbopack cannot
+// parse ("next/font/google queries have exactly one entry"), breaking dev.
+// GeistSans sets --font-geist-sans, the same variable globals.css uses.
+const geistSans = GeistSans;
 
 // ── Viewport config (separate from metadata per Next.js 15+) ───────────────
 export const viewport: Viewport = {
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: siteConfig.logo,
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
         alt: siteConfig.name,
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} - Web Development Company`,
     description: siteConfig.description,
-    images: [siteConfig.logo],
+    images: [siteConfig.ogImage],
   },
   robots: {
     index: true,
@@ -142,6 +142,12 @@ export default async function RootLayout({
         className="min-h-full w-full flex flex-col"
         suppressHydrationWarning
       >
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-slate-950"
+        >
+          Skip to content
+        </a>
         <GoogleTagManagerNoScript />
         {/* Must stay before {children}: see ErpPageEdits for why. Renders no DOM. */}
         <ErpPageEdits
@@ -162,7 +168,7 @@ export default async function RootLayout({
         <JsonLd data={generateSiteSchema()} />
         <GlobalSpotlight />
         <CmsNavProvider header={cmsHeaderNav} footer={cmsFooterColumns}>
-          {children}
+          <ReducedMotion>{children}</ReducedMotion>
         </CmsNavProvider>
       </body>
     </html>

@@ -383,3 +383,25 @@ h1.hero-rise,
     animation: none;
   }
 }
+
+/* Mobile action bar (Nav.tsx) sits over the bottom of the page below lg. */
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Stop decorative loops for visitors who ask for less motion (WCAG 2.2.2, 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .animate-marquee,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
+
+/* Pause the marquee while it is hovered or focused. */
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}

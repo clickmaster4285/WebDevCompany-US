@@ -9,6 +9,9 @@ export const siteConfig = {
   
   // This is the correct web path for your logo
   logo: "/logo.webp", 
+
+  // 1200x630 social share image (Open Graph / Twitter). The logo is too small for this.
+  ogImage: "/og-home.jpg",
   
   email: "sales@clickmasterswebdevelopmentcompany.com",
   telephone: "+1-325-202-4074",

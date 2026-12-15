@@ -9,12 +9,19 @@ import { comboLinksForIndustrySlug } from '@/lib/related';
 import { breadcrumbJsonLd, clampDescription, SITE_URL } from '@/lib/seo';
 import { withEditedSeo } from "@/lib/cms/metadata";
 
+// Industry slugs that have their own folder under app/industries/ (static segments win over
+// this catch-all). Keep their entries in data/industries.ts: they feed the /industries index
+// card and the sitemap script.
+const DEDICATED_INDUSTRY_ROUTES = new Set(['education-web-development']);
+
 // 1. Pre-render all pages at build time
 export async function generateStaticParams() {
   const params: { slug: string[] }[] = [];
 
-  // Generate params for all industry slugs
+  // Generate params for all industry slugs. Slugs with a dedicated static route under
+  // app/industries/ are skipped so the two routes never prerender the same path.
   for (const slug of Object.keys(industriesData)) {
+    if (DEDICATED_INDUSTRY_ROUTES.has(slug)) continue;
     params.push({ slug: [slug] });
   }
 

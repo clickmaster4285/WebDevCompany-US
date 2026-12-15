@@ -25,22 +25,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { generateContactSchema } from "@/lib/schema/contactSchema";
 import { track } from "@/lib/analytics";
-// ─── CRM lead endpoint config ───────────────────────────────────────────────
-const WEBSITE = "clickmasterswebdevelopmentcompany.com";
-const SERVICE = "Software Development";
-
-function getUtmParams() {
-  if (typeof window === "undefined") return {};
-  const params = new URLSearchParams(window.location.search);
-  return {
-    utm_source: params.get("utm_source") || "",
-    utm_medium: params.get("utm_medium") || "",
-    utm_campaign: params.get("utm_campaign") || "",
-    utm_term: params.get("utm_term") || "",
-    utm_content: params.get("utm_content") || "",
-  };
-}
-
+import { submitLead } from "@/lib/leads";
 // ─── Elegant Background Shapes ──────────────────────────────────────────────
 function ElegantShape({
   className,
@@ -311,7 +296,7 @@ export default function ContactPage() {
     setIsSubmitting(true);
     setError(null);
 
-    const payload = {
+    const result = await submitLead({
       name: formState.name,
       email: formState.email,
       phone: formState.phone,
@@ -320,21 +305,10 @@ export default function ContactPage() {
       message: formState.budget
         ? `Budget: ${formState.budget}\n\n${formState.message}`
         : formState.message,
-      website: WEBSITE,
-      service: SERVICE,
-      landingPage: window.location.href,
-      referrer: document.referrer,
-      ...getUtmParams(),
-    };
+    });
 
     try {
-      const res = await fetch("https://crm.clickmasters.pk/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (res.ok) {
+      if (result.ok) {
         track("generate_lead", { form_id: "contact" });
         setSubmitted(true);
         setFormState({
@@ -346,11 +320,8 @@ export default function ContactPage() {
         });
         setTimeout(() => setSubmitted(false), 5000);
       } else {
-        const err = await res.json().catch(() => ({}));
-        setError(err.error || "Submission failed. Please try again.");
+        setError(result.error);
       }
-    } catch {
-      setError("Network error. Please check your connection and try again.");
     } finally {
       setIsSubmitting(false);
     }

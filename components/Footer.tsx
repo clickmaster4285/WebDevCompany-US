@@ -40,15 +40,12 @@ export function Footer() {
                 US +1 325 202 4074
               </a>
             </p>
-            <p className="mt-1 max-w-xs text-sm text-ink-mute">
-              sales@clickmasterswebdevelopmentcompany.com
+            <p className="mt-1 max-w-xs break-all text-sm text-ink-mute">
+              <a href="mailto:sales@clickmasterswebdevelopmentcompany.com" className="hover:text-blue-400">
+                sales@clickmasterswebdevelopmentcompany.com
+              </a>
             </p>
 
-            {/* Social/Trust Badge */}
-            <div className="mt-6 flex items-center gap-2 text-xs text-ink-mute">
-              <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-violet" />
-              Currently accepting two new projects
-            </div>
           </div>
 
           {/* Company Column */}
@@ -199,14 +196,6 @@ export function Footer() {
                   FAQs
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/testimonials"
-                  className="transition-all duration-300 ease-out hover:text-blue-400 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
-                >
-                  Testimonials
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -247,11 +236,6 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-4">
-            {/* Social/Trust Badge */}
-            <span className="flex items-center gap-2">
-              <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-violet" />
-              Available for projects
-            </span>
 
             {/* Scroll to Top Button */}
             <button

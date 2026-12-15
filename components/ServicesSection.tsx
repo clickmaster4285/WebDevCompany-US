@@ -119,14 +119,13 @@ export function ServicesSection() {
         <div className="mb-12">
           <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-primary/70">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
-            <span>Service Index</span>
-            <span className="text-white/30">/ 05 featured</span>
+            <span>Services</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
-            Our Web Development Services
+            Our web development services
           </h2>
-          <p className="text-base md:text-lg text-white/60 max-w-3xl">
-            Here is a look at everything we offer, from custom web development to online stores and AI powered tools.
+          <p className="text-base md:text-lg text-white/75 max-w-3xl">
+            Custom websites, web applications, online stores and AI-powered tools, designed and built by one in-house team.
           </p>
         </div>
 
@@ -135,9 +134,6 @@ export function ServicesSection() {
           <div className="mb-6 flex items-center gap-3">
             <h3 className="text-xl font-semibold text-white/90">Featured Services</h3>
             <span className="h-px flex-1 bg-white/10" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/30">
-              Scroll to pan →
-            </span>
           </div>
 
           {/* 
@@ -148,13 +144,13 @@ export function ServicesSection() {
           <div className="w-full overflow-visible">
             <div
               ref={track}
-              className="flex w-max flex-row gap-6 sm:gap-8"
+              className="flex flex-col gap-6 min-[900px]:w-max min-[900px]:flex-row sm:gap-8"
             >
               {FEATURED_SERVICES.map((s) => (
                 <Link
                   key={s.slug}
                   href={`/${s.slug}`}
-                  className="group relative flex h-[50vh] sm:h-[60vh] w-[85vw] sm:w-[80vw] max-w-[900px] shrink-0 overflow-hidden border border-white/10 bg-surface-1 transition-colors duration-300 hover:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
+                  className="group relative flex h-[340px] w-full min-[900px]:h-[60vh] min-[900px]:w-[80vw] max-w-[900px] shrink-0 overflow-hidden border border-white/10 bg-surface-1 transition-colors duration-300 hover:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
                 >
                   {/* ruler ticks along the top edge */}
                   <div
@@ -179,7 +175,7 @@ export function ServicesSection() {
                   <div className="relative z-10 flex w-full flex-col justify-between p-6 sm:p-8 md:p-10">
                     {/* Top row — part number left, nav arrow right */}
                     <div className="flex items-start justify-between font-mono text-xs uppercase tracking-[0.25em]">
-                      <span className="text-primary/80">Part // {s.n}</span>
+                      <span className="text-primary">{s.n}</span>
                       <span
                         className="inline-flex h-9 w-9 items-center justify-center border border-white/15 bg-white/[0.03] text-white/60 transition-all duration-300 group-hover:border-primary/60 group-hover:bg-primary/10 group-hover:text-primary"
                         aria-hidden="true"
@@ -192,7 +188,7 @@ export function ServicesSection() {
                       <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
                         {s.title}
                       </h3>
-                      <p className="mt-4 max-w-lg text-sm sm:text-base text-white/55">{s.desc}</p>
+                      <p className="mt-4 max-w-lg text-sm sm:text-base text-white/80">{s.desc}</p>
                     </div>
                   </div>
                 </Link>
@@ -203,7 +199,7 @@ export function ServicesSection() {
 
         {/* More services: plain links so every service is one click from home */}
         <nav aria-label="More services" className="mb-10 flex flex-wrap items-center justify-center gap-3">
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">Also:</span>
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/70">Also:</span>
           {MORE_SERVICES.map((m) => (
             <Link
               key={m.href}

@@ -1,388 +1,557 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ChevronDown,
-  ArrowRight,
-  Menu,
-  X,
-} from "lucide-react";
-import { Dropdown, DropdownSection, DropdownItem } from "@/components/ui/Dropdown";
+import { usePathname } from "next/navigation";
+import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { CmsHeaderLinks, CmsMobileLinks } from "@/components/cms/CmsNavLinks";
+import {
+  NAV_CTA,
+  NAV_GROUPS,
+  NAV_PHONE,
+  isGroupActive,
+  type NavGroup,
+} from "@/components/nav/navConfig";
 
-// ⚡ Lightweight nav data (~14.5KB) instead of importing 7 large data files (~1MB total)
-import navData from "@/data/nav-data.json";
+// Disclosure navigation (not an ARIA "menu"): each top-level item is a
+// <button aria-expanded> that shows a panel of ordinary links. Panels stay in
+// the server HTML (hidden with `inert`), so every URL is crawlable without JS.
 
-const serviceCategories: DropdownSection[] = [
-  {
-    title: "All Services",
-    href: "/services",
-    description: "Browse every web development, design, and AI solution we offer.",
-    items: [
-      // Core Development
-      { label: "Web Development Services", href: "/web-development-services", icon: "🌐" },
-      { label: "Enterprise Web Development", href: "/enterprise-web-development", icon: "🏢" },
-      { label: "Custom Web Development", href: "/custom-web-development", icon: "⚙️" },
-      { label: "Web Application Development", href: "/web-application-development", icon: "📱" },
-      { label: "Full Stack Development", href: "/full-stack-development", icon: "🖥️" },
-      
-      // Platforms & eCommerce
-      { label: "WordPress Development", href: "/wordpress-development", icon: "📝" },
-      { label: "Shopify Development", href: "/shopify-development", icon: "🛍️" },
-      { label: "Shopify Plus Development", href: "/shopify-plus-development", icon: "💎" },
-      { label: "WooCommerce Development", href: "/woocommerce-development", icon: "🛒" },
-      { label: "Magento Development", href: "/magento-development", icon: "🏪" },
-      { label: "eCommerce Development", href: "/ecommerce-development", icon: "🛒" },
-      { label: "Headless Commerce Development", href: "/headless-commerce-development", icon: "🧩" },
-      { label: "CMS Development", href: "/cms-development", icon: "📰" },
-      
-      // Design, AI & Support
-      { label: "Web Design Services (UI/UX)", href: "/web-design-services", icon: "🎨" },
-      { label: "Website Redesign Services", href: "/website-redesign-services", icon: "🔄" },
-      { label: "AI Web Development", href: "/ai-web-development", icon: "🤖" },
-      { label: "AI Chatbot Development", href: "/ai-chatbot-development", icon: "💬" },
-      { label: "API Development", href: "/api-development", icon: "🔌" },
-      { label: "Website Speed Optimization", href: "/website-speed-optimization", icon: "⚡" },
-      { label: "Website Maintenance & Support", href: "/website-maintenance-services", icon: "🔧" },
-    ],
-  },
-];
+const FOCUS_RING =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
-const resourceCategories: DropdownSection[] = [
-  {
-    title: "Case Studies",
-    href: "/case-studies",
-    description: "Real client projects, outcomes and success stories.",
-    items: navData.caseStudies.slice(0, 2).map((study) => ({
-      label: study.title,
-      href: `/case-studies/${study.slug}`,
-      tag: study.category,
-      icon: study.icon,
-      description: study.description,
-    })),
-  },
-  {
-    title: "Blogs",
-    href: "/blogs",
-    description: "Latest insights, ideas, updates and industry articles.",
-    items: navData.blogs.slice(0, 2).map((blog) => ({
-      label: blog.title,
-      href: `/blogs/${blog.slug}`,
-      tag: blog.category || "Insight",
-      icon: "✍️",
-      description: blog.excerpt || "",
-    })),
-  },
-  {
-    title: "FAQs",
-    href: "/faqs",
-    description: "Common questions about our process and services.",
-    items: navData.faqs.slice(0, 2).map((faq) => ({
-      label:
-        faq.title.length > 60
-          ? `${faq.title.slice(0, 60)}...`
-          : faq.title,
-      href: `/faqs/${faq.slug}`,
-      tag: "FAQ",
-      icon: "❓",
-      description: `${faq.directAnswer.slice(0, 80)}...`,
-    })),
-  },
-  {
-    title: "Testimonials",
-    href: "/testimonials",
-    description: "Client feedback and stories from successful projects.",
-    items: navData.testimonials.slice(0, 2).map((testimonial) => ({
-      label: testimonial.name,
-      href: `/testimonials#${testimonial.name
-        .toLowerCase()
-        .replace(/\s+/g, "-")}`,
-      tag: testimonial.industry || "Client",
-      icon: "⭐",
-      description: `${testimonial.description.slice(0, 80)}...`,
-    })),
-  },
-];
-
-// ── Split Dropdown: group technologies by parent-child ──
-const parentTechnologies = navData.technologies.filter((t) => !t.parentId);
-
-// Collect children per parent technology
-const childrenByParentId = new Map<number, typeof navData.technologies>();
-for (const tech of navData.technologies) {
-  if (tech.parentId) {
-    const existing = childrenByParentId.get(tech.parentId) || [];
-    existing.push(tech);
-    childrenByParentId.set(tech.parentId, existing);
-  }
-}
-
-const technologiesCategories: DropdownSection[] = [];
-
-// Create a section per parent that has sub-pages
-for (const parent of parentTechnologies) {
-  const children = childrenByParentId.get(parent.id) || [];
-  if (children.length > 0) {
-    technologiesCategories.push({
-      title: parent.title,
-      href: `/technologies/${parent.slug}`,
-      description: (parent.excerpt || "").slice(0, 80) + ((parent.excerpt || "").length > 80 ? "…" : ""),
-      items: children.map((child) => ({
-        label: child.title,
-        href: `/technologies/${child.slug}`,
-        tag: child.category,
-        icon: child.icon || parent.icon || "⚙️",
-        description: child.excerpt,
-      })),
-    });
-  }
-}
-
-// Add "All Technologies" section for standalone technologies
-const standaloneTechs = parentTechnologies.filter(
-  (p) => (childrenByParentId.get(p.id) || []).length === 0
-);
-
-const allTechItems: DropdownItem[] = standaloneTechs.map((tech) => ({
-  label: tech.title,
-  href: `/technologies/${tech.slug}`,
-  tag: tech.category,
-  icon: tech.icon || "⚙️",
-  description: tech.excerpt,
-}));
-
-if (allTechItems.length > 0) {
-  technologiesCategories.push({
-    title: "All Technologies",
-    href: "/technologies",
-    description: "Browse every technology, framework and platform we use.",
-    items: allTechItems,
-  });
-}
-
-const industriesIcons: Record<string, string> = {
-  "healthcare-web-development": "🏥",
-  "law-firm-web-development": "⚖️",
-  "real-estate-web-development": "🏠",
-  "fintech-web-development": "💰",
-  "saas-web-development": "💻",
-  "manufacturing-web-development": "🏭",
-  "ecommerce-web-development": "🛒",
-  "hospitality-web-development": "🏨",
-  "education-web-development": "📚",
-  "dental-web-development": "🦷",
-  "construction-web-development": "🔨",
-  "nonprofit-web-development": "🤝",
+const PANEL_WIDTH: Record<NavGroup["size"], string> = {
+  mega: "w-full",
+  // Fixed widths: these panels sit under a narrow <li>, so a % width would
+  // shrink them to the button. Capped so they never exceed the viewport.
+  wide: "w-[560px] max-w-[calc(100vw-2rem)]",
+  compact: "w-[360px] max-w-[calc(100vw-2rem)]",
 };
 
-// Build a lookup map for industries (slug -> title)
-const industriesDataMap = Object.fromEntries(
-  navData.industries.map((i) => [i.slug, { title: i.title }])
-);
-
-const industriesSlugs = navData.industries.map((i) => i.slug);
-
-const industriesCategories: DropdownSection[] = [
-  {
-    title: "Industries",
-    href: "/industries",
-    description: "Industry-specific web development solutions",
-    items: industriesSlugs.map((slug) => ({
-      label: industriesDataMap[slug]?.title || slug,
-      href: `/industries/${slug}`,
-      icon: industriesIcons[slug],
-    })),
-  },
-];
-
-function DropdownTrigger({ label }: { label: string }) {
-  return (
-    <button className="inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition-all duration-300 ease-out hover:bg-slate-100 hover:text-blue-600 hover:-translate-y-0.5 min-h-[44px] min-w-[44px] focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background">
-      {label}
-      <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-300 hover:rotate-180 hover:text-blue-600" />
-    </button>
-  );
-}
-
-const mobileLinks = [
-  { label: "Solutions", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Resources", href: "/blogs" },
-  { label: "Technologies", href: "/technologies" },
-  { label: "Industries", href: "/industries" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "FAQs", href: "/faqs" },
-  { label: "Testimonials", href: "/testimonials" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
-
 export function Nav() {
+  const pathname = usePathname() || "/";
   const [scrolled, setScrolled] = useState(false);
+  const [openId, setOpenIdState] = useState<string | null>(null);
+  // Mirrors openId synchronously: hover and click can fire in the same frame,
+  // before a re-render, and must see each other's change.
+  const openRef = useRef<string | null>(null);
+  const setOpenId = (id: string | null) => {
+    openRef.current = id;
+    setOpenIdState(id);
+  };
+  useEffect(() => {
+    openRef.current = openId;
+  }, [openId]);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openedByHover = useRef(false);
+
+  const [mobileSection, setMobileSection] = useState<string | null>(null);
+
+  // Close everything after navigation (also covers back/forward). Done during
+  // render, React's pattern for resetting state when a prop changes.
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setOpenIdState(null);
+    setMobileOpen(false);
+  }
+
+  const toggleMobile = () => {
+    if (!mobileOpen) {
+      // Open the section the visitor is in.
+      setMobileSection(NAV_GROUPS.find((g) => isGroupActive(pathname, g))?.id ?? null);
+    }
+    setMobileOpen(!mobileOpen);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
-
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Click or tap outside the desktop nav closes an open panel.
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (!openId) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenId(null);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [openId]);
 
+  // Mobile menu: lock background scroll, Escape closes and returns focus.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        document.getElementById("mobile-menu-button")?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [mobileOpen]);
 
-  return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300 ${
-        scrolled ? "py-3" : "py-4"
-      }`}
-    >
-      <div className="layout-container px-4 sm:px-6 md:px-10">
-        <div className="flex items-center justify-between rounded-full border border-slate-200 bg-white/95 px-4 py-3 shadow-[0_14px_45px_rgba(15,23,42,0.08)] backdrop-blur-xl">
-          <Link
-            href="/"
-            prefetch={false}
-            className="flex items-center gap-2 text-slate-950"
-            onClick={() => setMobileOpen(false)}
-          >
-            <Image
-              src="/logo.webp"
-              alt="ClickMasters Logo"
-              width={256}
-              height={51}
-              priority
-              className="h-8 w-auto object-contain"
-            />
-          </Link>
+  const clearHoverTimer = () => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    hoverTimer.current = null;
+  };
 
-          {/* Changed md:flex to lg:flex */}
-          <nav className="hidden items-center gap-1 text-sm lg:flex">
+  const onItemPointerEnter = (id: string) => (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    clearHoverTimer();
+    if (openRef.current !== id) openedByHover.current = true;
+    setOpenId(id);
+  };
+
+  const onItemPointerLeave = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    clearHoverTimer();
+    hoverTimer.current = setTimeout(() => {
+      openedByHover.current = false;
+      setOpenId(null);
+    }, 160);
+  };
+
+  // Click, Enter and Space all arrive here (native <button>).
+  const onTriggerClick = (id: string) => {
+    if (openRef.current === id && openedByHover.current) {
+      // Opened by hovering: the click confirms it rather than closing it.
+      openedByHover.current = false;
+      return;
+    }
+    openedByHover.current = false;
+    setOpenId(openRef.current === id ? null : id);
+  };
+
+  const onItemKeyDown = (id: string) => (e: React.KeyboardEvent) => {
+    if (e.key === "Escape" && openRef.current === id) {
+      e.stopPropagation();
+      setOpenId(null);
+      document.getElementById(`nav-trigger-${id}`)?.focus();
+    }
+  };
+
+  // Keyboard focus leaving an item closes its panel.
+  const onItemBlur = (e: React.FocusEvent<HTMLLIElement>) => {
+    const next = e.relatedTarget as Node | null;
+    if (!next || !e.currentTarget.contains(next)) {
+      if (openRef.current && e.currentTarget.dataset.id === openRef.current) setOpenId(null);
+    }
+  };
+
+  return (
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[padding] duration-300 ${
+          scrolled ? "py-2" : "py-3 lg:py-4"
+        }`}
+      >
+        <div className="layout-container px-4 sm:px-6 md:px-10">
+          <nav
+            ref={navRef}
+            aria-label="Main"
+            className="relative flex h-16 items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/80 px-4 shadow-[0_14px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl lg:px-5"
+          >
             <Link
               href="/"
               prefetch={false}
-              className="rounded-full px-4 py-2 font-semibold text-slate-700 transition-all duration-300 ease-out hover:bg-slate-100 hover:text-blue-600 hover:-translate-y-0.5 min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
+              aria-label="ClickMasters home"
+              aria-current={pathname === "/" ? "page" : undefined}
+              className={`flex shrink-0 items-center rounded-lg ${FOCUS_RING}`}
             >
-              Solutions
+              <Image
+                src="/logo.webp"
+                alt="ClickMasters"
+                width={256}
+                height={51}
+                priority
+                className="h-8 w-auto object-contain brightness-0 invert"
+              />
             </Link>
 
-            <Dropdown
-              trigger={<DropdownTrigger label="Services" />}
-              sections={serviceCategories}
-              variant="links"
-              layout="simple-grid"
-              width="w-[760px] lg:w-[850px]"
-              showViewAll={true} 
-              showSidebar={false}
-            />
+            {/* Desktop navigation */}
+            <ul className="hidden items-center gap-0.5 lg:flex">
+              {NAV_GROUPS.map((group) => {
+                const open = openId === group.id;
+                const active = isGroupActive(pathname, group);
+                const panelId = `nav-panel-${group.id}`;
+                return (
+                  <li
+                    key={group.id}
+                    data-id={group.id}
+                    className={group.size === "mega" ? "static" : "relative"}
+                    onPointerEnter={onItemPointerEnter(group.id)}
+                    onPointerLeave={onItemPointerLeave}
+                    onKeyDown={onItemKeyDown(group.id)}
+                    onBlur={onItemBlur}
+                  >
+                    {group.labelIsLink ? (
+                      <div
+                        className={`relative flex items-center rounded-full transition-colors ${
+                          open ? "bg-white/10" : "hover:bg-white/5"
+                        }`}
+                      >
+                        <Link
+                          href={group.overview.href}
+                          prefetch={false}
+                          aria-current={pathname === group.overview.href ? "page" : undefined}
+                          className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full pl-3 pr-1 text-sm font-semibold transition-colors xl:pl-4 ${FOCUS_RING} ${
+                            open || active ? "text-white" : "text-white/80 hover:text-white"
+                          }`}
+                        >
+                          {group.label}
+                          {active && pathname !== group.overview.href && (
+                            <span className="sr-only"> (current section)</span>
+                          )}
+                        </Link>
+                        <button
+                          id={`nav-trigger-${group.id}`}
+                          type="button"
+                          aria-expanded={open}
+                          aria-controls={panelId}
+                          aria-label={`${group.label} menu`}
+                          onClick={() => onTriggerClick(group.id)}
+                          className={`inline-flex min-h-[44px] min-w-[32px] items-center justify-center rounded-full pr-2 transition-colors ${FOCUS_RING} ${
+                            open || active ? "text-white" : "text-white/80 hover:text-white"
+                          }`}
+                        >
+                          <ChevronDown
+                            aria-hidden="true"
+                            className={`h-4 w-4 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+                          />
+                        </button>
+                        {active && (
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-3.5 bottom-1 h-0.5 rounded-full bg-primary"
+                          />
+                        )}
+                      </div>
+                    ) : (
+                      <button
+                        id={`nav-trigger-${group.id}`}
+                        type="button"
+                        aria-expanded={open}
+                        aria-controls={panelId}
+                        onClick={() => onTriggerClick(group.id)}
+                        className={`relative inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors xl:px-4 ${FOCUS_RING} ${
+                          open || active ? "text-white" : "text-white/80 hover:text-white"
+                        } ${open ? "bg-white/10" : "hover:bg-white/5"}`}
+                      >
+                        {group.label}
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={`h-4 w-4 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+                        />
+                        {active && (
+                          <>
+                            <span className="sr-only"> (current section)</span>
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-x-3.5 bottom-1 h-0.5 rounded-full bg-primary"
+                            />
+                          </>
+                        )}
+                      </button>
+                    )}
 
-            <Dropdown
-              trigger={<DropdownTrigger label="Resources" />}
-              sections={resourceCategories}
-              variant="cards"
-              width="w-[980px] lg:w-[1100px]"
-              showViewAll={true}
-              showSidebar={true}
-            />
+                    <DesktopPanel group={group} open={open} panelId={panelId} pathname={pathname} />
+                  </li>
+                );
+              })}
+              {/* ERP header navigation (renders nothing when the ERP has none) */}
+              <CmsHeaderLinks />
+            </ul>
 
-            <Dropdown
-              trigger={<DropdownTrigger label="Technologies" />}
-              sections={technologiesCategories}
-              variant="links"
-              layout="simple-grid"
-              width="w-[760px] lg:w-[850px]"
-              showViewAll={true}
-              showSidebar={true}
-            />
-
-            <Dropdown
-              trigger={<DropdownTrigger label="Industries" />}
-              sections={industriesCategories}
-              variant="links"
-              layout="simple-grid"
-              width="w-[580px] lg:w-[650px]"
-              showViewAll={true}
-              showSidebar={false}
-            />
-
-            <Link
-              href="/about"
-              className="rounded-full px-4 py-2 font-semibold text-slate-700 transition-all duration-300 ease-out hover:bg-slate-100 hover:text-blue-600 hover:-translate-y-0.5 min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
-            >
-              About
-            </Link>
-
-            <Link
-              href="/contact"
-              className="rounded-full px-4 py-2 font-semibold text-slate-700 transition-all duration-300 ease-out hover:bg-slate-100 hover:text-blue-600 hover:-translate-y-0.5 min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
-            >
-              Contact
-            </Link>
-
-            {/* ERP header navigation (renders nothing when the ERP has none) */}
-            <CmsHeaderLinks />
-          </nav>
-
-          {/* Changed md:block to lg:block */}
-          <div className="hidden lg:block">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-blue-600 hover:shadow-lg hover:shadow-blue-600/25 min-h-[44px] min-w-[44px] focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
-            >
-              <span>Start a project</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-blue-200" />
-            </Link>
-          </div>
-
-          {/* Changed md:hidden to lg:hidden */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((value) => !value)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-950 transition-all duration-300 ease-out hover:bg-slate-100 hover:scale-110 lg:hidden focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-
-        {/* Changed md:hidden to lg:hidden */}
-        {mobileOpen && (
-          <div className="mt-3 rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-[0_20px_70px_rgba(15,23,42,0.14)] lg:hidden">
-            <div className="grid gap-2">
-              {mobileLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  prefetch={link.href === "/" ? false : undefined}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between rounded-2xl px-4 py-4 text-sm font-bold text-slate-700 transition-all duration-300 ease-out hover:bg-slate-50 hover:text-blue-600 hover:-translate-y-0.5 min-h-[48px] focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
-                >
-                  {link.label}
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 hover:translate-x-1 hover:text-blue-600" />
-                </Link>
-              ))}
-              <CmsMobileLinks onNavigate={() => setMobileOpen(false)} />
+            <div className="hidden items-center gap-4 lg:flex">
+              <a
+                href={NAV_PHONE.href}
+                className={`hidden items-center gap-2 rounded-full px-2 text-sm font-medium text-white/80 hover:text-white xl:inline-flex min-h-[44px] ${FOCUS_RING}`}
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                {NAV_PHONE.display}
+              </a>
+              <Link
+                href={NAV_CTA.href}
+                className={`group inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 text-sm font-semibold text-white xl:px-5 transition-colors hover:bg-blue-600 ${FOCUS_RING}`}
+              >
+                {NAV_CTA.label}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+              </Link>
             </div>
 
-            <Link
-              href="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="mt-4 flex items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-4 text-sm font-black text-white transition-all duration-300 ease-out hover:bg-blue-600 hover:shadow-lg hover:shadow-blue-600/25 hover:-translate-y-0.5 min-h-[48px] focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
+            {/* Mobile toggle */}
+            <button
+              id="mobile-menu-button"
+              type="button"
+              onClick={toggleMobile}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              className={`inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white lg:hidden ${FOCUS_RING}`}
             >
-              Start a project
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 hover:translate-x-1 hover:text-blue-200" />
-            </Link>
-          </div>
-        )}
+              {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            </button>
+          </nav>
+
+          <MobileMenu
+            open={mobileOpen}
+            pathname={pathname}
+            expanded={mobileSection}
+            setExpanded={setMobileSection}
+            onNavigate={() => setMobileOpen(false)}
+          />
+        </div>
+      </header>
+
+      {/* Mobile action bar: contact is always one tap away (the open menu has its own) */}
+      <div
+        hidden={mobileOpen}
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-white/10 bg-black/90 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden"
+      >
+        <a
+          href={NAV_PHONE.href}
+          className={`flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 text-sm font-semibold text-white ${FOCUS_RING}`}
+        >
+          <Phone className="h-4 w-4" aria-hidden="true" />
+          Call
+        </a>
+        <Link
+          href={NAV_CTA.href}
+          className={`flex min-h-[48px] items-center justify-center rounded-full bg-primary text-sm font-semibold text-white ${FOCUS_RING}`}
+        >
+          Get a quote
+        </Link>
       </div>
-    </header>
+    </>
+  );
+}
+
+function NavItemLink({
+  href,
+  label,
+  description,
+  pathname,
+  className = "",
+}: {
+  href: string;
+  label: string;
+  description?: string;
+  pathname: string;
+  className?: string;
+}) {
+  const current = pathname === href;
+  return (
+    <Link
+      href={href}
+      aria-current={current ? "page" : undefined}
+      className={`block rounded-lg px-3 py-2 text-sm transition-colors ${FOCUS_RING} ${
+        current ? "bg-white/10 text-white" : "text-white/80 hover:bg-white/5 hover:text-white"
+      } ${className}`}
+    >
+      <span className="font-medium">{label}</span>
+      {description && (
+        <span className="mt-0.5 block text-xs font-normal text-white/60">{description}</span>
+      )}
+    </Link>
+  );
+}
+
+function DesktopPanel({
+  group,
+  open,
+  panelId,
+  pathname,
+}: {
+  group: NavGroup;
+  open: boolean;
+  panelId: string;
+  pathname: string;
+}) {
+  const mega = group.size === "mega";
+  return (
+    <div
+      id={panelId}
+      inert={!open}
+      className={`absolute top-full z-50 pt-3 ${
+        mega ? "inset-x-0" : "left-1/2 -translate-x-1/2"
+      } ${PANEL_WIDTH[group.size]} transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none ${
+        open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
+      }`}
+    >
+      <div className="overflow-hidden rounded-2xl border border-white/10 bg-surface-1 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+        <div
+          className={
+            mega
+              ? "grid grid-cols-5 gap-2 p-5"
+              : group.size === "wide"
+                ? "p-4"
+                : "p-3"
+          }
+        >
+          {group.columns.map((column) => (
+            <div key={column.heading}>
+              <p className="px-3 pb-1 pt-1 text-xs font-semibold uppercase tracking-wider text-primary">
+                {column.heading}
+              </p>
+              {column.description && (
+                <p className="px-3 pb-2 text-xs text-white/60">{column.description}</p>
+              )}
+              <ul className={group.size === "wide" ? "grid grid-cols-2 gap-x-2" : ""}>
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <NavItemLink {...link} pathname={pathname} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Footer row: section landing page and, for services, pricing */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-white/[0.03] px-6 py-3">
+          <p className="text-xs text-white/65">{group.overview.description}</p>
+          <div className="flex items-center gap-4">
+            {mega && (
+              <Link
+                href="/costs"
+                className={`rounded text-sm font-medium text-white/80 hover:text-white ${FOCUS_RING}`}
+              >
+                Pricing guides
+              </Link>
+            )}
+            {group.overview.href !== group.columns[0]?.links[0]?.href && (
+              <Link
+                href={group.overview.href}
+                aria-current={pathname === group.overview.href ? "page" : undefined}
+                className={`inline-flex items-center gap-1 rounded text-sm font-semibold text-primary hover:text-white ${FOCUS_RING}`}
+              >
+                {group.overview.label}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MobileMenu({
+  open,
+  pathname,
+  expanded,
+  setExpanded,
+  onNavigate,
+}: {
+  open: boolean;
+  pathname: string;
+  expanded: string | null;
+  setExpanded: (id: string | null) => void;
+  onNavigate: () => void;
+}) {
+
+  return (
+    <div
+      id="mobile-menu"
+      inert={!open}
+      className={`mt-2 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-surface-1 shadow-[0_20px_70px_rgba(0,0,0,0.5)] lg:hidden ${
+        open ? "block" : "hidden"
+      }`}
+    >
+      <nav aria-label="Mobile" className="p-3">
+        <a
+          href={NAV_PHONE.href}
+          className={`mb-2 flex min-h-[48px] items-center justify-between rounded-xl bg-white/5 px-4 text-sm font-semibold text-white ${FOCUS_RING}`}
+        >
+          Call {NAV_PHONE.display}
+          <Phone className="h-4 w-4" aria-hidden="true" />
+        </a>
+
+        <ul className="divide-y divide-white/10">
+          {NAV_GROUPS.map((group) => {
+            const isOpen = expanded === group.id;
+            const sectionId = `mobile-section-${group.id}`;
+            return (
+              <li key={group.id}>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={sectionId}
+                  onClick={() => setExpanded(isOpen ? null : group.id)}
+                  className={`flex min-h-[52px] w-full items-center justify-between rounded-xl px-4 text-left text-base font-semibold ${
+                    isGroupActive(pathname, group) ? "text-primary" : "text-white"
+                  } ${FOCUS_RING}`}
+                >
+                  {group.label}
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`h-5 w-5 transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+                <div id={sectionId} hidden={!isOpen} className="pb-3">
+                  {group.columns.map((column) => (
+                    <div key={column.heading} className="mt-1">
+                      {group.columns.length > 1 && (
+                        <p className="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-primary">
+                          {column.heading}
+                        </p>
+                      )}
+                      <ul>
+                        {column.links.map((link) => (
+                          <li key={link.href}>
+                            <Link
+                              href={link.href}
+                              onClick={onNavigate}
+                              aria-current={pathname === link.href ? "page" : undefined}
+                              className={`flex min-h-[44px] items-center rounded-lg px-4 text-sm ${
+                                pathname === link.href ? "bg-white/10 text-white" : "text-white/80"
+                              } ${FOCUS_RING}`}
+                            >
+                              {link.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  {group.overview.href !== group.columns[0]?.links[0]?.href && (
+                    <Link
+                      href={group.overview.href}
+                      onClick={onNavigate}
+                      className={`mt-1 flex min-h-[44px] items-center gap-1 rounded-lg px-4 text-sm font-semibold text-primary ${FOCUS_RING}`}
+                    >
+                      {group.overview.label}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+          {/* ERP header navigation (renders nothing when the ERP has none) */}
+          <CmsMobileLinks onNavigate={onNavigate} />
+        </ul>
+
+        <Link
+          href={NAV_CTA.href}
+          onClick={onNavigate}
+          className={`mt-3 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-primary text-base font-semibold text-white ${FOCUS_RING}`}
+        >
+          {NAV_CTA.label}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </nav>
+    </div>
   );
 }

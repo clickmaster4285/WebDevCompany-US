@@ -145,8 +145,8 @@ export const serviceData: Record<string, ServicePageData> = {
  'web-development-services': {
    slug: 'web-development-services',
     title: 'Web Development Services', // <-- Visible Page Title
-    metaTitle: 'Web Development Services | Custom Websites Built to Convert', // <-- SEO Meta Title
-    metaDescription: 'Professional web development services for US businesses. We design, build, and scale fast, secure, SEO-ready websites that turn visitors into customers.',
+    metaTitle: 'Web Development Services for US Businesses', // <-- SEO Meta Title (kept in sync with app/(serv-tech-industry)/web-development-services)
+    metaDescription: 'Professional web development services for US businesses: custom websites, web apps, APIs, WordPress and redesigns, built to be fast, secure and scalable.',
     targetKeywords: [
       'web development services',
       'professional website development company',
@@ -854,8 +854,8 @@ export const serviceData: Record<string, ServicePageData> = {
   'ecommerce-development': {
     slug: 'ecommerce-development',
     title: 'eCommerce Development',
-    metaTitle: 'eCommerce Development Services | Custom Online Store Development',
-    metaDescription: 'Custom eCommerce development services that increase conversions and sales. We build fast, secure online stores for US retailers on any platform.',
+    metaTitle: 'Ecommerce Development Services for US Brands', // kept in sync with app/(serv-tech-industry)/ecommerce-development
+    metaDescription: 'Ecommerce development services for US brands: custom stores, Shopify, Shopify Plus, WooCommerce, Magento, headless, B2B, migrations and integrations.',
     targetKeywords: [
       'ecommerce development services',
       'ecommerce website development company',
@@ -1556,8 +1556,8 @@ export const serviceData: Record<string, ServicePageData> = {
   'web-design-services': {
     slug: 'web-design-services',
     title: 'Web Design Services (UI/UX)',
-    metaTitle: 'Web Design Services | UI/UX Design That Converts',
-    metaDescription: 'Professional web design services combining UI/UX best practices. We design websites for US businesses that are beautiful, usable, and built to convert.',
+    metaTitle: 'Web Design Services & UI/UX Design', // kept in sync with app/(serv-tech-industry)/web-design-services
+    metaDescription: 'Custom web design and UI/UX services for US businesses: responsive layouts, UX research, prototyping, redesigns, ecommerce and landing page design.',
     targetKeywords: [
       'web design services',
       'UI UX design company',
@@ -3321,8 +3321,8 @@ export const serviceData: Record<string, ServicePageData> = {
   'ai-web-development': {
     slug: 'ai-web-development',
     title: 'AI Web Development',
-    metaTitle: 'AI Web Development Services | AI-Powered Website Development',
-    metaDescription: 'AI web development services for US businesses. We integrate AI-powered features like personalization, search, and automation into your website.',
+    metaTitle: 'AI Development & Integration Services', // kept in sync with app/(serv-tech-industry)/ai-web-development
+    metaDescription: 'AI development and integration services for US businesses: LLM integration, AI chatbots, AI-powered web apps, workflow automation and AI features for SaaS.',
     targetKeywords: [
       'AI web development services',
       'AI powered website development',
@@ -4106,8 +4106,8 @@ export const serviceData: Record<string, ServicePageData> = {
   'website-speed-optimization': {
     slug: 'website-speed-optimization',
     title: 'Website Speed Optimization',
-    metaTitle: 'Website Speed Optimization Services | Improve Page Load Times',
-    metaDescription: 'Website speed optimization services for US businesses. We diagnose and fix slow load times to improve Core Web Vitals, SEO, and conversions.',
+    metaTitle: 'Website Performance Optimization Services', // kept in sync with app/(serv-tech-industry)/website-speed-optimization
+    metaDescription: 'Website performance optimization services for US businesses: speed optimization, Core Web Vitals fixes, technical tuning, monitoring and maintenance.',
     targetKeywords: [
       'website speed optimization services',
       'improve website load time',
