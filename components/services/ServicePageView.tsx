@@ -83,8 +83,6 @@ export function ServicePageView({
           linkedin: "https://linkedin.com",
           email: "hello@yourcompany.com",
         }}
-        /* @ts-ignore */
-        avatarImage={config.avatarImage}
       />
 
       <CredibilityBar items={service.hero.credibilityBar ?? []} />

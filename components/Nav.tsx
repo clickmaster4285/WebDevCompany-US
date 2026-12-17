@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createElement, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -335,48 +335,49 @@ export function Nav() {
   );
 }
 
-type PanelItem = {
-  key: string;
-  label: string;
-  /** Present when the left-hand item is itself a page. */
-  href?: string;
-  description: string;
-  /** The item's own description, without the group fallback. */
-  ownDescription?: string;
-  /** Present when the item is a column of links (Services). */
-  links?: NavLinkItem[];
-};
+// Footer strip copy: only claims the site already makes elsewhere.
+const PROMO_POINTS = [
+  "One point of contact, kickoff to launch",
+  "Clear milestones and no hidden costs",
+  "A team that works in your time zone",
+];
 
-/** Multi-column groups list their columns; single-column groups their links. */
-function panelItems(group: NavGroup): PanelItem[] {
-  if (group.columns.length > 1) {
-    return group.columns.map((c) => ({
-      key: c.heading,
-      label: c.heading,
-      description: c.description ?? group.overview.description ?? "",
-      links: c.links,
-    }));
-  }
-  return group.columns[0].links.map((l) => ({
-    key: l.href,
-    label: l.label,
-    href: l.href,
-    description: l.description ?? group.overview.description ?? "",
-    ownDescription: l.description,
-  }));
+function PanelLink({ link, pathname, compact = false }: { link: NavLinkItem; pathname: string; compact?: boolean }) {
+  const here = isPathActive(pathname, link.href);
+  return (
+    <li>
+      <Link
+        href={link.href}
+        aria-current={pathname === link.href ? "page" : undefined}
+        className={`group/item flex gap-[12px] rounded-[10px] transition-colors ${compact ? "items-center px-[10px] py-[7px]" : "items-start p-[10px]"} ${FOCUS_RING} ${
+          here ? "bg-primary/10" : "hover:bg-ink/5"
+        }`}
+      >
+        <span className={`flex shrink-0 items-center justify-center rounded-[8px] ${compact ? "h-[28px] w-[28px]" : "h-[32px] w-[32px]"} border border-ink/10 bg-surface-1 text-ink-soft transition-colors group-hover/item:border-primary group-hover/item:bg-primary group-hover/item:text-white`}>
+          {createElement(navIcon(link.href), { className: compact ? "h-[14px] w-[14px]" : "h-[16px] w-[16px]", "aria-hidden": true, strokeWidth: 1.8 })}
+        </span>
+        <span className="min-w-0">
+          <span
+            className={`block font-semibold leading-snug transition-colors ${compact ? "text-[13.5px]" : "text-[14px]"} group-hover/item:text-primary ${
+              here ? "text-primary" : "text-ink"
+            }`}
+          >
+            {link.label}
+          </span>
+          {!compact && link.description && (
+            <span className="mt-[2px] block text-[12.5px] leading-snug text-ink-mute">{link.description}</span>
+          )}
+        </span>
+      </Link>
+    </li>
+  );
 }
 
-// Promo card copy: only claims the site already makes elsewhere.
-const PROMO = {
-  heading: "Custom web development that wins US customers.",
-  body: "One in-house team designs, builds and supports your website, web app or online store.",
-  points: [
-    "One point of contact, kickoff to launch",
-    "Clear milestones and no hidden costs",
-    "A team that works in your time zone",
-  ],
-};
-
+/**
+ * Desktop dropdown: a header (menu name, description, overview link), an
+ * icon grid of the group's pages, and a CTA strip. Groups with several
+ * columns (Services) show one titled column per category.
+ */
 function DesktopPanel({
   group,
   open,
@@ -388,17 +389,13 @@ function DesktopPanel({
   panelId: string;
   pathname: string;
 }) {
-  const items = panelItems(group);
-  // Groups whose items have no sub-pages use a simple icon grid; Services
-  // (several categories) uses a category list beside the active category's pages.
-  const flat = group.columns.length === 1;
+  const multi = group.columns.length > 1;
+  const links = group.columns[0].links;
+  const big = multi || links.length > 6;
+  const width = multi ? "max-w-[1240px]" : links.length > 6 ? "max-w-[1060px]" : "max-w-[780px]";
   const overviewText = group.overview.label.toLowerCase().startsWith("all")
     ? `View ${group.overview.label.toLowerCase()}`
     : `View ${group.overview.label}`;
-  const current = items.findIndex((it) =>
-    it.href ? isPathActive(pathname, it.href) : it.links?.some((l) => isPathActive(pathname, l.href)),
-  );
-  const [active, setActive] = useState(current >= 0 ? current : 0);
 
   return (
     <div
@@ -408,7 +405,7 @@ function DesktopPanel({
         open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
       }`}
     >
-      <div className={`relative mx-auto overflow-hidden rounded-[14px] ${flat ? (items.length > 6 ? "max-w-[1060px]" : "max-w-[780px]") : "max-w-[1120px]"} border border-ink/10 bg-surface-1 shadow-[0_30px_70px_-30px_rgba(31,26,22,0.4)]`}>
+      <div className={`relative mx-auto overflow-hidden rounded-[14px] border border-ink/10 bg-surface-1 shadow-[0_30px_70px_-30px_rgba(31,26,22,0.4)] ${width}`}>
         {/* brand bar */}
         <div aria-hidden="true" className="h-[3px] bg-gradient-to-r from-primary via-[#D06A40] to-[#E9B48F]" />
 
@@ -429,196 +426,86 @@ function DesktopPanel({
           </Link>
         </div>
 
-        {flat ? (
-          <div className="p-[14px]">
-            <ul className={`grid content-start gap-[4px] ${items.length > 6 ? "grid-cols-4" : "grid-cols-2"}`}>
-              {items.map((it) => {
-                const Icon = navIcon(it.href ?? it.key);
-                const here = it.href ? isPathActive(pathname, it.href) : false;
-                return (
-                  <li key={it.key}>
-                    <Link
-                      href={it.href ?? group.overview.href}
-                      aria-current={pathname === it.href ? "page" : undefined}
-                      className={`group/item flex items-start gap-[12px] rounded-[10px] p-[10px] transition-colors ${FOCUS_RING} ${
-                        here ? "bg-primary/10" : "hover:bg-ink/5"
-                      }`}
-                    >
-                      <span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-[8px] border border-primary/15 bg-primary/10 text-primary transition-colors group-hover/item:bg-primary group-hover/item:text-white">
-                        <Icon className="h-[16px] w-[16px]" aria-hidden="true" strokeWidth={1.8} />
-                      </span>
-                      <span className="min-w-0">
-                        <span className={`block text-[14px] font-semibold leading-snug transition-colors group-hover/item:text-primary ${here ? "text-primary" : "text-ink"}`}>
-                          {it.label}
-                        </span>
-                        {it.ownDescription && (
-                          <span className="mt-[2px] block text-[12.5px] leading-snug text-ink-mute">{it.ownDescription}</span>
-                        )}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ) : (
-        <div className="grid grid-cols-[270px_minmax(0,1fr)_280px] gap-[14px] p-[14px]">
-          {/* Left: category rail */}
-          <div className="flex flex-col border-r border-ink/10 pr-[14px]">
-            <p className="px-[10px] pb-[8px] pt-[4px] text-[10.5px] font-semibold uppercase tracking-[0.18em] text-ink-mute">
-              Categories
-            </p>
-            <ul className="flex flex-col gap-[2px]">
-              {items.map((it, i) => {
-                const isActive = i === active;
-                const Icon = navIcon(it.key);
-                return (
-                  <li key={it.key}>
-                    <button
-                      type="button"
-                      aria-expanded={isActive}
-                      aria-controls={`${panelId}-preview-${i}`}
-                      onPointerEnter={() => setActive(i)}
-                      onFocus={() => setActive(i)}
-                      onClick={() => setActive(i)}
-                      className={`relative flex w-full items-center gap-[12px] rounded-[10px] border px-[10px] py-[9px] text-left transition-colors ${FOCUS_RING} ${
-                        isActive
-                          ? "border-ink/10 bg-white shadow-[0_6px_18px_-10px_rgba(31,26,22,0.35)]"
-                          : "border-transparent hover:bg-ink/[0.03]"
-                      }`}
-                    >
-                      {isActive && (
-                        <span aria-hidden="true" className="absolute inset-y-[10px] left-0 w-[3px] rounded-r-full bg-primary" />
-                      )}
-                      <span
-                        className={`flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[8px] transition-colors ${
-                          isActive ? "bg-primary text-white" : "bg-ink/[0.05] text-ink-soft"
-                        }`}
-                      >
-                        <Icon className="h-[15px] w-[15px]" aria-hidden="true" strokeWidth={1.8} />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className={`block text-[14px] leading-tight ${isActive ? "font-semibold text-ink" : "font-medium text-ink-soft"}`}>
-                          {it.label}
-                        </span>
-                        <span className="mt-[2px] block truncate text-[12px] leading-tight text-ink-mute">{it.description}</span>
-                      </span>
-                      <ArrowRight
-                        aria-hidden="true"
-                        className={`h-[14px] w-[14px] shrink-0 text-primary transition-[opacity,transform] ${
-                          isActive ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0"
-                        }`}
-                      />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            <Link
-              href="/costs"
-              className={`mt-auto inline-flex items-center gap-[6px] rounded px-[10px] pt-[14px] text-[13px] font-medium text-ink-mute transition-colors hover:text-primary ${FOCUS_RING}`}
+        {/* body */}
+        <div className="p-[14px]">
+          {multi ? (
+            <div
+              className="grid divide-x divide-ink/10 py-[6px]"
+              style={{ gridTemplateColumns: `repeat(${group.columns.length}, minmax(0, 1fr))` }}
             >
-              See pricing guides
-              <ArrowRight className="h-[13px] w-[13px]" aria-hidden="true" />
-            </Link>
-          </div>
-
-          {/* Middle: the active category's pages. Every category stays in the
-              HTML (hidden) so all links remain crawlable without JS. */}
-          <div className="min-w-0">
-            {items.map((it, i) => (
-              <ul
-                key={it.key}
-                id={`${panelId}-preview-${i}`}
-                hidden={i !== active}
-                className="grid grid-cols-2 content-start gap-[4px]"
-              >
-                {it.links?.map((l) => {
-                  const Icon = navIcon(l.href);
-                  const here = pathname === l.href;
-                  return (
-                    <li key={l.href}>
-                      <Link
-                        href={l.href}
-                        aria-current={here ? "page" : undefined}
-                        className={`group/item flex items-start gap-[12px] rounded-[10px] p-[10px] transition-colors ${FOCUS_RING} ${
-                          here ? "bg-primary/10" : "hover:bg-ink/5"
-                        }`}
-                      >
-                        <span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-[8px] border border-primary/15 bg-primary/10 text-primary transition-colors group-hover/item:bg-primary group-hover/item:text-white">
-                          <Icon className="h-[16px] w-[16px]" aria-hidden="true" strokeWidth={1.8} />
-                        </span>
-                        <span className="min-w-0">
-                          <span className={`block text-[14px] font-semibold leading-snug transition-colors group-hover/item:text-primary ${here ? "text-primary" : "text-ink"}`}>
-                            {l.label}
-                          </span>
-                          {l.description && (
-                            <span className="mt-[2px] block text-[12.5px] leading-snug text-ink-mute">{l.description}</span>
-                          )}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            ))}
-          </div>
-
-          {/* Right: promo card */}
-          <PromoCard />
-        </div>
-        )}
-
-        {flat && (
-          <div className="flex items-center justify-between gap-6 border-t border-ink/10 bg-surface-2/60 px-[24px] py-[12px]">
-            <ul className="flex flex-wrap items-center gap-x-[18px] gap-y-[4px]">
-              {(items.length > 6 ? PROMO.points : PROMO.points.slice(0, 2)).map((pt) => (
-                <li key={pt} className="flex items-center gap-[6px] text-[12.5px] text-ink-soft">
-                  <Check className="h-[13px] w-[13px] text-primary" aria-hidden="true" strokeWidth={2.5} />
-                  {pt}
-                </li>
+              {group.columns.map((col) => (
+                <div key={col.heading} className="min-w-0 px-[18px] first:pl-[10px] last:pr-[10px]">
+                  <div className="flex items-start gap-[10px] pb-[12px]">
+                    <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[8px] bg-night text-white">
+                      {createElement(navIcon(col.heading), { className: "h-[15px] w-[15px]", "aria-hidden": true, strokeWidth: 1.8 })}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[14px] font-semibold leading-tight text-ink">{col.heading}</p>
+                      {col.description && (
+                        <p className="mt-[3px] text-[12px] leading-snug text-ink-mute">{col.description}</p>
+                      )}
+                    </div>
+                  </div>
+                  <ul className="flex flex-col border-t border-ink/[0.07] pt-[8px]">
+                    {col.links.map((l) => {
+                      const here = isPathActive(pathname, l.href);
+                      return (
+                        <li key={l.href}>
+                          <Link
+                            href={l.href}
+                            aria-current={pathname === l.href ? "page" : undefined}
+                            className={`group/link flex items-center justify-between gap-[8px] rounded-[6px] py-[6px] text-[13.5px] leading-snug transition-colors ${FOCUS_RING} ${
+                              here ? "font-medium text-primary" : "text-ink-soft hover:text-primary"
+                            }`}
+                          >
+                            <span className="min-w-0">{l.label}</span>
+                            <ArrowRight
+                              aria-hidden="true"
+                              className="h-[13px] w-[13px] shrink-0 -translate-x-1 opacity-0 transition-[opacity,transform] group-hover/link:translate-x-0 group-hover/link:opacity-100"
+                            />
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ul className={`grid content-start gap-[4px] ${links.length > 6 ? "grid-cols-4" : "grid-cols-2"}`}>
+              {links.map((l) => (
+                <PanelLink key={l.href} link={l} pathname={pathname} />
               ))}
             </ul>
+          )}
+        </div>
+
+        {/* CTA strip */}
+        <div className="flex items-center justify-between gap-6 border-t border-ink/10 bg-surface-2/60 px-[24px] py-[12px]">
+          <ul className="flex flex-wrap items-center gap-x-[18px] gap-y-[4px]">
+            {(big ? PROMO_POINTS : PROMO_POINTS.slice(0, 2)).map((pt) => (
+              <li key={pt} className="flex items-center gap-[6px] text-[12.5px] text-ink-soft">
+                <Check className="h-[13px] w-[13px] text-primary" aria-hidden="true" strokeWidth={2.5} />
+                {pt}
+              </li>
+            ))}
+          </ul>
+          <div className="flex shrink-0 items-center gap-[18px]">
+            {group.id === "services" && (
+              <Link href="/costs" className={`rounded text-[13px] font-medium text-ink-mute transition-colors hover:text-primary ${FOCUS_RING}`}>
+                See pricing guides
+              </Link>
+            )}
             <Link
               href={NAV_CTA.href}
-              className={`group/cta inline-flex shrink-0 items-center gap-[6px] rounded-[8px] bg-primary px-[16px] py-[8px] text-[13.5px] font-semibold text-white transition-colors hover:bg-primary-hover ${FOCUS_RING}`}
+              className={`group/cta inline-flex items-center gap-[6px] rounded-[8px] bg-primary px-[16px] py-[8px] text-[13.5px] font-semibold text-white transition-colors hover:bg-primary-hover ${FOCUS_RING}`}
             >
               Discuss your project
               <ArrowUpRight className="h-[14px] w-[14px] transition-transform group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>
-        )}
+        </div>
       </div>
-    </div>
-  );
-}
-
-function PromoCard() {
-  return (
-    <div className="on-dark relative flex flex-col overflow-hidden rounded-[12px] bg-night p-[20px]">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#B4471F]/30 blur-3xl" />
-      <p className="relative inline-flex w-fit items-center gap-[6px] rounded-full border border-ink/15 bg-ink/5 px-[10px] py-[3px] text-[10px] font-semibold uppercase tracking-[0.18em] text-ink">
-        ClickMasters
-      </p>
-      <p className="relative mt-[14px] font-display text-[19px] leading-snug text-ink">{PROMO.heading}</p>
-      <p className="relative mt-[8px] text-[13.5px] leading-relaxed text-ink-soft">{PROMO.body}</p>
-      <ul className="relative mb-[18px] mt-[14px] space-y-[8px]">
-        {PROMO.points.map((pt) => (
-          <li key={pt} className="flex items-start gap-[8px] text-[13.5px] leading-snug text-ink">
-            <span className="mt-[1px] flex h-[16px] w-[16px] shrink-0 items-center justify-center rounded-full bg-[#B4471F]">
-              <Check className="h-[11px] w-[11px] text-white" aria-hidden="true" strokeWidth={3} />
-            </span>
-            {pt}
-          </li>
-        ))}
-      </ul>
-      <Link
-        href={NAV_CTA.href}
-        className="relative mt-auto inline-flex min-h-[38px] items-center justify-center gap-[6px] rounded-[8px] bg-white px-[18px] text-[14px] font-semibold text-[#B4471F] transition-colors hover:bg-[#F7F2EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-night"
-      >
-        Discuss your project
-        <ArrowUpRight className="h-[15px] w-[15px]" aria-hidden="true" />
-      </Link>
     </div>
   );
 }
