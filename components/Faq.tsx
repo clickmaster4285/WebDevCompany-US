@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
-import { ChevronDown, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { Minus, Plus } from "lucide-react";
 
 type HomeFaq = {
   question: string;
@@ -61,30 +61,6 @@ const faqs: HomeFaq[] = [
   },
 ];
 
-const BLUEPRINT_GRID: React.CSSProperties = {
-  backgroundImage: `
-    linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px),
-    linear-gradient(to right, rgba(94,168,255,0.10) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(94,168,255,0.10) 1px, transparent 1px)
-  `,
-  backgroundSize: "16px 16px, 16px 16px, 96px 96px, 96px 96px",
-  maskImage: "radial-gradient(ellipse 90% 70% at 50% 20%, black 30%, transparent 100%)",
-  WebkitMaskImage: "radial-gradient(ellipse 90% 70% at 50% 20%, black 30%, transparent 100%)",
-};
-
-
-function CornerMarks() {
-  return (
-    <>
-      <span className="pointer-events-none absolute left-0 top-0 h-2.5 w-2.5 border-l border-t border-primary/30" />
-      <span className="pointer-events-none absolute right-0 top-0 h-2.5 w-2.5 border-r border-t border-primary/30" />
-      <span className="pointer-events-none absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-primary/30" />
-      <span className="pointer-events-none absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-primary/30" />
-    </>
-  );
-}
-
 function FAQItem({
   faq,
   index,
@@ -96,58 +72,33 @@ function FAQItem({
   isOpen: boolean;
   onToggle: () => void;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-40px" });
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-      transition={{ duration: 0.5, delay: index * 0.06 }}
-      className="group relative border-b border-white/10 last:border-none"
+    <div
+      data-reveal
+      style={{ "--reveal-i": index % 3 } as React.CSSProperties}
+      className="group border-b border-ink/10 last:border-none"
     >
-      {/* active accent bar */}
-      <span
-        className={`absolute -left-4 top-0 h-full w-[2px] bg-primary transition-opacity duration-300 sm:-left-6 ${
-          isOpen ? "opacity-100" : "opacity-0"
-        }`}
-      />
-
       <button
+        type="button"
         onClick={onToggle}
-        className="relative flex w-full items-center justify-between gap-4 py-5 text-left transition-all duration-300 hover:pl-2 sm:py-6"
+        className="flex w-full items-start justify-between gap-4 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         aria-expanded={isOpen}
       >
-        <div className="flex items-start gap-4">
-          <span
-            className={`mt-0.5 font-mono text-xs transition-colors duration-300 ${
-              isOpen ? "text-primary" : "text-white/70 group-hover:text-primary"
-            }`}
-          >
+        <span className="flex items-start gap-4">
+          <span className="mt-0.5 text-xs font-semibold text-primary">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <span
-            className="text-sm font-medium text-white/90 transition-colors duration-300 group-hover:text-white sm:text-base"
-          >
-            {faq.question}
-          </span>
-        </div>
-        <motion.div
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
-          className={`shrink-0 border p-1.5 transition-colors duration-300 ${
-            isOpen
-              ? "border-primary/40 bg-primary/10"
-              : "border-white/10 bg-white/5 group-hover:border-primary/30 group-hover:bg-primary/10"
+          <span className="text-sm font-semibold text-ink sm:text-base">{faq.question}</span>
+        </span>
+        <span
+          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded transition-colors ${
+            isOpen ? "bg-primary/10 text-primary" : "text-primary group-hover:bg-primary/5"
           }`}
+          aria-hidden="true"
         >
-          <ChevronDown
-            className={`h-4 w-4 transition-colors duration-300 ${
-              isOpen ? "text-primary" : "text-white/70 group-hover:text-primary"
-            }`}
-          />
-        </motion.div>
+          {isOpen ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+        </span>
       </button>
 
       <div
@@ -157,15 +108,15 @@ function FAQItem({
         inert={!isOpen}
       >
         <div className={isOpen ? "overflow-hidden" : "overflow-hidden"}>
-          <div className="pb-5 pl-10 pr-4 sm:pb-6 sm:pl-12">
-            <p className="text-sm leading-relaxed text-white/80 sm:text-base">
+          <div className="pb-6 pl-9 pr-8">
+            <p className="text-sm leading-relaxed text-ink-soft">
               {faq.answer}
             </p>
             {faq.links && (
-              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+              <ul className="mt-3 space-y-1.5 text-sm">
                 {faq.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-primary underline-offset-2 hover:underline">
+                    <Link href={link.href} className="font-medium text-primary underline-offset-2 hover:underline">
                       {link.label}
                     </Link>
                   </li>
@@ -175,13 +126,11 @@ function FAQItem({
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 export function FAQSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-50px" });
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
 
@@ -199,85 +148,53 @@ export function FAQSection() {
   };
 
   return (
-    <section ref={sectionRef} id="faq" className="relative overflow-hidden py-16 md:py-24 bg-black">
+    <section id="faq" className="relative py-20 md:py-28 bg-background">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema) }}
       />
 
-      <div className="pointer-events-none absolute inset-0" style={BLUEPRINT_GRID} aria-hidden="true" />
-
-      <div className="layout-container relative px-4 sm:px-6 md:px-10">
-        <div className="mx-auto max-w-4xl">
-          {/* Left — content */}
-          <div>
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 0.5 }}
-              className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-primary/70"
-            >
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
-              <span>FAQ</span>
-            </motion.div>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl"
-            >
-              Common <span className="text-primary">Questions</span>
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 0.5, delay: 0.14 }}
-              className="mb-10 max-w-lg text-sm text-white/75 sm:text-base"
-            >
+      <div className="layout-container px-4 sm:px-6 md:px-10">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+          {/* Left: heading, contact line, image */}
+          <div data-reveal>
+            <p className="mb-4 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-primary">FAQ</p>
+            <h2 className="text-[clamp(2.2rem,1.4rem+3vw,3.4rem)] leading-[1.05] text-ink">
+              Common <em>Questions</em>
+            </h2>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">
               Everything you need to know about working with ClickMasters.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="relative border border-white/10 bg-white/[0.02] pl-4 pr-4 sm:pl-6 sm:pr-6"
-            >
-              <CornerMarks />
-              <div>
-                {faqs.map((faq, index) => (
-                  <FAQItem
-                    key={index}
-                    faq={faq}
-                    index={index}
-                    isOpen={openIndex === index}
-                    onToggle={() => setOpenIndex(openIndex === index ? null : index)}
-                  />
-                ))}
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-8"
-            >
-              <p className="text-sm text-white/65">
-                Still have questions?{" "}
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1 text-primary transition-colors hover:text-primary/80"
-                >
-                  Get in touch
-                  <Sparkles className="h-3.5 w-3.5" />
-                </Link>
-              </p>
-            </motion.div>
+            </p>
+            <p className="mt-6 text-sm text-ink-soft">
+              Still have questions?{" "}
+              <Link href="/contact" className="font-semibold text-primary underline-offset-4 hover:underline">
+                Get in touch
+              </Link>
+            </p>
+            <div data-reveal="image" className="relative mt-8 hidden aspect-[16/10] overflow-hidden rounded-lg sm:block">
+              <Image
+                src="/images/clients/glass-shard.png"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                quality={90}
+                className="object-cover"
+              />
+            </div>
           </div>
 
+          {/* Right: accordion */}
+          <div>
+            {faqs.map((faq, index) => (
+              <FAQItem
+                key={index}
+                faq={faq}
+                index={index}
+                isOpen={openIndex === index}
+                onToggle={() => setOpenIndex(openIndex === index ? null : index)}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -151,7 +151,7 @@ export function Breadcrumb({
               <span className="text-ink-mute/50 text-sm px-1 select-none">···</span>
             ) : item.isLast ? (
               <span
-                className="flex items-center gap-1.5 text-ink-soft text-sm font-medium truncate max-w-[200px]"
+                className="flex items-center gap-1.5 text-ink-soft text-sm font-medium truncate max-w-[12.5rem]"
                 aria-current="page"
               >
                 {item.label}

@@ -168,7 +168,7 @@ export function IndustrySidebar({ sections, pricing }: IndustrySidebarProps) {
           {[
             { icon: CheckCircle, text: "Industry-specific expertise", color: "text-emerald-400" },
             { icon: Shield, text: "Compliance & security aware", color: "text-violet" },
-            { icon: Clock, text: "On-time delivery", color: "text-blue-400" },
+            { icon: Clock, text: "On-time delivery", color: "text-primary" },
           ].map((badge, i) => (
             <div key={i} className="flex items-center gap-3 group">
               <div

@@ -14,7 +14,7 @@ export function BlogsSearch({
           onChange={(event) => onChange(event.target.value)}
           placeholder="Search blogs..."
           aria-label="Search blogs"
-          className="w-full rounded-full border text-black border-slate-200 px-5 py-3 text-sm outline-none"
+          className="w-full rounded-full border text-ink border-border px-5 py-3 text-sm outline-none"
         />
       </div>
     </section>

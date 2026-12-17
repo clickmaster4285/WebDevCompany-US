@@ -22,7 +22,7 @@ export default function IndustryPageTemplate({ data }: Props) {
   const [service, sector = ""] = data.title.split(" for ");
   const shortTitle = sector ? `${service} for ${sector.split(" & ")[0]}` : data.title;
   return (
-    <div className="bg-white text-gray-900">
+    <div className="bg-white text-ink">
       {/* 1. Hero Section */}
       <HeroSection {...data.hero} />
       

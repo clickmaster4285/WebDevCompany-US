@@ -143,7 +143,7 @@ export default function TestimonialsPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-20 pb-16 md:pt-28 md:pb-20">
         {/* Background Effects */}
-        <div className="absolute inset-0 bg-linear-to-br from-violet/5 via-transparent to-purple-500/5" />
+        <div className="absolute inset-0 bg-linear-to-br from-violet/5 via-transparent to-primary/5" />
         <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-gradient-to-bl from-violet/5 to-transparent rounded-full blur-3xl" />
         <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-gradient-to-tr from-violet/5 to-transparent rounded-full blur-3xl" />
 
@@ -183,7 +183,7 @@ export default function TestimonialsPage() {
           {/* Desktop Carousel */}
           <div className="hidden md:flex relative items-center">
             {/* Avatar */}
-            <div className="w-[400px] h-[400px] rounded-3xl overflow-hidden bg-surface-2 shrink-0">
+            <div className="w-[25rem] h-[25rem] rounded-3xl overflow-hidden bg-surface-2 shrink-0">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentTestimonial.imageUrl}
@@ -430,15 +430,15 @@ export default function TestimonialsPage() {
                 key={testimonial.name}
                 className="group relative aspect-video bg-surface-2 rounded-2xl overflow-hidden cursor-pointer"
               >
-                <div className="absolute inset-0 bg-linear-to-br from-violet/30 to-purple-500/30 group-hover:from-violet/20 group-hover:to-purple-500/20 transition-all duration-300" />
+                <div className="absolute inset-0 bg-linear-to-br from-violet/30 to-primary/30 group-hover:from-violet/20 group-hover:to-primary/20 transition-all duration-300" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-white/30 transition-all duration-300 group-hover:scale-110">
-                    <Play className="w-8 h-8 text-white ml-1" />
+                  <div className="w-16 h-16 bg-surface-2 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:bg-ink/10 transition-all duration-300 group-hover:scale-110">
+                    <Play className="w-8 h-8 text-ink ml-1" />
                   </div>
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
-                  <p className="text-white font-medium">{testimonial.name}</p>
-                  <p className="text-white/80 text-sm">{testimonial.company}</p>
+                <div className="on-dark absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+                  <p className="text-ink font-medium">{testimonial.name}</p>
+                  <p className="text-ink-soft text-sm">{testimonial.company}</p>
                 </div>
               </div>
             ))}
@@ -700,16 +700,16 @@ export default function TestimonialsPage() {
 
       {/* CTA Section */}
      {/* CTA Section */}
-<section className="relative overflow-hidden py-16 sm:py-20 bg-[#070B18] text-white">
+<section className="relative overflow-hidden py-16 sm:py-20 bg-night on-dark text-ink">
   {/* Background Effects */}
-  <div className="absolute inset-0 bg-gradient-to-br from-violet/20 via-transparent to-fuchsia-500/10" />
+  <div className="absolute inset-0 bg-gradient-to-br from-violet/20 via-transparent to-primary/10" />
   <div className="absolute -top-32 -left-32 h-80 w-80 rounded-full bg-violet/20 blur-[110px]" />
-  <div className="absolute -bottom-32 -right-32 h-80 w-80 rounded-full bg-fuchsia-500/10 blur-[110px]" />
+  <div className="absolute -bottom-32 -right-32 h-80 w-80 rounded-full bg-primary/10 blur-[110px]" />
 
   <div className="relative z-10 layout-container px-4 sm:px-6 md:px-18">
-    <div className="rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-xl px-6 py-12 sm:px-10 md:px-16 md:py-16 text-center shadow-[0_24px_90px_rgba(124,58,237,0.22)]">
-      <div className="inline-flex items-center gap-2 bg-white/10 text-white px-4 py-2 rounded-full text-sm font-medium mb-6 border border-white/10">
-        <MessageSquare className="w-4 h-4 text-violet-300" />
+    <div className="rounded-3xl border border-ink/10 bg-surface-1 backdrop-blur-xl px-6 py-12 sm:px-10 md:px-16 md:py-16 text-center shadow-[0_24px_90px_rgba(124,58,237,0.22)]">
+      <div className="inline-flex items-center gap-2 bg-surface-1 text-ink px-4 py-2 rounded-full text-sm font-medium mb-6 border border-ink/10">
+        <MessageSquare className="w-4 h-4 text-primary" />
         <span>Share Your Experience</span>
       </div>
 
@@ -717,7 +717,7 @@ export default function TestimonialsPage() {
         Ready to Join Our Success Stories?
       </h2>
 
-      <p className="text-base sm:text-lg text-white/70 mb-8 max-w-2xl mx-auto leading-relaxed">
+      <p className="text-base sm:text-lg text-ink-soft mb-8 max-w-2xl mx-auto leading-relaxed">
         Have you had a great experience with us? We&apos;d love to hear your
         story and feature it here.
       </p>
@@ -733,7 +733,7 @@ export default function TestimonialsPage() {
 
         <Link
           href="/contact"
-          className="inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3 border border-white/20 text-white font-semibold rounded-full hover:bg-white/10 transition-all duration-200 hover:-translate-y-0.5"
+          className="inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3 border border-ink/20 text-ink font-semibold rounded-full hover:bg-ink/5 transition-all duration-200 hover:-translate-y-0.5"
         >
           <ExternalLink className="w-5 h-5" />
           Contact Us

@@ -1,53 +1,48 @@
-"use client";
-
 import Link from "next/link";
-import Image from "next/image";
-import { useEffect, useRef } from "react";
-import { withGsapNear } from "@/lib/gsap";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Code2,
+  Layers,
+  PenTool,
+  ShoppingBag,
+  Zap,
+} from "lucide-react";
 
-// Import images
-import devImg from "@/public/assets/service-dev.jpg";
-import designImg from "@/public/assets/service-design.jpg";
-import saasImg from "@/public/assets/work-saas.jpg";
-import ecomImg from "@/public/assets/work-ecom-sm.jpg";
-import corpImg from "@/public/assets/work-corp.jpg";
-
-// Featured services — image + real content from your services data file
+// Featured services: icon + real content from the services data file
 const FEATURED_SERVICES = [
   {
     n: "01",
     title: "Web Development Services",
     slug: "web-development-services",
-    img: devImg,
+    icon: Code2,
     desc: "Professional web development services for US businesses. We design, build, and scale fast, secure, SEO-ready websites that turn visitors into customers.",
   },
   {
     n: "02",
     title: "Web Design Services (UI/UX)",
     slug: "web-design-services",
-    img: designImg,
+    icon: PenTool,
     desc: "Professional web design services combining UI/UX best practices. We design websites for US businesses that are beautiful, usable, and built to convert.",
   },
   {
     n: "03",
     title: "SaaS Development",
     slug: "saas-development",
-    img: saasImg,
+    icon: Layers,
     desc: "Full-cycle SaaS development services covering MVP to scale. We build secure, multi-tenant SaaS platforms for US startups and growth-stage companies.",
   },
   {
     n: "04",
     title: "eCommerce Development",
     slug: "ecommerce-development",
-    img: ecomImg,
+    icon: ShoppingBag,
     desc: "Custom eCommerce development services that increase conversions and sales. We build fast, secure online stores for US retailers on any platform.",
   },
   {
     n: "05",
     title: "Website Speed Optimization",
     slug: "website-speed-optimization",
-    img: corpImg,
+    icon: Zap,
     desc: "We make your site load faster, which helps both your visitors and your search rankings. Core Web Vitals, edge caching and rendering pipelines tuned to perfection.",
   },
 ];
@@ -59,168 +54,91 @@ const MORE_SERVICES = [
   { label: "CMS Development", href: "/cms-development" },
 ];
 
-// Blueprint grid backdrop — fine 16px grid + coarse 96px grid, tinted with the theme's primary color
-const BLUEPRINT_GRID: React.CSSProperties = {
-  backgroundImage: `
-    linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px),
-    linear-gradient(to right, rgba(94,168,255,0.10) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(94,168,255,0.10) 1px, transparent 1px)
-  `,
-  backgroundSize: "16px 16px, 16px 16px, 96px 96px, 96px 96px",
-  maskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%)",
-  WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%)",
-};
 
+// Featured services as an editorial card grid: three cards on the first row
+// (warm tint), two wider cards on the second (white), as in the design.
 export function ServicesSection() {
-  const root = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-
-  // Horizontal scroll for featured services
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    return withGsapNear(el, ({ gsap }) => {
-    const ctx = gsap.context(() => {
-      const isDesktop = window.matchMedia("(min-width: 900px)").matches;
-      if (!isDesktop || !track.current || !root.current) return;
-
-      const t = track.current;
-      
-      // The wrapper has padding, but the track itself is just the content.
-      // So scrollWidth - window.innerWidth will stop the track perfectly 
-      // at the right edge of the screen, leaving the last card fully in view.
-      const getDistance = () => Math.max(0, t.scrollWidth - window.innerWidth);
-
-      gsap.to(t, {
-        x: () => -getDistance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: root.current,
-          start: "top top",
-          end: () => `+=${getDistance()}`,
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-    }, root);
-    return () => ctx.revert();
-    });
-  }, []);
-
   return (
-    <section ref={root} id="services" className="relative overflow-hidden py-10 md:py-20">
-      {/* Blueprint grid backdrop */}
-      <div className="pointer-events-none absolute inset-0" style={BLUEPRINT_GRID} aria-hidden="true" />
-
-      <div className="layout-container relative px-4 sm:px-6 md:px-10">
-        {/* Header */}
-        <div className="mb-12">
-          <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-primary/70">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
-            <span>Services</span>
+    <section id="services" className="relative bg-surface-1 py-20 md:py-28">
+      <div className="layout-container px-4 sm:px-6 md:px-10">
+        {/* Header: title left, intro right */}
+        <div data-reveal className="mb-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <div>
+            <p className="mb-4 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-primary">
+              Services
+            </p>
+            <h2 className="text-[clamp(2.2rem,1.4rem+3vw,3.6rem)] leading-[1.05] text-ink">
+              Our <em>web development</em> services
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
-            Our web development services
-          </h2>
-          <p className="text-base md:text-lg text-white/75 max-w-3xl">
+          <p className="max-w-sm text-sm leading-relaxed text-ink-soft lg:justify-self-end">
             Custom websites, web applications, online stores and AI-powered tools, designed and built by one in-house team.
           </p>
         </div>
 
-        {/* Featured Services - Horizontal Scroll */}
-        <div className="mb-12">
-          <div className="mb-6 flex items-center gap-3">
-            <h3 className="text-xl font-semibold text-white/90">Featured Services</h3>
-            <span className="h-px flex-1 bg-white/10" />
-          </div>
+        <p className="mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-ink-mute">
+          Featured services
+        </p>
 
-          {/* 
-            The Wrapper:
-            - overflows visible so cards don't get clipped
-            - has a negative right margin so it bleeds to the edge of the screen (if you want that)
-          */}
-          <div className="w-full overflow-visible">
-            <div
-              ref={track}
-              className="flex flex-col gap-6 min-[900px]:w-max min-[900px]:flex-row sm:gap-8"
-            >
-              {FEATURED_SERVICES.map((s) => (
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {FEATURED_SERVICES.map((s, i) => {
+            const Icon = s.icon;
+            const firstRow = i < 3;
+            return (
+              <li
+                key={s.slug}
+                data-reveal
+                style={{ "--reveal-i": firstRow ? i : i - 3 } as React.CSSProperties}
+                className={firstRow ? "lg:col-span-2" : "lg:col-span-3"}
+              >
                 <Link
-                  key={s.slug}
                   href={`/${s.slug}`}
-                  className="group relative flex h-[340px] w-full min-[900px]:h-[60vh] min-[900px]:w-[80vw] max-w-[900px] shrink-0 overflow-hidden border border-white/10 bg-surface-1 transition-colors duration-300 hover:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
+                  className={`group flex h-full flex-col rounded-lg border p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_24px_48px_-32px_rgb(31_26_22/0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7 ${
+                    firstRow ? "border-primary/15 bg-[#FBF4EE]" : "border-ink/10 bg-surface-1"
+                  }`}
                 >
-                  {/* ruler ticks along the top edge */}
-                  <div
-                    className="pointer-events-none absolute inset-x-0 top-0 z-20 h-3 opacity-40"
-                    style={{
-                      backgroundImage:
-                        "repeating-linear-gradient(to right, rgba(94,168,255,0.6) 0, rgba(94,168,255,0.6) 1px, transparent 1px, transparent 24px)",
-                    }}
-                    aria-hidden="true"
-                  />
-                  <Image
-                    src={s.img}
-                    alt=""
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-700 group-hover:scale-105"
-                    fill
-                  />
-                  <div className="absolute inset-0" style={BLUEPRINT_GRID} aria-hidden="true" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-transparent to-background/40" />
-
-                  <div className="relative z-10 flex w-full flex-col justify-between p-6 sm:p-8 md:p-10">
-                    {/* Top row — part number left, nav arrow right */}
-                    <div className="flex items-start justify-between font-mono text-xs uppercase tracking-[0.25em]">
-                      <span className="text-primary">{s.n}</span>
-                      <span
-                        className="inline-flex h-9 w-9 items-center justify-center border border-white/15 bg-white/[0.03] text-white/60 transition-all duration-300 group-hover:border-primary/60 group-hover:bg-primary/10 group-hover:text-primary"
+                  <div className="flex items-start justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" aria-hidden="true" strokeWidth={1.6} />
+                    </span>
+                    <span className="flex items-center gap-1 text-xs font-semibold text-primary">
+                      {s.n}
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         aria-hidden="true"
-                      >
-                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </span>
-                    </div>
-
-                    <div className="max-w-2xl">
-                      <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        {s.title}
-                      </h3>
-                      <p className="mt-4 max-w-lg text-sm sm:text-base text-white/80">{s.desc}</p>
-                    </div>
+                      />
+                    </span>
                   </div>
+                  <h3 className="mt-6 text-xl text-ink transition-colors group-hover:text-primary sm:text-2xl">
+                    {s.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{s.desc}</p>
                 </Link>
-              ))}
-            </div>
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ul>
 
         {/* More services: plain links so every service is one click from home */}
-        <nav aria-label="More services" className="mb-10 flex flex-wrap items-center justify-center gap-3">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/70">Also:</span>
+        <nav data-reveal="fade" aria-label="More services" className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <span className="text-sm text-ink-mute">Also:</span>
           {MORE_SERVICES.map((m) => (
             <Link
               key={m.href}
               href={m.href}
-              className="border border-white/15 bg-white/[0.02] px-4 py-2 text-sm text-white/75 transition-colors duration-300 hover:border-primary/50 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className="text-sm font-medium text-primary underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {m.label}
             </Link>
           ))}
         </nav>
 
-        {/* View All Services CTA */}
-        <div className="flex justify-center">
-          <Link
-            href="/services"
-            className="group inline-flex items-center gap-3 border border-white/15 bg-white/[0.02] px-8 py-4 font-mono text-sm uppercase tracking-[0.2em] text-white/70 transition-all duration-300 ease-out hover:border-primary/50 hover:bg-primary/5 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
-          >
-            <span>View all services</span>
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
-        </div>
+        <Link
+          href="/services"
+          className="mt-8 inline-flex min-h-[2.75rem] items-center rounded-md border border-ink/25 px-6 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-background focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        >
+          View all services
+        </Link>
       </div>
     </section>
   );

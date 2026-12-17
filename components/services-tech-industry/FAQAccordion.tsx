@@ -18,7 +18,7 @@ export function FAQAccordion({ items }: Props) {
   return (
     <section>
       <motion.h2
-        className="text-3xl font-bold text-center mb-12 text-slate-900"
+        className="text-3xl font-bold text-center mb-12 text-ink"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -57,12 +57,12 @@ export function FAQAccordion({ items }: Props) {
                   value={`item-${idx}`}
                   className={`rounded-xl border transition-all duration-300 overflow-hidden ${
                     isOpen
-                      ? "bg-blue-50 border-blue-200 shadow-md"
-                      : "bg-white border-slate-200 hover:border-slate-300"
+                      ? "bg-primary/5 border-primary/30 shadow-md"
+                      : "bg-white border-border hover:border-border"
                   }`}
                 >
                   <AccordionTrigger className="w-full text-left p-5 font-semibold flex justify-between items-center gap-4 hover:no-underline [&[data-state=open]>svg]:rotate-180">
-                    <span className={isOpen ? "text-blue-900" : "text-slate-900"}>
+                    <span className={isOpen ? "text-night" : "text-ink"}>
                       {faq.question}
                     </span>
                   </AccordionTrigger>
@@ -70,7 +70,7 @@ export function FAQAccordion({ items }: Props) {
                   {/* Always in the HTML; forceMount keeps Radix from unmounting closed answers. */}
                   <AccordionPrimitive.Content forceMount asChild>
                     <FaqPanel open={isOpen}>
-                      <div className="p-5 pt-0 text-gray-700 leading-relaxed">
+                      <div className="p-5 pt-0 text-ink-soft leading-relaxed">
                         {faq.answer}
                       </div>
                     </FaqPanel>

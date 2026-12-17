@@ -11,6 +11,7 @@
     "analyze": "next experimental-analyze"
   },
   "dependencies": {
+    "@fontsource-variable/playfair-display": "^5.3.1",
     "@heroui/react": "^3.2.2",
     "@hookform/resolvers": "^5.4.0",
     "@radix-ui/react-accordion": "^1.2.14",

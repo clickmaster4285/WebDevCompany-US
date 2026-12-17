@@ -19,14 +19,14 @@ import {
 // the server HTML (hidden with `inert`), so every URL is crawlable without JS.
 
 const FOCUS_RING =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const PANEL_WIDTH: Record<NavGroup["size"], string> = {
   mega: "w-full",
   // Fixed widths: these panels sit under a narrow <li>, so a % width would
   // shrink them to the button. Capped so they never exceed the viewport.
-  wide: "w-[560px] max-w-[calc(100vw-2rem)]",
-  compact: "w-[360px] max-w-[calc(100vw-2rem)]",
+  wide: "w-[35rem] max-w-[calc(100vw-2rem)]",
+  compact: "w-[22.5rem] max-w-[calc(100vw-2rem)]",
 };
 
 export function Nav() {
@@ -152,15 +152,17 @@ export function Nav() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[padding] duration-300 ${
-          scrolled ? "py-2" : "py-3 lg:py-4"
+        className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[padding,background-color,box-shadow] duration-300 ${
+          scrolled
+            ? "bg-background/90 py-1 shadow-[0_1px_0_rgba(31,26,22,0.08)] backdrop-blur-md"
+            : "bg-transparent py-2 lg:py-3"
         }`}
       >
         <div className="layout-container px-4 sm:px-6 md:px-10">
           <nav
             ref={navRef}
             aria-label="Main"
-            className="relative flex h-16 items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/80 px-4 shadow-[0_14px_45px_rgba(0,0,0,0.35)] backdrop-blur-xl lg:px-5"
+            className="relative flex h-16 items-center justify-between gap-4 px-0"
           >
             <Link
               href="/"
@@ -175,7 +177,7 @@ export function Nav() {
                 width={256}
                 height={51}
                 priority
-                className="h-8 w-auto object-contain brightness-0 invert"
+                className="h-7 w-auto object-contain brightness-0"
               />
             </Link>
 
@@ -198,15 +200,15 @@ export function Nav() {
                     {group.labelIsLink ? (
                       <div
                         className={`relative flex items-center rounded-full transition-colors ${
-                          open ? "bg-white/10" : "hover:bg-white/5"
+                          open ? "bg-surface-1" : "hover:bg-ink/5"
                         }`}
                       >
                         <Link
                           href={group.overview.href}
                           prefetch={false}
                           aria-current={pathname === group.overview.href ? "page" : undefined}
-                          className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full pl-3 pr-1 text-sm font-semibold transition-colors xl:pl-4 ${FOCUS_RING} ${
-                            open || active ? "text-white" : "text-white/80 hover:text-white"
+                          className={`relative inline-flex min-h-[2.75rem] items-center whitespace-nowrap rounded-full pl-3 pr-1 text-sm font-semibold transition-colors xl:pl-4 ${FOCUS_RING} ${
+                            open || active ? "text-ink" : "text-ink-soft hover:text-ink"
                           }`}
                         >
                           {group.label}
@@ -221,8 +223,8 @@ export function Nav() {
                           aria-controls={panelId}
                           aria-label={`${group.label} menu`}
                           onClick={() => onTriggerClick(group.id)}
-                          className={`inline-flex min-h-[44px] min-w-[32px] items-center justify-center rounded-full pr-2 transition-colors ${FOCUS_RING} ${
-                            open || active ? "text-white" : "text-white/80 hover:text-white"
+                          className={`inline-flex min-h-[2.75rem] min-w-[2rem] items-center justify-center rounded-full pr-2 transition-colors ${FOCUS_RING} ${
+                            open || active ? "text-ink" : "text-ink-soft hover:text-ink"
                           }`}
                         >
                           <ChevronDown
@@ -244,9 +246,9 @@ export function Nav() {
                         aria-expanded={open}
                         aria-controls={panelId}
                         onClick={() => onTriggerClick(group.id)}
-                        className={`relative inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors xl:px-4 ${FOCUS_RING} ${
-                          open || active ? "text-white" : "text-white/80 hover:text-white"
-                        } ${open ? "bg-white/10" : "hover:bg-white/5"}`}
+                        className={`relative inline-flex min-h-[2.75rem] items-center gap-1 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors xl:px-4 ${FOCUS_RING} ${
+                          open || active ? "text-ink" : "text-ink-soft hover:text-ink"
+                        } ${open ? "bg-surface-1" : "hover:bg-ink/5"}`}
                       >
                         {group.label}
                         <ChevronDown
@@ -276,14 +278,14 @@ export function Nav() {
             <div className="hidden items-center gap-4 lg:flex">
               <a
                 href={NAV_PHONE.href}
-                className={`hidden items-center gap-2 rounded-full px-2 text-sm font-medium text-white/80 hover:text-white xl:inline-flex min-h-[44px] ${FOCUS_RING}`}
+                className={`hidden items-center gap-2 rounded-full px-2 text-sm font-medium text-ink-soft hover:text-ink 2xl:inline-flex min-h-[2.75rem] ${FOCUS_RING}`}
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {NAV_PHONE.display}
               </a>
               <Link
                 href={NAV_CTA.href}
-                className={`group inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 text-sm font-semibold text-white xl:px-5 transition-colors hover:bg-blue-600 ${FOCUS_RING}`}
+                className={`group inline-flex min-h-[2.75rem] items-center gap-2 whitespace-nowrap rounded-md bg-primary px-4 text-sm font-semibold text-white xl:px-5 transition-colors hover:bg-primary-hover ${FOCUS_RING}`}
               >
                 {NAV_CTA.label}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
@@ -298,7 +300,7 @@ export function Nav() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className={`inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white lg:hidden ${FOCUS_RING}`}
+              className={`inline-flex h-12 w-12 items-center justify-center rounded-full border border-ink/15 bg-surface-1 text-ink lg:hidden ${FOCUS_RING}`}
             >
               {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
@@ -317,18 +319,18 @@ export function Nav() {
       {/* Mobile action bar: contact is always one tap away (the open menu has its own) */}
       <div
         hidden={mobileOpen}
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-white/10 bg-black/90 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-ink/10 bg-background/95 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden"
       >
         <a
           href={NAV_PHONE.href}
-          className={`flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 text-sm font-semibold text-white ${FOCUS_RING}`}
+          className={`flex min-h-[3rem] items-center justify-center gap-2 rounded-md border border-ink/25 text-sm font-semibold text-ink ${FOCUS_RING}`}
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
           Call
         </a>
         <Link
           href={NAV_CTA.href}
-          className={`flex min-h-[48px] items-center justify-center rounded-full bg-primary text-sm font-semibold text-white ${FOCUS_RING}`}
+          className={`flex min-h-[3rem] items-center justify-center rounded-md bg-primary text-sm font-semibold text-white ${FOCUS_RING}`}
         >
           Get a quote
         </Link>
@@ -356,12 +358,12 @@ function NavItemLink({
       href={href}
       aria-current={current ? "page" : undefined}
       className={`block rounded-lg px-3 py-2 text-sm transition-colors ${FOCUS_RING} ${
-        current ? "bg-white/10 text-white" : "text-white/80 hover:bg-white/5 hover:text-white"
+        current ? "bg-surface-1 text-ink" : "text-ink-soft hover:bg-ink/5 hover:text-ink"
       } ${className}`}
     >
       <span className="font-medium">{label}</span>
       {description && (
-        <span className="mt-0.5 block text-xs font-normal text-white/60">{description}</span>
+        <span className="mt-0.5 block text-xs font-normal text-ink-mute">{description}</span>
       )}
     </Link>
   );
@@ -389,7 +391,7 @@ function DesktopPanel({
         open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
       }`}
     >
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-surface-1 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+      <div className="overflow-hidden rounded-2xl border border-ink/10 bg-surface-1 shadow-[0_30px_70px_-30px_rgba(31,26,22,0.35)]">
         <div
           className={
             mega
@@ -405,7 +407,7 @@ function DesktopPanel({
                 {column.heading}
               </p>
               {column.description && (
-                <p className="px-3 pb-2 text-xs text-white/60">{column.description}</p>
+                <p className="px-3 pb-2 text-xs text-ink-mute">{column.description}</p>
               )}
               <ul className={group.size === "wide" ? "grid grid-cols-2 gap-x-2" : ""}>
                 {column.links.map((link) => (
@@ -419,13 +421,13 @@ function DesktopPanel({
         </div>
 
         {/* Footer row: section landing page and, for services, pricing */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-white/[0.03] px-6 py-3">
-          <p className="text-xs text-white/65">{group.overview.description}</p>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 bg-surface-1 px-6 py-3">
+          <p className="text-xs text-ink-soft">{group.overview.description}</p>
           <div className="flex items-center gap-4">
             {mega && (
               <Link
                 href="/costs"
-                className={`rounded text-sm font-medium text-white/80 hover:text-white ${FOCUS_RING}`}
+                className={`rounded text-sm font-medium text-ink-soft hover:text-ink ${FOCUS_RING}`}
               >
                 Pricing guides
               </Link>
@@ -434,7 +436,7 @@ function DesktopPanel({
               <Link
                 href={group.overview.href}
                 aria-current={pathname === group.overview.href ? "page" : undefined}
-                className={`inline-flex items-center gap-1 rounded text-sm font-semibold text-primary hover:text-white ${FOCUS_RING}`}
+                className={`inline-flex items-center gap-1 rounded text-sm font-semibold text-primary hover:text-ink ${FOCUS_RING}`}
               >
                 {group.overview.label}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -465,20 +467,20 @@ function MobileMenu({
     <div
       id="mobile-menu"
       inert={!open}
-      className={`mt-2 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-surface-1 shadow-[0_20px_70px_rgba(0,0,0,0.5)] lg:hidden ${
+      className={`mt-2 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-ink/10 bg-surface-1 shadow-[0_20px_60px_-30px_rgba(31,26,22,0.35)] lg:hidden ${
         open ? "block" : "hidden"
       }`}
     >
       <nav aria-label="Mobile" className="p-3">
         <a
           href={NAV_PHONE.href}
-          className={`mb-2 flex min-h-[48px] items-center justify-between rounded-xl bg-white/5 px-4 text-sm font-semibold text-white ${FOCUS_RING}`}
+          className={`mb-2 flex min-h-[3rem] items-center justify-between rounded-xl bg-surface-1 px-4 text-sm font-semibold text-ink ${FOCUS_RING}`}
         >
           Call {NAV_PHONE.display}
           <Phone className="h-4 w-4" aria-hidden="true" />
         </a>
 
-        <ul className="divide-y divide-white/10">
+        <ul className="divide-y divide-ink/10">
           {NAV_GROUPS.map((group) => {
             const isOpen = expanded === group.id;
             const sectionId = `mobile-section-${group.id}`;
@@ -489,8 +491,8 @@ function MobileMenu({
                   aria-expanded={isOpen}
                   aria-controls={sectionId}
                   onClick={() => setExpanded(isOpen ? null : group.id)}
-                  className={`flex min-h-[52px] w-full items-center justify-between rounded-xl px-4 text-left text-base font-semibold ${
-                    isGroupActive(pathname, group) ? "text-primary" : "text-white"
+                  className={`flex min-h-[3.25rem] w-full items-center justify-between rounded-xl px-4 text-left text-base font-semibold ${
+                    isGroupActive(pathname, group) ? "text-primary" : "text-ink"
                   } ${FOCUS_RING}`}
                 >
                   {group.label}
@@ -514,8 +516,8 @@ function MobileMenu({
                               href={link.href}
                               onClick={onNavigate}
                               aria-current={pathname === link.href ? "page" : undefined}
-                              className={`flex min-h-[44px] items-center rounded-lg px-4 text-sm ${
-                                pathname === link.href ? "bg-white/10 text-white" : "text-white/80"
+                              className={`flex min-h-[2.75rem] items-center rounded-lg px-4 text-sm ${
+                                pathname === link.href ? "bg-surface-1 text-ink" : "text-ink-soft"
                               } ${FOCUS_RING}`}
                             >
                               {link.label}
@@ -529,7 +531,7 @@ function MobileMenu({
                     <Link
                       href={group.overview.href}
                       onClick={onNavigate}
-                      className={`mt-1 flex min-h-[44px] items-center gap-1 rounded-lg px-4 text-sm font-semibold text-primary ${FOCUS_RING}`}
+                      className={`mt-1 flex min-h-[2.75rem] items-center gap-1 rounded-lg px-4 text-sm font-semibold text-primary ${FOCUS_RING}`}
                     >
                       {group.overview.label}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -546,7 +548,7 @@ function MobileMenu({
         <Link
           href={NAV_CTA.href}
           onClick={onNavigate}
-          className={`mt-3 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-primary text-base font-semibold text-white ${FOCUS_RING}`}
+          className={`mt-3 flex min-h-[3.25rem] items-center justify-center gap-2 rounded-md bg-primary text-base font-semibold text-white ${FOCUS_RING}`}
         >
           {NAV_CTA.label}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

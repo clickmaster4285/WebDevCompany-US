@@ -16,6 +16,9 @@ import {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/analytics/GoogleTagManager";
 import { generateSiteSchema } from "@/lib/schema/siteSchema";
+// Display serif for headings (self-hosted, same reason as Geist below).
+import "@fontsource-variable/playfair-display/wght.css";
+import "@fontsource-variable/playfair-display/wght-italic.css";
 import "./globals.css";
 
 // ── Font ───────────────────────────────────────────────────────────────────
@@ -30,7 +33,7 @@ const geistSans = GeistSans;
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0a0a",
+  themeColor: "#F7F2EB",
 };
 
 export const metadata: Metadata = {
@@ -144,7 +147,7 @@ export default async function RootLayout({
       >
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-slate-950"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-background"
         >
           Skip to content
         </a>

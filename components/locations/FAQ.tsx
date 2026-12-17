@@ -25,13 +25,13 @@ const FAQAccordion: React.FC<{ item: FAQItem; index: number }> = ({ item, index 
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
       viewport={{ once: true }}
-      className="glass rounded-xl border border-white/5 overflow-hidden"
+      className="glass rounded-xl border border-ink/10 overflow-hidden"
     >
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-controls={`location-faq-answer-${index}`}
-        className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-white/5 transition-colors"
+        className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-ink/5 transition-colors"
       >
         <span className="font-medium text-ink">{item.question}</span>
         <span className={`text-violet transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}>

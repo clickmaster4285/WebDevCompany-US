@@ -29,10 +29,10 @@ export function TestimonialCard({
     <CardWrapper
       {...cardProps}
       className={cn(
-        "flex h-auto w-[320px] shrink-0 flex-col justify-between gap-6",
+        "flex h-auto w-[20rem] shrink-0 flex-col justify-between gap-6",
         "rounded-2xl border border-border bg-card p-6 shadow-sm",
         "transition-all duration-300 ease-out hover:bg-accent/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background",
-        "sm:w-[380px]",
+        "sm:w-[23.75rem]",
         className
       )}
     >
@@ -114,10 +114,10 @@ export function TestimonialsSection({
     >
       <div className="mx-auto flex max-w-container flex-col items-center gap-4 sm:gap-16">
         <div className="flex flex-col items-center gap-4 px-4 text-center sm:gap-8">
-          <h2 className="max-w-[720px] text-3xl font-semibold leading-tight sm:text-5xl sm:leading-tight">
+          <h2 className="max-w-[45rem] text-3xl font-semibold leading-tight sm:text-5xl sm:leading-tight">
             {title}
           </h2>
-          <p className="max-w-[600px] text-base font-medium text-muted-foreground sm:text-xl">
+          <p className="max-w-[37.5rem] text-base font-medium text-muted-foreground sm:text-xl">
             {description}
           </p>
         </div>

@@ -52,13 +52,13 @@ export default function IndustriesIndexClient({ industries }: Props) {
       {/* Hero */}
       <section className="relative overflow-hidden px-0 py-16 pt-20 sm:py-20 md:py-24 lg:py-28 lg:pt-32">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute right-0 top-0 h-[500px] w-[500px] rounded-full bg-violet/[0.05] blur-[120px] md:h-[700px] md:w-[700px] md:blur-[150px]" />
-          <div className="absolute bottom-0 left-0 h-[300px] w-[300px] rounded-full bg-violet/[0.03] blur-[100px] md:h-[500px] md:w-[500px] md:blur-[120px]" />
+          <div className="absolute right-0 top-0 h-[31.25rem] w-[31.25rem] rounded-full bg-violet/[0.05] blur-[120px] md:h-[43.75rem] md:w-[43.75rem] md:blur-[150px]" />
+          <div className="absolute bottom-0 left-0 h-[18.75rem] w-[18.75rem] rounded-full bg-violet/[0.03] blur-[100px] md:h-[31.25rem] md:w-[31.25rem] md:blur-[120px]" />
         </div>
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.012]"
           style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(rgba(31,26,22,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(31,26,22,0.05) 1px, transparent 1px)`,
             backgroundSize: '48px 48px',
           }}
         />

@@ -50,7 +50,7 @@ export function DecisionSnapshot({
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-6 text-slate-400">
+          <p className="max-w-md text-sm leading-6 text-ink-mute">
             Use this as a fast decision filter before reading the full matrix.
           </p>
         </div>
@@ -59,10 +59,10 @@ export function DecisionSnapshot({
           {cards.map((card) => (
             <div
               key={card.label}
-              className="group rounded-[1.6rem] border border-slate-200 bg-white p-5 shadow-[0_14px_45px_rgba(15,23,42,0.045)] transition hover:-translate-y-1 hover:border-violet/25 hover:shadow-[0_24px_70px_rgba(124,92,255,0.10)]"
+              className="group rounded-[1.6rem] border border-border bg-white p-5 shadow-[0_14px_45px_rgba(15,23,42,0.045)] transition hover:-translate-y-1 hover:border-violet/25 hover:shadow-[0_24px_70px_rgba(180,71,31,0.06)]"
             >
               <div className="flex items-start justify-between gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-2xl">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-2 text-2xl">
                   {card.icon}
                 </span>
 
@@ -71,15 +71,15 @@ export function DecisionSnapshot({
                 </span>
               </div>
 
-              <p className="mt-6 text-xs font-black uppercase tracking-[0.22em] text-slate-500">
+              <p className="mt-6 text-xs font-black uppercase tracking-[0.22em] text-ink-mute">
                 {card.label}
               </p>
 
-              <h3 className="mt-2 text-3xl font-black tracking-[-0.05em] text-slate-950">
+              <h3 className="mt-2 text-3xl font-black tracking-[-0.05em] text-ink">
                 {card.winner}
               </h3>
 
-              <p className="mt-4 text-sm leading-6 text-slate-600">
+              <p className="mt-4 text-sm leading-6 text-ink-soft">
                 {card.description}
               </p>
             </div>

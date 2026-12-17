@@ -43,12 +43,12 @@ function PillarCard({
   return (
     <motion.div variants={cardVariants} className="group relative">
       <Card className="relative h-full overflow-hidden rounded-2xl border border-border/60 bg-surface-1/50 p-6 shadow-lg backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-violet/30 hover:bg-surface-1/70 hover:shadow-2xl hover:shadow-violet/10 sm:p-8">
-        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-violet/0 via-violet/60 to-violet/0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+        <div className="absolute inset-x-0 top-0 h-[0.125rem] bg-gradient-to-r from-violet/0 via-violet/60 to-violet/0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-violet/15 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
         <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-violet/0 transition-all duration-500 group-hover:ring-violet/10" />
 
         <div className="relative">
-          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-violet/10 text-violet ring-1 ring-violet/20 transition-all duration-500 group-hover:scale-110 group-hover:bg-violet group-hover:text-white group-hover:shadow-lg group-hover:shadow-violet/30 group-hover:ring-violet/40">
+          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-violet/10 text-violet ring-1 ring-violet/20 transition-all duration-500 group-hover:scale-110 group-hover:bg-violet group-hover:text-ink group-hover:shadow-lg group-hover:shadow-violet/30 group-hover:ring-violet/40">
             <Zap className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
           </div>
 
@@ -91,7 +91,7 @@ export function SolutionSection({ heading, content, pillars = [] }: SolutionSect
   return (
     <Section background="transparent" padding="lg" className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-0 top-1/2 h-[600px] w-[500px] -translate-y-1/2 rounded-full bg-violet/[0.03] blur-3xl" />
+        <div className="absolute left-0 top-1/2 h-[37.5rem] w-[31.25rem] -translate-y-1/2 rounded-full bg-violet/[0.03] blur-3xl" />
       </div>
 
       <div className="relative layout-container px-4 sm:px-6 md:px-18">

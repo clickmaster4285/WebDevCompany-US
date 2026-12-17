@@ -123,18 +123,18 @@ export function TechnologyTableOfContents({
 
   return (
     <aside className={isCompact ? '' : 'hidden lg:block'}>
-      <div className={`overflow-y-auto rounded-[1.35rem] border border-slate-200 bg-white/90 p-3 shadow-[0_18px_60px_rgba(15,23,42,0.07)] backdrop-blur-xl xl:p-3.5 ${
+      <div className={`overflow-y-auto rounded-[1.35rem] border border-border bg-surface-2 p-3 shadow-[0_18px_60px_rgba(15,23,42,0.07)] backdrop-blur-xl xl:p-3.5 ${
         isCompact ? '' : 'sticky top-20 max-h-[calc(100vh-6rem)]'
       }`}>
         <div className="flex items-center justify-between px-1.5 xl:px-2">
-          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500 xl:tracking-[0.25em]">
+          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-ink-mute xl:tracking-[0.25em]">
             On this page
           </p>
 
-          <span className="h-1.5 w-1.5 rounded-full bg-violet shadow-[0_0_16px_rgba(124,92,255,0.8)] shrink-0" />
+          <span className="h-1.5 w-1.5 rounded-full bg-violet shadow-[0_0_16px_rgba(180,71,31,0.48)] shrink-0" />
         </div>
 
-        <nav className="relative mt-3 space-y-0.5 border-l border-slate-200 pl-2.5 xl:mt-4 xl:pl-3">
+        <nav className="relative mt-3 space-y-0.5 border-l border-border pl-2.5 xl:mt-4 xl:pl-3">
           {sections.map((section, index) => {
             const id = createSectionId(section.heading);
             const isActive = activeId === id;
@@ -149,18 +149,18 @@ export function TechnologyTableOfContents({
                 className={`group relative flex w-full items-center gap-1.5 rounded-xl px-2 py-1.5 text-left text-xs transition-colors duration-200 xl:gap-2 xl:px-2.5 xl:py-2 xl:text-[13px] ${
                   isActive
                     ? "bg-violet/10 text-violet"
-                    : "text-slate-500 hover:bg-slate-50 hover:text-slate-950"
+                    : "text-ink-mute hover:bg-surface-2 hover:text-ink"
                 }`}
               >
                 <span
-                  className={`absolute -left-[11px] top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-full bg-violet shadow-[0_0_14px_rgba(124,92,255,0.75)] transition-opacity duration-200 xl:-left-[13px] xl:h-7 ${
+                  className={`absolute -left-[11px] top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-full bg-violet shadow-[0_0_14px_rgba(180,71,31,0.45)] transition-opacity duration-200 xl:-left-[13px] xl:h-7 ${
                     isActive ? "opacity-100" : "opacity-0"
                   }`}
                 />
 
                 <span
                   className={`flex h-3.5 w-4 shrink-0 items-center justify-center font-mono text-[9px] font-black transition-colors duration-200 xl:h-4 xl:w-5 xl:text-[10px] ${
-                    isActive ? "text-violet" : "text-slate-300"
+                    isActive ? "text-violet" : "text-ink-soft"
                   }`}
                 >
                   {String(index + 1).padStart(2, "0")}

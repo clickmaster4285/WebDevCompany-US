@@ -38,11 +38,11 @@ export function AnimatedCTA({ cta }: { cta: any }) {
               {cta.label}
             </p>
 
-            <p className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-slate-950 md:text-4xl">
+            <p className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-ink md:text-4xl">
               {cta.title}
             </p>
 
-            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-slate-600">
+            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-ink-soft">
               {cta.description}
             </p>
 
@@ -55,7 +55,7 @@ export function AnimatedCTA({ cta }: { cta: any }) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: false }}
                     transition={{ delay: index * 0.08, duration: 0.45 }}
-                    className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600"
+                    className="rounded-full border border-border bg-surface-2 px-3 py-1.5 text-xs font-semibold text-ink-soft"
                   >
                     ✓ {item}
                   </motion.span>
@@ -67,7 +67,7 @@ export function AnimatedCTA({ cta }: { cta: any }) {
               <Link
                 href={cta.primaryHref}
                 prefetch={cta.primaryHref === "/" || cta.primaryHref.startsWith("/#") ? false : undefined}
-                className="rounded-full bg-violet px-6 py-3 text-sm font-black text-white shadow-lg shadow-violet/20 transition hover:-translate-y-0.5 hover:bg-slate-950"
+                className="rounded-full bg-violet px-6 py-3 text-sm font-black text-white shadow-lg shadow-violet/20 transition hover:-translate-y-0.5 hover:bg-night"
               >
                 {cta.primaryText} →
               </Link>
@@ -75,7 +75,7 @@ export function AnimatedCTA({ cta }: { cta: any }) {
               <Link
                 href={cta.secondaryHref}
                 prefetch={cta.secondaryHref === "/" || cta.secondaryHref.startsWith("/#") ? false : undefined}
-                className="rounded-full border border-slate-200 px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-violet hover:text-violet"
+                className="rounded-full border border-border px-6 py-3 text-sm font-bold text-ink-soft transition hover:border-violet hover:text-violet"
               >
                 {cta.secondaryText}
               </Link>
@@ -83,8 +83,8 @@ export function AnimatedCTA({ cta }: { cta: any }) {
           </div>
         </motion.div>
 
-        <div className="relative border-t border-slate-100 bg-slate-50 p-7 lg:border-l lg:border-t-0">
-          <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-600">
+        <div className="relative border-t border-border bg-surface-2 p-7 lg:border-l lg:border-t-0">
+          <p className="text-[11px] font-black uppercase tracking-[0.25em] text-ink-soft">
             Fit Check
           </p>
 
@@ -102,10 +102,10 @@ export function AnimatedCTA({ cta }: { cta: any }) {
                 }}
                 className="rounded-2xl bg-white p-4 shadow-[0_18px_55px_rgba(15,23,42,0.08)]"
               >
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                <p className="text-xs font-bold uppercase tracking-widest text-ink-mute">
                   {label}
                 </p>
-                <p className="mt-1 text-sm font-semibold text-slate-800">
+                <p className="mt-1 text-sm font-semibold text-ink">
                   {value}
                 </p>
               </motion.div>
@@ -117,10 +117,10 @@ export function AnimatedCTA({ cta }: { cta: any }) {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: false, amount: 0.4 }}
             transition={{ delay: 0.42, duration: 0.6, ease: "easeOut" as const }}
-            className="mt-5 rounded-2xl bg-slate-950 p-4 text-white shadow-[0_22px_60px_rgba(15,23,42,0.25)]"
+            className="mt-5 rounded-2xl bg-night on-dark p-4 text-white shadow-[0_22px_60px_rgba(15,23,42,0.25)]"
           >
             <p className="text-sm font-black">Quick recommendation</p>
-            <p className="mt-2 text-xs leading-5 text-white/60">
+            <p className="mt-2 text-xs leading-5 text-ink-mute">
               We’ll tell you if ClickMasters fits — and if not, what type of
               partner does.
             </p>

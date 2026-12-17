@@ -24,12 +24,12 @@ export function CompareGrid() {
             Comparison Library
           </p>
 
-          <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
+          <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-ink sm:text-4xl md:text-5xl">
             Choose with clarity
           </h2>
         </div>
 
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-ink-mute">
           Showing <b>{visibleComparisons.length}</b> of{" "}
           <b>{comparisons.length}</b> comparisons
         </p>
@@ -55,7 +55,7 @@ export function CompareGrid() {
                 className={`h-10 min-w-10 rounded-full px-4 text-sm font-semibold transition ${
                   isActive
                     ? "bg-violet text-white shadow-lg shadow-violet/20"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-violet hover:text-violet"
+                    : "border border-border bg-white text-ink-soft hover:border-violet hover:text-violet"
                 }`}
               >
                 {page}

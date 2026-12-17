@@ -130,16 +130,16 @@ export function BlogTOC({ headings }: BlogTOCProps) {
 
   return (
     <aside className="hidden lg:block">
-      <div className="sticky top-20 rounded-[1.35rem] border border-slate-200 bg-white/90 p-3.5 shadow-[0_18px_60px_rgba(15,23,42,0.07)] backdrop-blur-xl">
+      <div className="sticky top-20 rounded-[1.35rem] border border-border bg-surface-2 p-3.5 shadow-[0_18px_60px_rgba(15,23,42,0.07)] backdrop-blur-xl">
         <div className="flex items-center justify-between px-2">
-          <p className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400">
+          <p className="text-[10px] font-black uppercase tracking-[0.25em] text-ink-mute">
             Contents
           </p>
 
-          <span className="h-1.5 w-1.5 rounded-full bg-violet shadow-[0_0_16px_rgba(124,92,255,0.8)]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-violet shadow-[0_0_16px_rgba(180,71,31,0.48)]" />
         </div>
 
-        <nav className="relative mt-4 space-y-1 border-l border-slate-200 pl-3">
+        <nav className="relative mt-4 space-y-1 border-l border-border pl-3">
           {headings.map((heading, index) => {
             const id = slugify(heading);
             const isActive = activeId === id;
@@ -154,18 +154,18 @@ export function BlogTOC({ headings }: BlogTOCProps) {
                 className={`group relative flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[13px] transition-colors duration-200 ${
                   isActive
                     ? "bg-violet/10 text-violet"
-                    : "text-slate-500 hover:bg-slate-50 hover:text-slate-950"
+                    : "text-ink-mute hover:bg-surface-2 hover:text-ink"
                 }`}
               >
                 <span
-                  className={`absolute -left-[13px] top-1/2 h-7 w-0.5 -translate-y-1/2 rounded-full bg-violet shadow-[0_0_14px_rgba(124,92,255,0.75)] transition-opacity duration-200 ${
+                  className={`absolute -left-[13px] top-1/2 h-7 w-0.5 -translate-y-1/2 rounded-full bg-violet shadow-[0_0_14px_rgba(180,71,31,0.45)] transition-opacity duration-200 ${
                     isActive ? "opacity-100" : "opacity-0"
                   }`}
                 />
 
                 <span
                   className={`flex h-4 w-5 shrink-0 items-center justify-center font-mono text-[10px] font-black transition-colors duration-200 ${
-                    isActive ? "text-violet" : "text-slate-300"
+                    isActive ? "text-violet" : "text-ink-soft"
                   }`}
                 >
                   {String(index + 1).padStart(2, "0")}
@@ -182,7 +182,7 @@ export function BlogTOC({ headings }: BlogTOCProps) {
         <Link
           href="/#contact"
           prefetch={false}
-          className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-[13px] font-semibold text-slate-600 transition hover:border-violet hover:text-violet"
+          className="mt-4 flex items-center justify-between rounded-xl border border-border bg-white px-3 py-2 text-[13px] font-semibold text-ink-soft transition hover:border-violet hover:text-violet"
         >
           <span>Need help?</span>
           <span>→</span>

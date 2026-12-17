@@ -27,8 +27,8 @@ export function IndustryFAQ({ faqs }: IndustryFAQProps) {
         transition={{ duration: 0.7, ease: [0.215, 0.61, 0.355, 1] as const }}
         viewport={{ once: true, margin: "-80px" }}
       >
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1.5 text-xs font-medium text-purple-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           FAQ
         </div>
         <h2 className="mb-6 text-2xl font-bold text-ink md:mb-8 md:text-3xl lg:text-4xl text-balance">
@@ -45,28 +45,28 @@ export function IndustryFAQ({ faqs }: IndustryFAQProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
                 viewport={{ once: true }}
-                className="overflow-hidden rounded-xl border border-border bg-surface-1/50 transition-colors duration-300 hover:border-purple-500/20 md:rounded-2xl"
+                className="overflow-hidden rounded-xl border border-border bg-surface-1/50 transition-colors duration-300 hover:border-primary/20 md:rounded-2xl"
               >
                 <button
                   onClick={() => toggleIndex(index)}
-                  className="group flex min-h-11 w-full items-center justify-between p-5 text-left transition-colors duration-200 hover:bg-surface-1/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/30 md:p-6"
+                  className="group flex min-h-11 w-full items-center justify-between p-5 text-left transition-colors duration-200 hover:bg-surface-1/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 md:p-6"
                   aria-expanded={isOpen}
                   aria-controls={`industry-faq-answer-${index}`}
                 >
                   <span className="flex items-center gap-3 pr-4 text-sm font-medium text-ink md:text-base">
-                    <HelpCircle className="h-5 w-5 shrink-0 text-purple-400/60 transition-colors group-hover:text-purple-400" />
+                    <HelpCircle className="h-5 w-5 shrink-0 text-primary/60 transition-colors group-hover:text-primary" />
                     {faq.question}
                   </span>
                   <ChevronDown
                     className={`h-5 w-5 shrink-0 text-ink-mute transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-purple-400" : ""
+                      isOpen ? "rotate-180 text-primary" : ""
                     }`}
                   />
                 </button>
 
                 <FaqPanel open={isOpen} id={`industry-faq-answer-${index}`}>
                   <div className="px-5 pb-5 pt-0 md:px-6 md:pb-6">
-                    <div className="border-l-2 border-purple-500/20 pl-8">
+                    <div className="border-l-2 border-primary/20 pl-8">
                       <p className="text-sm leading-relaxed text-ink-soft md:text-base">
                         {faq.answer}
                       </p>

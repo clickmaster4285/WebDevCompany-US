@@ -24,7 +24,7 @@ export function TechnologyOutcome({
                 Challenge
               </p>
 
-              <p className="mt-2 text-xs font-semibold leading-6 text-slate-700 md:mt-3 md:text-sm md:leading-7">
+              <p className="mt-2 text-xs font-semibold leading-6 text-ink-soft md:mt-3 md:text-sm md:leading-7">
                 {challenge}
               </p>
             </div>
@@ -36,7 +36,7 @@ export function TechnologyOutcome({
                 Solution
               </p>
 
-              <p className="mt-2 text-xs font-semibold leading-6 text-slate-700 md:mt-3 md:text-sm md:leading-7">
+              <p className="mt-2 text-xs font-semibold leading-6 text-ink-soft md:mt-3 md:text-sm md:leading-7">
                 {solution}
               </p>
             </div>
@@ -45,21 +45,21 @@ export function TechnologyOutcome({
       )}
 
       {results && (
-        <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 md:mt-8">
-          <div className="bg-slate-950 px-4 py-3 md:px-5 md:py-4">
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-white md:text-sm md:tracking-[0.22em]">
+        <div className="mt-6 overflow-hidden rounded-2xl border border-border md:mt-8">
+          <div className="bg-night on-dark px-4 py-3 md:px-5 md:py-4">
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-ink md:text-sm md:tracking-[0.22em]">
               Results
             </p>
           </div>
 
           <div className="overflow-x-auto -mx-1 px-1">
-            <table className="w-full min-w-[640px] border-collapse bg-white text-left md:min-w-[760px]">
-              <thead className="bg-slate-100">
+            <table className="w-full min-w-[40rem] border-collapse bg-white text-left md:min-w-[47.5rem]">
+              <thead className="bg-surface-2">
                 <tr>
                   {results.headers.map((header) => (
                     <th
                       key={header}
-                      className="px-3 py-3 text-[10px] font-black uppercase tracking-[0.15em] text-slate-500 md:px-5 md:py-4 md:text-xs md:tracking-[0.18em]"
+                      className="px-3 py-3 text-[10px] font-black uppercase tracking-[0.15em] text-ink-mute md:px-5 md:py-4 md:text-xs md:tracking-[0.18em]"
                     >
                       {header}
                     </th>
@@ -69,11 +69,11 @@ export function TechnologyOutcome({
 
               <tbody>
                 {results.rows.map((row, rowIndex) => (
-                  <tr key={rowIndex} className="border-t border-slate-100">
+                  <tr key={rowIndex} className="border-t border-border">
                     {Object.values(row).map((value, valueIndex) => (
                       <td
                         key={valueIndex}
-                        className="px-3 py-3 text-xs font-medium leading-5 text-slate-600 md:px-5 md:py-4 md:text-sm md:leading-6"
+                        className="px-3 py-3 text-xs font-medium leading-5 text-ink-soft md:px-5 md:py-4 md:text-sm md:leading-6"
                       >
                         {String(value)}
                       </td>

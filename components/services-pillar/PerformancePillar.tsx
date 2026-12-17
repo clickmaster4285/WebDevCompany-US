@@ -19,7 +19,7 @@ import {
 import { US_PHONE_DISPLAY, US_PHONE_TEL } from "@/lib/seo";
 import { PillarBreadcrumb, Rich, SectionHeader, focusRing, inlineLink, primaryBtn, secondaryBtn } from "./primitives";
 
-const card = "rounded-2xl border border-white/10 bg-white/[0.03] p-6";
+const card = "rounded-2xl border border-ink/10 bg-surface-1 p-6";
 
 function eyebrow(n: number, label: string) {
   return `${String(n).padStart(2, "0")} · ${label}`;
@@ -27,7 +27,7 @@ function eyebrow(n: number, label: string) {
 
 export function PerformancePillar() {
   return (
-    <div className="relative overflow-hidden bg-background text-white">
+    <div className="relative overflow-hidden bg-background text-ink">
       <div className="layout-container relative px-4 pb-24 pt-28 sm:px-6 md:px-12 md:pt-32">
         <PillarBreadcrumb current={PERF_META.name} />
 
@@ -38,7 +38,7 @@ export function PerformancePillar() {
             <h1 id="perf-hero" className="hero-rise text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
               {PERF_HERO.h1}
             </h1>
-            <p className="hero-rise mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{PERF_HERO.lede}</p>
+            <p className="hero-rise mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">{PERF_HERO.lede}</p>
             <div className="hero-rise mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/contact" className={primaryBtn}>
                 Request a Website Performance Audit
@@ -48,18 +48,18 @@ export function PerformancePillar() {
                 Explore Our Services
               </a>
             </div>
-            <p className="mt-5 text-sm text-white/60">
+            <p className="mt-5 text-sm text-ink-mute">
               Prefer to talk?{" "}
-              <a href={`tel:${US_PHONE_TEL}`} className={`font-semibold text-white underline underline-offset-4 ${focusRing}`}>
+              <a href={`tel:${US_PHONE_TEL}`} className={`font-semibold text-ink underline underline-offset-4 ${focusRing}`}>
                 Call {US_PHONE_DISPLAY}
               </a>
             </p>
           </div>
-          <aside aria-label={PERF_HERO.panelTitle} className="rounded-3xl border border-white/10 bg-gradient-to-br from-primary/15 via-white/[0.03] to-transparent p-7">
+          <aside aria-label={PERF_HERO.panelTitle} className="rounded-3xl border border-ink/10 bg-gradient-to-br from-primary/15 via-ink/10 to-transparent p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{PERF_HERO.panelTitle}</p>
             <ul className="mt-5 space-y-3">
               {PERF_HERO.panel.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-white/85">
+                <li key={item} className="flex items-start gap-3 text-sm text-ink">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   {item}
                 </li>
@@ -74,7 +74,7 @@ export function PerformancePillar() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className={`inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-medium text-white/80 transition-colors hover:border-primary/60 hover:text-white ${focusRing}`}
+                  className={`inline-flex min-h-[2.75rem] items-center rounded-full border border-ink/15 px-4 text-sm font-medium text-ink-soft transition-colors hover:border-primary/60 hover:text-ink ${focusRing}`}
                 >
                   {item.label}
                 </a>
@@ -88,9 +88,9 @@ export function PerformancePillar() {
           <SectionHeader id="problems-title" eyebrow={eyebrow(1, "Problems")} title={PERF_PROBLEMS.title} lede={PERF_PROBLEMS.intro} />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PERF_PROBLEMS.items.map((item) => (
-              <li key={item.title} className="border-t border-white/10 pt-5">
-                <h3 className="font-semibold text-white">{item.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/70">{item.body}</p>
+              <li key={item.title} className="border-t border-ink/10 pt-5">
+                <h3 className="font-semibold text-ink">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
               </li>
             ))}
           </ul>
@@ -105,25 +105,25 @@ export function PerformancePillar() {
                 <span className="text-3xl font-bold text-primary" aria-hidden="true">
                   {metric.abbr}
                 </span>
-                <h3 className="mt-2 text-lg font-semibold text-white">{metric.title}</h3>
+                <h3 className="mt-2 text-lg font-semibold text-ink">{metric.title}</h3>
                 <dl className="mt-4 space-y-3 text-sm leading-relaxed">
                   <div>
-                    <dt className="font-semibold text-white/90">What it measures</dt>
-                    <dd className="mt-1 text-white/70">{metric.measures}</dd>
+                    <dt className="font-semibold text-ink">What it measures</dt>
+                    <dd className="mt-1 text-ink-soft">{metric.measures}</dd>
                   </div>
                   <div>
-                    <dt className="font-semibold text-white/90">&quot;Good&quot; threshold</dt>
-                    <dd className="mt-1 text-white/85">{metric.good}</dd>
+                    <dt className="font-semibold text-ink">&quot;Good&quot; threshold</dt>
+                    <dd className="mt-1 text-ink">{metric.good}</dd>
                   </div>
                   <div>
-                    <dt className="font-semibold text-white/90">Common causes of poor scores</dt>
-                    <dd className="mt-1 text-white/70">{metric.causes}</dd>
+                    <dt className="font-semibold text-ink">Common causes of poor scores</dt>
+                    <dd className="mt-1 text-ink-soft">{metric.causes}</dd>
                   </div>
                 </dl>
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/60">{CORE_WEB_VITALS.note}</p>
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-ink-mute">{CORE_WEB_VITALS.note}</p>
         </section>
 
         {/* ── 03 Services ──────────────────────────────────────── */}
@@ -140,13 +140,13 @@ export function PerformancePillar() {
                 <span className="text-sm font-semibold text-primary" aria-hidden="true">
                   {String.fromCharCode(65 + i)}
                 </span>
-                <h3 className="mt-2 text-xl font-semibold text-white">{service.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/75">
+                <h3 className="mt-2 text-xl font-semibold text-ink">{service.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
                   <Rich parts={service.body} />
                 </p>
                 <ul className="mt-4 space-y-2">
                   {service.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5 text-sm text-white/80">
+                    <li key={point} className="flex items-start gap-2.5 text-sm text-ink-soft">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                       {point}
                     </li>
@@ -160,9 +160,9 @@ export function PerformancePillar() {
         {/* ── CTA band ─────────────────────────────────────────── */}
         <aside
           aria-label="Get help with a slow website"
-          className="mt-16 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-white/[0.03] px-6 py-8 sm:px-10 lg:flex-row lg:items-center"
+          className="mt-16 flex flex-col items-start justify-between gap-6 rounded-3xl border border-ink/10 bg-surface-1 px-6 py-8 sm:px-10 lg:flex-row lg:items-center"
         >
-          <p className="max-w-2xl text-lg leading-relaxed text-white/85">
+          <p className="max-w-2xl text-lg leading-relaxed text-ink">
             Know your site is slow but not sure why? We&apos;ll measure it, find the causes and send a prioritized plan.
           </p>
           <Link href="/contact" className={primaryBtn}>
@@ -177,14 +177,14 @@ export function PerformancePillar() {
           <ul className="grid gap-4 lg:grid-cols-3">
             {PERF_ENGAGEMENTS.items.map((item) => (
               <li key={item.title} className={`${card} flex flex-col`}>
-                <h3 className="text-lg font-semibold text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/85">
+                <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink">
                   <span className="font-semibold text-primary">Best for: </span>
                   {item.bestFor}
                 </p>
                 <ul className="mt-4 space-y-2">
                   {item.includes.map((inc) => (
-                    <li key={inc} className="flex items-start gap-2.5 text-sm text-white/75">
+                    <li key={inc} className="flex items-start gap-2.5 text-sm text-ink-soft">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                       {inc}
                     </li>
@@ -217,8 +217,8 @@ export function PerformancePillar() {
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PERF_PLATFORMS.map((platform) => (
               <li key={platform.title} className={card}>
-                <h3 className="text-lg font-semibold text-white">{platform.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">
+                <h3 className="text-lg font-semibold text-ink">{platform.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                   <Rich parts={platform.body} />
                 </p>
               </li>
@@ -240,8 +240,8 @@ export function PerformancePillar() {
                 <span className="text-sm font-semibold text-primary" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-2 text-lg font-semibold text-white">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{step.body}</p>
+                <h3 className="mt-2 text-lg font-semibold text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.body}</p>
               </li>
             ))}
           </ol>
@@ -252,15 +252,15 @@ export function PerformancePillar() {
           <SectionHeader id="benefits-title" eyebrow={eyebrow(7, "Benefits")} title={PERF_BENEFITS.title} />
           <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {PERF_BENEFITS.items.map((item) => (
-              <li key={item.title} className="border-t border-white/10 pt-6">
-                <h3 className="text-base font-semibold text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{item.body}</p>
+              <li key={item.title} className="border-t border-ink/10 pt-6">
+                <h3 className="text-base font-semibold text-ink">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
               </li>
             ))}
           </ul>
           <div className="mt-10 max-w-3xl rounded-2xl border border-primary/30 bg-primary/10 p-6">
-            <h3 className="text-base font-semibold text-white">Part of a broader web strategy</h3>
-            <p className="mt-2 text-sm leading-relaxed text-white/80">
+            <h3 className="text-base font-semibold text-ink">Part of a broader web strategy</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               <Rich parts={PERF_BENEFITS.broader} />
             </p>
           </div>
@@ -269,16 +269,16 @@ export function PerformancePillar() {
         {/* ── 08 FAQ ───────────────────────────────────────────── */}
         <section aria-labelledby="faqs-title" id="faqs" className="mt-28 scroll-mt-28">
           <SectionHeader id="faqs-title" eyebrow={eyebrow(8, "FAQ")} title="Website Performance and Maintenance FAQs" />
-          <div className="max-w-4xl divide-y divide-white/10 border-y border-white/10">
+          <div className="max-w-4xl divide-y divide-ink/10 border-y border-ink/10">
             {PERF_FAQS.map((faq) => (
               <details key={faq.q} className="group">
                 <summary
-                  className={`flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-base font-semibold text-white [&::-webkit-details-marker]:hidden ${focusRing}`}
+                  className={`flex min-h-[3.5rem] cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden ${focusRing}`}
                 >
                   <h3 className="text-base font-semibold">{faq.q}</h3>
-                  <ChevronDown className="h-5 w-5 shrink-0 text-white/50 transition-transform group-open:rotate-180" aria-hidden="true" />
+                  <ChevronDown className="h-5 w-5 shrink-0 text-ink-mute transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
-                <p className="pb-5 pr-8 text-sm leading-relaxed text-white/75 sm:text-base">
+                <p className="pb-5 pr-8 text-sm leading-relaxed text-ink-soft sm:text-base">
                   <Rich parts={faq.a} />
                 </p>
               </details>
@@ -289,12 +289,12 @@ export function PerformancePillar() {
         {/* ── Final CTA ────────────────────────────────────────── */}
         <section
           aria-labelledby="perf-cta"
-          className="mt-28 rounded-3xl border border-white/10 bg-gradient-to-br from-primary/20 via-white/[0.03] to-transparent px-6 py-14 text-center sm:px-12"
+          className="mt-28 rounded-3xl border border-ink/10 bg-gradient-to-br from-primary/20 via-ink/10 to-transparent px-6 py-14 text-center sm:px-12"
         >
           <h2 id="perf-cta" className="mx-auto max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             Find Out What&apos;s Slowing Your Website Down
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
             We&apos;ll measure your site, explain what&apos;s holding it back and send a prioritized plan with an estimate.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -306,13 +306,13 @@ export function PerformancePillar() {
               Discuss Website Maintenance
             </Link>
           </div>
-          <p className="mt-6 text-sm text-white/65">
+          <p className="mt-6 text-sm text-ink-soft">
             Or call{" "}
-            <a href={`tel:${US_PHONE_TEL}`} className={`font-semibold text-white underline underline-offset-4 ${focusRing}`}>
+            <a href={`tel:${US_PHONE_TEL}`} className={`font-semibold text-ink underline underline-offset-4 ${focusRing}`}>
               {US_PHONE_DISPLAY}
             </a>{" "}
             during US business hours, or visit our{" "}
-            <Link href="/contact" className={`font-semibold text-white underline underline-offset-4 ${focusRing}`}>
+            <Link href="/contact" className={`font-semibold text-ink underline underline-offset-4 ${focusRing}`}>
               contact page
             </Link>
             .

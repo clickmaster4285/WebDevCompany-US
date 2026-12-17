@@ -167,14 +167,14 @@ export function StorySection() {
     >
       {/* ── Ambient Background ── */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/3 top-0 h-[500px] w-[500px] rounded-full bg-violet/[0.04] blur-[150px]" />
-        <div className="absolute bottom-0 right-1/4 h-[400px] w-[400px] rounded-full bg-indigo-500/[0.03] blur-[120px]" />
+        <div className="absolute left-1/3 top-0 h-[31.25rem] w-[31.25rem] rounded-full bg-violet/[0.04] blur-[150px]" />
+        <div className="absolute bottom-0 right-1/4 h-[25rem] w-[25rem] rounded-full bg-primary/[0.03] blur-[120px]" />
       </div>
 
       {!shouldReduceMotion && (
         <>
           <FloatingOrb className="-left-20 top-1/4 h-72 w-72 bg-violet/5" duration={22} />
-          <FloatingOrb className="-right-20 bottom-1/3 h-60 w-60 bg-indigo-500/5" duration={18} delay={4} />
+          <FloatingOrb className="-right-20 bottom-1/3 h-60 w-60 bg-primary/5" duration={18} delay={4} />
         </>
       )}
 
@@ -301,14 +301,14 @@ export function StorySection() {
 
               {/* Bottom info bar */}
               <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between p-4 sm:p-6">
-                <div className="flex items-center gap-2 sm:gap-3 rounded-xl bg-black/40 px-3 sm:px-4 py-2 sm:py-2.5 backdrop-blur-md">
+                <div className="flex items-center gap-2 sm:gap-3 rounded-xl bg-ink/5 px-3 sm:px-4 py-2 sm:py-2.5 backdrop-blur-md">
                   <div className="flex h-2 w-2 rounded-full bg-emerald-400" />
-                  <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-white/70">
+                  <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-ink-soft">
                     Studio · Remote
                   </span>
                 </div>
-                <div className="rounded-xl bg-black/40 px-3 sm:px-4 py-2 sm:py-2.5 backdrop-blur-md">
-                  <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-white/70">
+                <div className="rounded-xl bg-ink/5 px-3 sm:px-4 py-2 sm:py-2.5 backdrop-blur-md">
+                  <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-ink-soft">
                     Since MMXVIII
                   </span>
                 </div>

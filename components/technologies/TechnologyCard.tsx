@@ -16,7 +16,7 @@ type TechnologyCardProps = {
 export function TechnologyCard({ technology }: TechnologyCardProps) {
   return (
     <Link href={`/technologies/${technology.slug}`} className="group block h-full">
-      <article className="relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-[1.4rem] border border-slate-200 bg-white p-4 shadow-[0_14px_45px_rgba(15,23,42,0.045)] transition-all duration-300 hover:-translate-y-1.5 hover:border-violet/25 hover:shadow-[0_24px_70px_rgba(124,92,255,0.11)] sm:min-h-[315px] sm:p-5 sm:rounded-[1.6rem]">
+      <article className="relative flex h-full min-h-[17.5rem] flex-col overflow-hidden rounded-[1.4rem] border border-border bg-white p-4 shadow-[0_14px_45px_rgba(15,23,42,0.045)] transition-all duration-300 hover:-translate-y-1.5 hover:border-violet/25 hover:shadow-[0_24px_70px_rgba(180,71,31,0.066)] sm:min-h-[19.6875rem] sm:p-5 sm:rounded-[1.6rem]">
         <div className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-violet/10 blur-3xl transition group-hover:bg-violet/20 sm:-right-16 sm:-top-16 sm:h-36 sm:w-36" />
 
         <div className="relative flex items-start justify-between gap-3 sm:gap-4">
@@ -25,18 +25,18 @@ export function TechnologyCard({ technology }: TechnologyCardProps) {
               {technology.category}
             </p>
 
-            <p className="mt-1.5 font-mono text-[10px] font-bold text-slate-500 sm:mt-2 sm:text-[11px]">
+            <p className="mt-1.5 font-mono text-[10px] font-bold text-ink-mute sm:mt-2 sm:text-[11px]">
               / {String(technology.id).padStart(2, "0")}
             </p>
           </div>
 
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-base font-black text-slate-700 transition group-hover:border-violet group-hover:bg-violet group-hover:text-white sm:h-12 sm:w-12 sm:rounded-2xl sm:text-lg">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2 text-base font-black text-ink-soft transition group-hover:border-violet group-hover:bg-violet group-hover:text-ink sm:h-12 sm:w-12 sm:rounded-2xl sm:text-lg">
             <TechIcon slug={technology.slug} className="h-5 w-5 sm:h-6 sm:w-6" fallback={technology.icon} />
           </span>
         </div>
 
         <div className="relative mt-5 sm:mt-7">
-          <h3 className="text-xl font-black leading-[1.08] tracking-[-0.04em] text-slate-950 transition-colors group-hover:text-violet sm:text-[24px] sm:tracking-[-0.045em]">
+          <h3 className="text-xl font-black leading-[1.08] tracking-[-0.04em] text-ink transition-colors group-hover:text-violet sm:text-[24px] sm:tracking-[-0.045em]">
             {technology.title}
           </h3>
 
@@ -54,18 +54,18 @@ export function TechnologyCard({ technology }: TechnologyCardProps) {
             />
           </svg>
 
-          <p className="mt-3 line-clamp-3 text-[13px] leading-6 text-slate-600 sm:mt-4 sm:text-[14px]">
+          <p className="mt-3 line-clamp-3 text-[13px] leading-6 text-ink-soft sm:mt-4 sm:text-[14px]">
             {technology.excerpt}
           </p>
         </div>
 
         <div className="relative mt-auto pt-5 sm:pt-7">
-          <div className="flex items-center justify-between border-t border-slate-100 pt-3 sm:pt-4">
-            <p className="text-xs font-bold text-slate-950 sm:text-sm">
+          <div className="flex items-center justify-between border-t border-border pt-3 sm:pt-4">
+            <p className="text-xs font-bold text-ink sm:text-sm">
               {technology.level}
             </p>
 
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 text-xs font-black text-slate-500 transition group-hover:border-violet group-hover:bg-violet group-hover:text-white sm:h-8 sm:w-8 sm:text-sm">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-border text-xs font-black text-ink-mute transition group-hover:border-violet group-hover:bg-violet group-hover:text-ink sm:h-8 sm:w-8 sm:text-sm">
               ↗
             </span>
           </div>

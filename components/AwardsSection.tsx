@@ -27,7 +27,7 @@ export function AwardsSection() {
           {AWARDS.map((a) => (
             <div
               key={a.n + a.y + a.d}
-              className="group relative overflow-hidden rounded-2xl border border-white/8 bg-linear-to-br from-white/5 to-transparent p-4 sm:p-6 transition-all duration-500 hover:-translate-y-1 hover:border-violet/40"
+              className="group relative overflow-hidden rounded-2xl border border-ink/10 bg-linear-to-br from-white/5 to-transparent p-4 sm:p-6 transition-all duration-500 hover:-translate-y-1 hover:border-violet/40"
             >
               <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-violet/20 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
               <div className="relative">

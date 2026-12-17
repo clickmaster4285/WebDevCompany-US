@@ -42,10 +42,10 @@ export const ComparisonTable: React.FC<ComparisonTableProps> = ({ options, city,
             transition={{ duration: 0.4, delay: index * 0.08 }}
             viewport={{ once: true }}
             whileHover={{ y: -4 }}
-            className="group relative glass rounded-2xl border border-white/5 overflow-hidden hover:border-white/10 transition-all duration-300 hover:shadow-lg"
+            className="group relative glass rounded-2xl border border-ink/10 overflow-hidden hover:border-ink/10 transition-all duration-300 hover:shadow-lg"
           >
             {/* Header */}
-            <div className="px-6 py-5 border-b border-white/5 bg-white/[0.02]">
+            <div className="px-6 py-5 border-b border-ink/10 bg-surface-1">
               <h3 className="text-base font-semibold text-ink">
                 {item.option}
               </h3>

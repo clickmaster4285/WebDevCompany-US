@@ -40,9 +40,9 @@ const LEAD = "mt-4 max-w-3xl text-base leading-relaxed text-ink-soft md:text-lg"
 const CARD = "rounded-2xl border border-border/60 bg-surface-1/50 p-6";
 const TEXT_LINK = "font-medium text-violet-soft underline decoration-violet/40 underline-offset-4 hover:text-ink";
 const PRIMARY_BTN =
-  "inline-flex min-h-[44px] items-center gap-2 rounded-full bg-violet px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet/25 transition-colors hover:bg-violet/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-soft focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-8 sm:text-base";
+  "inline-flex min-h-[2.75rem] items-center gap-2 rounded-full bg-violet px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet/25 transition-colors hover:bg-violet/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-soft focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-8 sm:text-base";
 const SECONDARY_BTN =
-  "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border/60 bg-surface-1/40 px-6 py-3.5 text-sm font-semibold text-ink-soft transition-colors hover:border-violet/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-soft sm:px-8 sm:text-base";
+  "inline-flex min-h-[2.75rem] items-center gap-2 rounded-full border border-border/60 bg-surface-1/40 px-6 py-3.5 text-sm font-semibold text-ink-soft transition-colors hover:border-violet/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-soft sm:px-8 sm:text-base";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -100,7 +100,7 @@ export default function EducationWebDevelopmentPage() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-background pb-14 pt-20 sm:pb-16 md:pb-20 lg:pt-32">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-violet/[0.06] blur-[120px] md:h-[620px] md:w-[620px]" />
+          <div className="absolute right-0 top-0 h-[26.25rem] w-[26.25rem] rounded-full bg-violet/[0.06] blur-[120px] md:h-[38.75rem] md:w-[38.75rem]" />
         </div>
         <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:px-8">
           <div className="min-w-0">
@@ -313,7 +313,7 @@ export default function EducationWebDevelopmentPage() {
             There is no single price for an education website. We estimate each project after discovery, based on these factors. Our <Link href="/costs/website-cost" className={TEXT_LINK}>website cost guide</Link> and <Link href="/costs/website-redesign-cost" className={TEXT_LINK}>website redesign cost guide</Link> explain them in more detail.
           </p>
           <div className="mt-10 overflow-x-auto rounded-2xl border border-border/60" role="region" aria-labelledby="cost" tabIndex={0}>
-            <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[35rem] border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-surface-1">
                   <th scope="col" className="px-5 py-4 font-semibold text-ink">Cost factor</th>

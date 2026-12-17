@@ -18,9 +18,9 @@ const PARTNERS = [
 export function Partners() {
 
   return (
-    <section className="relative z-10 bg-black px-4 py-6 sm:px-6" aria-label="Tools we build with">
-      <div className="layout-container">
-        <p className="pb-4 text-center text-xs uppercase tracking-[0.2em] text-white/65">
+    <section className="relative z-10 border-y border-ink/5 bg-surface-1 px-4 py-7 sm:px-6" aria-label="Tools we build with">
+      <div className="layout-container" data-reveal="fade">
+        <p className="pb-4 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-ink-mute">
           Tools we build with
         </p>
         <div
@@ -43,7 +43,7 @@ export function Partners() {
                 {PARTNERS.map((partner) => (
                   <li
                     key={partner.name}
-                    className="shrink-0 text-sm font-medium tracking-wide text-white/75"
+                    className="shrink-0 text-sm font-medium text-ink-soft"
                   >
                     {partner.name}
                   </li>

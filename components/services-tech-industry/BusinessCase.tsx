@@ -13,7 +13,7 @@ export function BusinessCase({ text }: Props) {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className="w-full"
     >
-      <Card className="relative bg-slate-900 text-white rounded-2xl overflow-hidden shadow-2xl border-l-8 border-amber-500 border-y-0 border-r-0">
+      <Card className="relative bg-night on-dark text-white rounded-2xl overflow-hidden shadow-2xl border-l-8 border-amber-500 border-y-0 border-r-0">
         {/* Animated gradient overlay */}
         <motion.div
           className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"
@@ -50,7 +50,7 @@ export function BusinessCase({ text }: Props) {
         {/* Content with proper padding and text alignment */}
         <CardContent className="relative z-10 px-6 sm:px-8 pt-0 pb-6 sm:pb-8">
           <motion.p
-            className="text-base sm:text-lg text-slate-300 leading-relaxed sm:leading-loose max-w-4xl"
+            className="text-base sm:text-lg text-ink-soft leading-relaxed sm:leading-loose max-w-4xl"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}

@@ -168,8 +168,8 @@ function MagneticButton({
     >
       {variant === "primary" && (
         <>
-          <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-          <span className="absolute inset-0 rounded-xl ring-2 ring-white/20 ring-offset-2 ring-offset-transparent transition-all group-hover:ring-white/40" />
+          <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-ink/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+          <span className="absolute inset-0 rounded-xl ring-2 ring-ink/20 ring-offset-2 ring-offset-transparent transition-all group-hover:ring-ink/30" />
         </>
       )}
       {children}
@@ -200,8 +200,8 @@ export function HeroSection({
     >
       {/* Subtle ambient glow */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute right-0 top-0 h-[600px] w-[600px] rounded-full bg-violet/[0.06] blur-[150px]" />
-        <div className="absolute bottom-0 left-0 h-[400px] w-[400px] rounded-full bg-violet/[0.04] blur-[120px]" />
+        <div className="absolute right-0 top-0 h-[37.5rem] w-[37.5rem] rounded-full bg-violet/[0.06] blur-[150px]" />
+        <div className="absolute bottom-0 left-0 h-[25rem] w-[25rem] rounded-full bg-violet/[0.04] blur-[120px]" />
       </div>
 
       <motion.div
@@ -245,12 +245,12 @@ export function HeroSection({
             {hasMultipleWords ? (
               <>
                 {leadWords}{" "}
-                <span className="bg-linear-to-r from-violet via-violet-soft to-indigo-400 bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-violet via-violet-soft to-violet-soft bg-clip-text text-transparent">
                   {lastWord}
                 </span>
               </>
             ) : (
-              <span className="bg-linear-to-r from-violet via-violet-soft to-indigo-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-violet via-violet-soft to-violet-soft bg-clip-text text-transparent">
                 {lastWord}
               </span>
             )}
@@ -363,7 +363,7 @@ export function HeroSection({
               variants={visualVariants}
               className="relative aspect-[4/3] w-full max-w-lg overflow-hidden rounded-3xl border border-border bg-surface-1 p-2 shadow-2xl"
             >
-              <div className="absolute inset-0 rounded-3xl bg-linear-to-tr from-violet/15 via-transparent to-indigo-500/10" />
+              <div className="absolute inset-0 rounded-3xl bg-linear-to-tr from-violet/15 via-transparent to-primary/10" />
               <Image
                 src={rightImage}
                 alt=""
@@ -518,11 +518,11 @@ function TechVisual({
         transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
       >
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-2">
             <Rocket className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-[11px] font-medium uppercase tracking-wider text-white/70">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-ink-soft">
               Status
             </div>
             <div className="text-base font-bold">Ready to Ship</div>

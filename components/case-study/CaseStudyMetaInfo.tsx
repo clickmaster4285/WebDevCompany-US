@@ -8,7 +8,7 @@ interface CaseStudyMetaInfoProps {
 
 export function CaseStudyMetaInfo({ location, readingTime, lastUpdated }: CaseStudyMetaInfoProps) {
   return (
-    <div className="flex flex-wrap items-center gap-6 mt-4 text-sm text-slate-300">
+    <div className="flex flex-wrap items-center gap-6 mt-4 text-sm text-ink-soft">
       <span className="flex items-center gap-2">
         <MapPin className="h-4 w-4" />
         {location}

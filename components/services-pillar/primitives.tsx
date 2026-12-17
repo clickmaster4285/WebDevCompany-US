@@ -5,8 +5,8 @@ import type { RichText } from "@/data/services-pillar";
 
 export const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-export const primaryBtn = `group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary/85 ${focusRing}`;
-export const secondaryBtn = `inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/20 px-6 text-sm font-semibold text-white transition-colors hover:border-white/45 hover:bg-white/5 ${focusRing}`;
+export const primaryBtn = `group inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary/85 ${focusRing}`;
+export const secondaryBtn = `inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-full border border-ink/20 px-6 text-sm font-semibold text-ink transition-colors hover:border-ink/30 hover:bg-ink/5 ${focusRing}`;
 export const inlineLink = `font-semibold text-primary underline-offset-4 hover:underline ${focusRing}`;
 
 /** Renders text with inline links: strings as text, objects as links. */
@@ -40,10 +40,10 @@ export function SectionHeader({
   return (
     <header className="mb-10 max-w-3xl">
       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
-      <h2 id={id} className="text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
+      <h2 id={id} className="text-3xl font-bold tracking-tight text-ink text-balance sm:text-4xl">
         {title}
       </h2>
-      {lede ? <p className="mt-4 text-base leading-relaxed text-white/70 sm:text-lg">{lede}</p> : null}
+      {lede ? <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">{lede}</p> : null}
     </header>
   );
 }
@@ -52,20 +52,20 @@ export function SectionHeader({
 export function PillarBreadcrumb({ current }: { current: string }) {
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/60">
+      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-ink-mute">
         <li>
-          <Link href="/" className={`hover:text-white ${focusRing}`}>
+          <Link href="/" className={`hover:text-ink ${focusRing}`}>
             Home
           </Link>
         </li>
         <li aria-hidden="true">›</li>
         <li>
-          <Link href="/services" className={`hover:text-white ${focusRing}`}>
+          <Link href="/services" className={`hover:text-ink ${focusRing}`}>
             Services
           </Link>
         </li>
         <li aria-hidden="true">›</li>
-        <li aria-current="page" className="text-white/90">
+        <li aria-current="page" className="text-ink">
           {current}
         </li>
       </ol>

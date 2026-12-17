@@ -34,7 +34,7 @@ function slugify(text: string) {
 
 export function BlogContentRenderer({ content }: BlogContentRendererProps) {
   return (
-    <div className="space-y-10 text-white">
+    <div className="space-y-10 text-ink">
       {content.map((block, index) => {
         if (block.type === "featuredAnswer") {
           return (
@@ -59,7 +59,7 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
                     </div>
                   </div>
 
-                  <p className="mt-7 text-xl font-semibold leading-9 tracking-[-0.01em] text-slate-900 md:text-2xl md:leading-10">
+                  <p className="mt-7 text-xl font-semibold leading-9 tracking-[-0.01em] text-ink md:text-2xl md:leading-10">
                     {block.text}
                   </p>
                 </div>
@@ -73,7 +73,7 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
             <div key={index} className="pt-12">
               <h2
                 id={slugify(block.text)}
-                className="relative inline-block scroll-mt-32 text-3xl font-black leading-tight tracking-[-0.03em] text-white md:text-5xl"
+                className="relative inline-block scroll-mt-32 text-3xl font-black leading-tight tracking-[-0.03em] text-ink md:text-5xl"
               >
                 {block.text}
 
@@ -106,7 +106,7 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
         if (block.type === "paragraph") {
           return (
             <div key={index} className="max-w-3xl">
-              <p className="border-l-2 border-violet/30 pl-6 text-[19px] leading-[2] tracking-[-0.01em] text-white/85">
+              <p className="border-l-2 border-violet/30 pl-6 text-[19px] leading-[2] tracking-[-0.01em] text-ink">
                 {block.text}
               </p>
             </div>
@@ -119,13 +119,13 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
               {block.items.map((item, itemIndex) => (
                 <li
                   key={itemIndex}
-                  className="group flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                  className="group flex gap-4 rounded-2xl border border-border bg-white p-5 shadow-sm"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-950 text-sm font-bold text-white group-hover:bg-violet">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-night on-dark text-sm font-bold text-white group-hover:bg-violet">
                     {String(itemIndex + 1).padStart(2, "0")}
                   </span>
 
-                  <span className="text-lg leading-8 text-slate-900">
+                  <span className="text-lg leading-8 text-ink">
                     {item}
                   </span>
                 </li>
@@ -140,12 +140,12 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
               {block.items.map((item) => (
                 <div
                   key={item}
-                  className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                  className="flex gap-3 rounded-2xl border border-border bg-white p-5 shadow-sm"
                 >
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet text-sm font-bold text-white">
                     ✓
                   </span>
-                  <p className="leading-7 text-slate-900">{item}</p>
+                  <p className="leading-7 text-ink">{item}</p>
                 </div>
               ))}
             </div>
@@ -163,7 +163,7 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
 
             return (
               <section key={index} className="space-y-7">
-                <div className="relative overflow-hidden rounded-[2rem] bg-slate-950 p-8 text-white shadow-[0_26px_80px_rgba(15,23,42,0.22)]">
+                <div className="relative overflow-hidden rounded-[2rem] bg-night on-dark p-8 text-white shadow-[0_26px_80px_rgba(15,23,42,0.22)]">
                   <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-violet/25 blur-3xl" />
 
                   <div className="relative">
@@ -182,40 +182,40 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
                   {block.rows.map((row, rowIndex) => (
                     <article
                       key={rowIndex}
-                      className="group overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-[0_20px_70px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-violet/30 hover:shadow-[0_30px_90px_rgba(124,92,255,0.12)]"
+                      className="group overflow-hidden rounded-[1.75rem] border border-border bg-white shadow-[0_20px_70px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-violet/30 hover:shadow-[0_30px_90px_rgba(180,71,31,0.072)]"
                     >
-                      <div className="flex items-center justify-between bg-slate-950 px-6 py-5 text-white">
+                      <div className="flex items-center justify-between bg-night on-dark px-6 py-5 text-white">
                         <span className="text-xl">
                           {icons[rowIndex] || "✦"}
                         </span>
 
-                        <span className="font-mono text-xs font-black text-white/35">
+                        <span className="font-mono text-xs font-black text-ink-mute">
                           {String(rowIndex + 1).padStart(2, "0")}
                         </span>
                       </div>
 
                       <div className="p-6">
-                        <h3 className="text-2xl font-black tracking-[-0.04em] text-slate-950">
+                        <h3 className="text-2xl font-black tracking-[-0.04em] text-ink">
                           {row[0]}
                         </h3>
 
                         <div className="mt-6 grid gap-3">
-                          <div className="rounded-2xl bg-slate-50 p-4">
+                          <div className="rounded-2xl bg-surface-2 p-4">
                             <p className="text-[10px] font-black uppercase tracking-[0.25em] text-violet">
                               Measure
                             </p>
 
-                            <p className="mt-2 text-sm leading-6 text-slate-600">
+                            <p className="mt-2 text-sm leading-6 text-ink-soft">
                               {row[1]}
                             </p>
                           </div>
 
                           <div className="rounded-2xl border border-violet/10 bg-violet/5 p-4">
-                            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400">
+                            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-ink-mute">
                               Impact
                             </p>
 
-                            <p className="mt-2 text-sm leading-6 text-slate-700">
+                            <p className="mt-2 text-sm leading-6 text-ink-soft">
                               {row[2]}
                             </p>
                           </div>
@@ -234,22 +234,22 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
                 {block.rows.map((row, rowIndex) => (
                   <div
                     key={rowIndex}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                    className="rounded-2xl border border-border bg-white p-5 shadow-sm"
                   >
                     {row.map((cell, cellIndex) => (
                       <div
                         key={cellIndex}
-                        className="border-b border-slate-100 py-3 last:border-b-0"
+                        className="border-b border-border py-3 last:border-b-0"
                       >
-                        <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                        <p className="text-xs font-bold uppercase tracking-widest text-ink-mute">
                           {block.columns[cellIndex]}
                         </p>
 
                         <p
                           className={`mt-1 leading-7 ${
                             cellIndex === 0
-                              ? "font-bold text-slate-950"
-                              : "text-slate-600"
+                              ? "font-bold text-ink"
+                              : "text-ink-soft"
                           }`}
                         >
                           {cell}
@@ -260,11 +260,11 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
                 ))}
               </div>
 
-              <div className="hidden overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-[0_20px_70px_rgba(15,23,42,0.08)] md:block">
+              <div className="hidden overflow-hidden rounded-[1.75rem] border border-border bg-white shadow-[0_20px_70px_rgba(15,23,42,0.08)] md:block">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
                     <thead>
-                      <tr className="bg-slate-950 text-white">
+                      <tr className="bg-night on-dark text-white">
                         {block.columns.map((column) => (
                           <th key={column} className="px-6 py-5 font-bold">
                             {column}
@@ -277,15 +277,15 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
                       {block.rows.map((row, rowIndex) => (
                         <tr
                           key={rowIndex}
-                          className="border-t border-slate-100 transition hover:bg-slate-50"
+                          className="border-t border-border transition hover:bg-surface-2"
                         >
                           {row.map((cell, cellIndex) => (
                             <td
                               key={cellIndex}
                               className={`px-6 py-5 leading-7 ${
                                 cellIndex === 0
-                                  ? "font-bold text-slate-950"
-                                  : "text-slate-600"
+                                  ? "font-bold text-ink"
+                                  : "text-ink-soft"
                               }`}
                             >
                               {cell}
@@ -307,7 +307,7 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
               key={index}
               className="rounded-[2rem] border-l-4 border-violet bg-white p-8 shadow-sm"
             >
-              <p className="text-2xl font-semibold leading-10 text-slate-950">
+              <p className="text-2xl font-semibold leading-10 text-ink">
                 “{block.text}”
               </p>
 
@@ -326,7 +326,7 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
           block.type === "success"
         ) {
           const styles = {
-            info: "border-blue-200 bg-blue-50 text-blue-950",
+            info: "border-primary/30 bg-primary/5 text-night",
             warning: "border-amber-200 bg-amber-50 text-amber-950",
             success: "border-emerald-200 bg-emerald-50 text-emerald-950",
           };
@@ -354,7 +354,7 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
           return (
             <section
               key={index}
-              className="rounded-[2rem] bg-slate-950 p-8 text-white"
+              className="rounded-[2rem] bg-night on-dark p-8 text-white"
             >
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-violet-soft">
                 Highlight
@@ -362,7 +362,7 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
 
               <h3 className="mt-4 text-3xl font-black">{block.title}</h3>
 
-              <p className="mt-4 leading-8 text-white/70">{block.text}</p>
+              <p className="mt-4 leading-8 text-ink-soft">{block.text}</p>
             </section>
           );
         }
@@ -371,18 +371,18 @@ export function BlogContentRenderer({ content }: BlogContentRendererProps) {
           return (
             <section
               key={index}
-              className="rounded-[2rem] bg-gradient-to-br from-violet to-slate-950 p-8 text-white shadow-xl"
+              className="rounded-[2rem] bg-gradient-to-br from-violet to-night p-8 text-white shadow-xl"
             >
               <h3 className="text-3xl font-black">{block.title}</h3>
 
-              <p className="mt-4 max-w-2xl leading-8 text-white/70">
+              <p className="mt-4 max-w-2xl leading-8 text-ink-soft">
                 {block.description}
               </p>
 
               <Link
                 href={block.href}
                 prefetch={block.href === "/" || block.href.startsWith("/#") ? false : undefined}
-                className="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950"
+                className="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-ink"
               >
                 {block.buttonText}
               </Link>

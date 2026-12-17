@@ -55,12 +55,12 @@ export function BlogsGrid({ posts }: { posts: BlogListItem[] }) {
               Blog Library
             </p>
 
-            <h2 className="mt-3 text-3xl font-bold text-white md:text-4xl">
+            <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">
               Latest resources
             </h2>
           </div>
 
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-ink-mute">
             Showing <b>{visibleBlogs.length}</b> of <b>{filtered.length}</b> blogs
           </p>
         </div>
@@ -72,7 +72,7 @@ export function BlogsGrid({ posts }: { posts: BlogListItem[] }) {
         </div>
 
         {visibleBlogs.length === 0 && (
-          <p className="mt-10 text-center text-slate-400">
+          <p className="mt-10 text-center text-ink-mute">
             No articles match &ldquo;{query.trim()}&rdquo;.
           </p>
         )}
@@ -91,7 +91,7 @@ export function BlogsGrid({ posts }: { posts: BlogListItem[] }) {
                   className={`h-10 min-w-10 rounded-full px-4 text-sm font-semibold transition ${
                     isActive
                       ? "bg-violet text-white shadow-lg shadow-violet/20"
-                      : "border border-slate-200 bg-white text-slate-600 hover:border-violet hover:text-violet"
+                      : "border border-border bg-white text-ink-soft hover:border-violet hover:text-violet"
                   }`}
                 >
                   {pageNumber}

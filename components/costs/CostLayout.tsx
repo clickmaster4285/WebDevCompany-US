@@ -12,7 +12,7 @@ type LayoutProps = {
 
 export default function CostsLayout({ children }: LayoutProps) {
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-surface-2 flex flex-col">
       {/* ✅ 1. Nav at the top */}
       <Nav />
 
@@ -23,15 +23,15 @@ export default function CostsLayout({ children }: LayoutProps) {
             <Link 
               href="/"
               prefetch={false}
-              className="text-gray-500 hover:text-blue-600 flex items-center gap-1 whitespace-nowrap"
+              className="text-ink-mute hover:text-primary flex items-center gap-1 whitespace-nowrap"
             >
               <Home className="h-4 w-4" />
               <span>Home</span>
             </Link>
-            <ChevronRight className="h-4 w-4 text-gray-400" />
+            <ChevronRight className="h-4 w-4 text-ink-mute" />
             <Link 
               href="/costs" 
-              className="text-gray-500 hover:text-blue-600 whitespace-nowrap"
+              className="text-ink-mute hover:text-primary whitespace-nowrap"
             >
               Cost Guides
             </Link>

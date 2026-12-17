@@ -12,11 +12,11 @@ export function FeaturedAnswer({ text }: Props) {
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
-      <Card className="relative bg-gradient-to-br from-blue-50 to-white border-l-4 border-blue-600 rounded-r-xl shadow-sm overflow-hidden border-y-0 border-r-0">
+      <Card className="relative bg-gradient-to-br from-primary/5 to-white border-l-4 border-primary rounded-r-xl shadow-sm overflow-hidden border-y-0 border-r-0">
         <CardContent className="p-8 md:p-10">
           {/* Animated Watermark Quote Icon */}
           <motion.svg
-            className="absolute top-4 right-4 w-24 h-24 text-blue-100 opacity-50"
+            className="absolute top-4 right-4 w-24 h-24 text-ink opacity-50"
             fill="currentColor"
             viewBox="0 0 24 24"
             initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
@@ -28,7 +28,7 @@ export function FeaturedAnswer({ text }: Props) {
           </motion.svg>
 
           <motion.p
-            className="relative z-10 text-lg md:text-xl text-slate-800 leading-relaxed font-medium italic"
+            className="relative z-10 text-lg md:text-xl text-ink leading-relaxed font-medium italic"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}

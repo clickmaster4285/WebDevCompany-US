@@ -32,7 +32,7 @@ export function Navbar() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" prefetch={false} className="text-2xl font-bold text-blue-600">
+          <Link href="/" prefetch={false} className="text-2xl font-bold text-primary">
             YourBrand
           </Link>
 
@@ -44,8 +44,8 @@ export function Navbar() {
                 onClick={() => setIsServicesOpen(!isServicesOpen)}
                 className={`flex items-center px-3 py-2 rounded-md transition-colors ${
                   pathname.startsWith('/services') 
-                    ? 'text-blue-600 font-semibold' 
-                    : 'text-gray-700 hover:text-blue-600'
+                    ? 'text-primary font-semibold' 
+                    : 'text-ink-soft hover:text-primary'
                 }`}
                 aria-expanded={isServicesOpen}
               >
@@ -61,13 +61,13 @@ export function Navbar() {
               </button>
 
               {isServicesOpen && (
-                <div className="absolute top-full left-0 mt-2 w-72 md:w-80 bg-white rounded-lg shadow-xl border border-gray-100 py-2 z-50 max-h-[80vh] overflow-y-auto">
+                <div className="absolute top-full left-0 mt-2 w-72 md:w-80 bg-white rounded-lg shadow-xl border border-border py-2 z-50 max-h-[80vh] overflow-y-auto">
                   <Link
                     href="/services"
-                    className={`block px-4 py-2.5 hover:bg-gray-50 text-sm transition-colors border-b border-gray-100 ${
+                    className={`block px-4 py-2.5 hover:bg-surface-2 text-sm transition-colors border-b border-border ${
                       pathname === '/services'
-                        ? 'text-blue-600 font-medium bg-blue-50'
-                        : 'text-gray-700 hover:text-blue-600'
+                        ? 'text-primary font-medium bg-primary/5'
+                        : 'text-ink-soft hover:text-primary'
                     }`}
                     onClick={() => setIsServicesOpen(false)}
                   >
@@ -77,10 +77,10 @@ export function Navbar() {
                     <Link
                       key={service.slug}
                       href={`/${service.slug}`}
-                      className={`block px-4 py-2.5 hover:bg-gray-50 text-sm transition-colors ${
+                      className={`block px-4 py-2.5 hover:bg-surface-2 text-sm transition-colors ${
                         pathname === `/${service.slug}`
-                          ? 'text-blue-600 font-medium bg-blue-50'
-                          : 'text-gray-700 hover:text-blue-600'
+                          ? 'text-primary font-medium bg-primary/5'
+                          : 'text-gray-700 hover:text-primary'
                       }`}
                       onClick={() => setIsServicesOpen(false)}
                     >
@@ -95,8 +95,8 @@ export function Navbar() {
               href="/about" 
               className={`transition-colors ${
                 pathname === '/about' 
-                  ? 'text-blue-600 font-semibold' 
-                  : 'text-gray-700 hover:text-blue-600'
+                  ? 'text-primary font-semibold' 
+                  : 'text-ink-soft hover:text-primary'
               }`}
             >
               About
@@ -105,8 +105,8 @@ export function Navbar() {
               href="/contact" 
               className={`transition-colors ${
                 pathname === '/contact' 
-                  ? 'text-blue-600 font-semibold' 
-                  : 'text-gray-700 hover:text-blue-600'
+                  ? 'text-primary font-semibold' 
+                  : 'text-ink-soft hover:text-primary'
               }`}
             >
               Contact
@@ -115,11 +115,11 @@ export function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 rounded-md hover:bg-gray-100"
+            className="md:hidden p-2 rounded-md hover:bg-surface-2"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-expanded={isMobileMenuOpen}
           >
-            <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6 text-ink-soft" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {isMobileMenuOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               ) : (
@@ -131,17 +131,17 @@ export function Navbar() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-200">
+          <div className="md:hidden py-4 border-t border-border">
             <div className="space-y-3">
               {/* Services Section */}
               <div className="space-y-2">
-                <div className={`font-semibold px-3 ${pathname.startsWith('/services') ? 'text-blue-600' : 'text-gray-900'}`}>Services</div>
+                <div className={`font-semibold px-3 ${pathname.startsWith('/services') ? 'text-primary' : 'text-ink'}`}>Services</div>
                 <Link
                   href="/services"
                   className={`block px-3 py-2 text-sm rounded-md transition-colors ${
                     pathname === '/services'
-                      ? 'text-blue-600 font-medium bg-blue-50'
-                      : 'text-gray-700 hover:bg-gray-50'
+                      ? 'text-primary font-medium bg-primary/5'
+                      : 'text-ink-soft hover:bg-surface-2'
                   }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
@@ -153,7 +153,7 @@ export function Navbar() {
                     href={`/${service.slug}`}
                     className={`block px-3 py-2 text-sm rounded-md transition-colors ${
                       pathname === `/${service.slug}`
-                        ? 'text-blue-600 font-medium bg-blue-50'
+                        ? 'text-primary font-medium bg-primary/5'
                         : 'text-gray-700 hover:bg-gray-50'
                     }`}
                     onClick={() => setIsMobileMenuOpen(false)}
@@ -167,8 +167,8 @@ export function Navbar() {
                 href="/about" 
                 className={`block px-3 py-2 rounded-md transition-colors ${
                   pathname === '/about' 
-                    ? 'text-blue-600 font-semibold bg-blue-50' 
-                    : 'text-gray-700 hover:bg-gray-50'
+                    ? 'text-primary font-semibold bg-primary/5' 
+                    : 'text-ink-soft hover:bg-surface-2'
                 }`}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
@@ -178,8 +178,8 @@ export function Navbar() {
                 href="/contact" 
                 className={`block px-3 py-2 rounded-md transition-colors ${
                   pathname === '/contact' 
-                    ? 'text-blue-600 font-semibold bg-blue-50' 
-                    : 'text-gray-700 hover:bg-gray-50'
+                    ? 'text-primary font-semibold bg-primary/5' 
+                    : 'text-ink-soft hover:bg-surface-2'
                 }`}
                 onClick={() => setIsMobileMenuOpen(false)}
               >

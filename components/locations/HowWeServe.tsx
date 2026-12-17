@@ -18,7 +18,7 @@ const ServiceCard = ({ title, description, delay }: { title: string; description
     whileInView={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5, delay }}
     viewport={{ once: true }}
-    className="glass rounded-2xl p-6 border border-white/5 hover:border-violet/20 transition-all hover:shadow-violet/10 hover:shadow-2xl group"
+    className="glass rounded-2xl p-6 border border-ink/10 hover:border-violet/20 transition-all hover:shadow-violet/10 hover:shadow-2xl group"
   >
     <div className="flex items-start gap-4">
       <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-violet/10 group-hover:bg-violet/20 transition-colors flex items-center justify-center">

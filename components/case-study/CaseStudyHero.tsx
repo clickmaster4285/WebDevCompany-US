@@ -73,7 +73,7 @@ function ElegantShape({
             "absolute inset-0 rounded-full",
             "bg-linear-to-r to-transparent",
             gradient,
-            "backdrop-blur-[2px] border-2 border-white/15",
+            "backdrop-blur-[2px] border-2 border-ink/15",
             "shadow-[0_8px_32px_0_rgba(255,255,255,0.1)]",
             "after:absolute after:inset-0 after:rounded-full",
             "after:bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.2),transparent_70%)]"
@@ -113,7 +113,7 @@ export function CaseStudyHero({
 
   return (
     <div className="relative flex min-h-screen w-full items-center justify-start overflow-hidden bg-background">
-      <div className="absolute inset-0 bg-linear-to-br from-indigo-500/5 via-transparent to-rose-500/5 blur-3xl" />
+      <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-violet-soft/5 blur-3xl" />
 
       <div className="absolute inset-0 overflow-hidden">
         <ElegantShape
@@ -121,7 +121,7 @@ export function CaseStudyHero({
           width={600}
           height={140}
           rotate={12}
-          gradient="from-indigo-500/15"
+          gradient="from-primary/10"
           className="left-[-10%] top-[15%] md:left-[-5%] md:top-[20%]"
         />
 
@@ -130,7 +130,7 @@ export function CaseStudyHero({
           width={500}
           height={120}
           rotate={-15}
-          gradient="from-rose-500/15"
+          gradient="from-primary/10"
           className="right-[-5%] top-[70%] md:right-[0%] md:top-[75%]"
         />
 
@@ -139,7 +139,7 @@ export function CaseStudyHero({
           width={300}
           height={80}
           rotate={-8}
-          gradient="from-violet-500/15"
+          gradient="from-primary/10"
           className="bottom-[5%] left-[5%] md:bottom-[10%] md:left-[10%]"
         />
 
@@ -148,7 +148,7 @@ export function CaseStudyHero({
           width={200}
           height={60}
           rotate={20}
-          gradient="from-amber-500/15"
+          gradient="from-primary/10"
           className="right-[15%] top-[10%] md:right-[20%] md:top-[15%]"
         />
 
@@ -157,7 +157,7 @@ export function CaseStudyHero({
           width={150}
           height={40}
           rotate={-25}
-          gradient="from-cyan-500/15"
+          gradient="from-primary/10"
           className="left-[20%] top-[5%] md:left-[25%] md:top-[10%]"
         />
       </div>
@@ -196,14 +196,14 @@ export function CaseStudyHero({
             className="hero-rise"
           >
             <h1 className="mb-6 text-left text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-              <span className="bg-linear-to-b from-white to-white/80 bg-clip-text text-transparent">
+              <span className="bg-linear-to-b from-ink to-ink/80 bg-clip-text text-transparent">
                 {firstTitlePart}
               </span>
 
               {secondTitlePart && (
                 <>
                   {" "}
-                  <span className="bg-linear-to-r from-indigo-300 via-white/90 to-rose-300 bg-clip-text text-transparent">
+                  <span className="bg-linear-to-r from-primary via-violet-soft to-primary bg-clip-text text-transparent">
                     {secondTitlePart}
                   </span>
                 </>
@@ -230,15 +230,15 @@ export function CaseStudyHero({
             variants={fadeUpVariants}
             initial={false}
             animate="visible"
-            className="hero-rise mt-8 flex items-center gap-2 text-sm text-white/20"
+            className="hero-rise mt-8 flex items-center gap-2 text-sm text-ink-mute"
           >
-            <Circle className="h-2 w-2 fill-rose-500/80" />
+            <Circle className="h-2 w-2 fill-primary" />
             <span className="tracking-wide">Case Study</span>
           </motion.div>
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#030303] via-transparent to-[#030303]/80" />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background via-background/70 to-background/90" />
     </div>
   );
 }

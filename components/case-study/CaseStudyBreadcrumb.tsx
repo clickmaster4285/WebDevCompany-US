@@ -7,16 +7,16 @@ interface CaseStudyBreadcrumbProps {
 
 export function CaseStudyBreadcrumb({ title }: CaseStudyBreadcrumbProps) {
   return (
-    <div className="flex items-center gap-2 text-sm text-white/60 mb-6">
-      <Link href="/" prefetch={false} className="hover:text-white transition-colors">
+    <div className="flex items-center gap-2 text-sm text-ink-mute mb-6">
+      <Link href="/" prefetch={false} className="hover:text-ink transition-colors">
         Home
       </Link>
-      <ChevronRight className="h-3 w-3 text-white/40" />
-      <Link href="/case-studies" className="hover:text-white transition-colors">
+      <ChevronRight className="h-3 w-3 text-ink-mute" />
+      <Link href="/case-studies" className="hover:text-ink transition-colors">
         Case Studies
       </Link>
-      <ChevronRight className="h-3 w-3 text-white/40" />
-      <span className="text-white/80 truncate max-w-[300px]">
+      <ChevronRight className="h-3 w-3 text-ink-mute" />
+      <span className="text-ink-soft truncate max-w-[18.75rem]">
         {title.split('—')[0].trim()}
       </span>
     </div>

@@ -102,7 +102,7 @@ export function Process() {
         className="layout-container px-4 sm:px-6 md:px-12 py-8 md:py-20"
       >
         <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-violet-soft/70">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-violet-500 motion-safe:animate-pulse" />
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
           <span>Execution Process</span>
           <span className="text-ink/30">/ 05 phases</span>
         </div>
@@ -117,11 +117,11 @@ export function Process() {
         <div className="layout-container h-full w-full mx-auto flex items-center px-4 sm:px-6 md:px-12 lg:px-16 py-2 md:py-20">
           
           {/* The visual "Card" */}
-          <div className="relative w-full h-full overflow-hidden rounded-[1.5rem] md:rounded-[3rem] bg-black shadow-2xl">
+          <div className="relative w-full h-full overflow-hidden rounded-[1.5rem] md:rounded-[3rem] bg-night on-dark shadow-2xl">
             <div className="absolute inset-0 flex flex-col md:grid md:grid-cols-2 w-full h-full p-2 md:p-6 gap-2 md:gap-6">
               
               {/* LEFT SIDE: Process image */}
-              <div className="relative w-full h-1/2 md:h-full overflow-hidden rounded-[1rem] md:rounded-[2rem] bg-[#111111] shadow-inner">
+              <div className="relative w-full h-1/2 md:h-full overflow-hidden rounded-[1rem] md:rounded-[2rem] bg-night on-dark shadow-inner">
                 <AnimatePresence initial={false} mode="popLayout">
                   <motion.div
                     key={phase}
@@ -142,7 +142,7 @@ export function Process() {
                 </AnimatePresence>
                 
                 {/* Overlay to hide the baked-in text in the top-left corner. */}
-                <div className="absolute top-0 left-0 w-[45%] h-[25%] bg-gradient-to-br from-black via-black/80 to-transparent pointer-events-none z-10" />
+                <div className="absolute top-0 left-0 w-[45%] h-[25%] bg-gradient-to-br from-night via-black/80 to-transparent pointer-events-none z-10" />
                 
                 {/* General bottom shadow for depth */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
@@ -162,19 +162,19 @@ export function Process() {
                     >
                       <motion.div 
                         variants={itemVariants} 
-                        className="text-mono text-violet-400 mb-2 md:mb-4 font-bold tracking-[0.2em] text-xs md:text-base"
+                        className="text-mono text-primary mb-2 md:mb-4 font-bold tracking-[0.2em] text-xs md:text-base"
                       >
                         PHASE {phases[phase].num}
                       </motion.div>
                       <motion.h3 
                         variants={itemVariants} 
-                        className="text-display text-white text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1.1] mb-2 md:mb-4"
+                        className="text-display text-ink text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1.1] mb-2 md:mb-4"
                       >
                         {phases[phase].label}
                       </motion.h3>
                       <motion.p 
                         variants={itemVariants} 
-                        className="text-white/70 text-xs sm:text-sm md:text-base lg:text-lg leading-relaxed font-light"
+                        className="text-ink-soft text-xs sm:text-sm md:text-base lg:text-lg leading-relaxed font-light"
                       >
                         {phases[phase].desc}
                       </motion.p>
@@ -188,11 +188,11 @@ export function Process() {
             {/* Progress Indicators */}
             <div className="absolute bottom-3 md:bottom-6 left-1/2 -translate-x-1/2 flex gap-2 md:gap-3 z-20 items-center">
               {phases.map((p, i) => (
-                <div key={i} className="relative h-1.5 w-6 rounded-full bg-white/20 overflow-hidden">
+                <div key={i} className="relative h-1.5 w-6 rounded-full bg-surface-2 overflow-hidden">
                   {i === phase && (
                     <motion.div
                       layoutId="phase-indicator"
-                      className="absolute inset-0 rounded-full bg-violet-500 shadow-lg shadow-violet-500/50"
+                      className="absolute inset-0 rounded-full bg-primary shadow-lg shadow-primary/50"
                       transition={{ type: "spring", stiffness: 400, damping: 32 }}
                     />
                   )}

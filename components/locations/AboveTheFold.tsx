@@ -48,7 +48,7 @@ export const AboveTheFold: React.FC<AboveTheFoldProps> = ({
           <div className="mb-6 text-left">
             <Breadcrumb customLabels={{ locations: 'Locations' }} />
           </div>
-          <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full glass border border-white/10">
+          <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full glass border border-ink/10">
             <span className="text-xs font-medium text-ink-mute uppercase tracking-wider">
               Serving {city} & {region}
             </span>
@@ -77,7 +77,7 @@ export const AboveTheFold: React.FC<AboveTheFoldProps> = ({
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 glass text-ink-soft font-semibold rounded-xl border border-white/10 hover:border-white/20 transition-all"
+              className="px-8 py-4 glass text-ink-soft font-semibold rounded-xl border border-ink/10 hover:border-ink/20 transition-all"
             >
               {secondaryCTA}
             </motion.button>
@@ -86,7 +86,7 @@ export const AboveTheFold: React.FC<AboveTheFoldProps> = ({
           <div className="mt-6 flex items-center justify-center gap-2 text-sm text-ink-mute">
             <span className="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
             <span>Serving {city} businesses</span>
-            <span className="text-slate-600">·</span>
+            <span className="text-ink-soft">·</span>
             <span>{primarySectors.slice(0, 3).join(', ')}</span>
           </div>
         </motion.div>

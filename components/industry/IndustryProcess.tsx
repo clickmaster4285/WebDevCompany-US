@@ -41,8 +41,8 @@ export function IndustryProcess({ data }: IndustryProcessProps) {
         transition={{ duration: 0.7, ease: [0.215, 0.61, 0.355, 1] as const }}
         viewport={{ once: true, margin: "-80px" }}
       >
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 text-xs font-medium text-blue-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Process
         </div>
         <h2 className="mb-8 text-2xl font-bold text-ink md:mb-10 md:text-3xl lg:text-4xl text-balance">
@@ -63,7 +63,7 @@ export function IndustryProcess({ data }: IndustryProcessProps) {
               className="group flex gap-4 rounded-2xl border border-border bg-surface-1/50 p-5 transition-all duration-500 hover:border-violet/30 hover:shadow-lg hover:shadow-violet/5 md:p-6"
             >
               <div className="shrink-0">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-violet/10 text-sm font-bold text-violet transition-all duration-300 group-hover:bg-violet group-hover:text-white">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-violet/10 text-sm font-bold text-violet transition-all duration-300 group-hover:bg-violet group-hover:text-ink">
                   {step.number}
                 </div>
               </div>

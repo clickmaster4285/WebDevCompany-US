@@ -122,7 +122,7 @@ export function TestimonialsSection() {
         {ITEMS.map((t, i) => (
           <article
             key={t.name}
-            className="t-card mx-auto grid max-w-[1300px] grid-cols-1 items-center gap-8 md:gap-12 px-4 sm:px-6 md:px-10 lg:grid-cols-[1fr_1.4fr]"
+            className="t-card mx-auto grid max-w-[81.25rem] grid-cols-1 items-center gap-8 md:gap-12 px-4 sm:px-6 md:px-10 lg:grid-cols-[1fr_1.4fr]"
           >
             {/* Image Column */}
             <div

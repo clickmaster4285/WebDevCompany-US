@@ -13,13 +13,13 @@ export function TechnologyFAQ({ faqs }: TechnologyFAQProps) {
       {faqs.map((faq) => (
         <details
           key={faq.question}
-          className="group rounded-2xl border border-slate-200 bg-slate-50 p-4 md:p-5"
+          className="group rounded-2xl border border-border bg-surface-2 p-4 md:p-5"
         >
-          <summary className="cursor-pointer list-none text-sm font-black text-slate-950 md:text-base">
+          <summary className="cursor-pointer list-none text-sm font-black text-ink md:text-base">
             {faq.question}
           </summary>
 
-          <p className="mt-3 text-xs leading-7 text-slate-600 md:mt-4 md:text-sm">
+          <p className="mt-3 text-xs leading-7 text-ink-soft md:mt-4 md:text-sm">
             {faq.answer}
           </p>
         </details>

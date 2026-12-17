@@ -15,25 +15,25 @@ export function TechnologySubPagesSidebar({ parent, subPages }: Props) {
 
   return (
     <aside className="hidden lg:block">
-      <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-[1.35rem] border border-slate-200 bg-white/90 p-4 shadow-[0_18px_60px_rgba(15,23,42,0.07)] backdrop-blur-xl xl:p-5">
+      <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-[1.35rem] border border-border bg-surface-2 p-4 shadow-[0_18px_60px_rgba(15,23,42,0.07)] backdrop-blur-xl xl:p-5">
         {/* Header */}
         <div className="flex items-center justify-between">
           <p className="text-[10px] font-black uppercase tracking-[0.22em] text-violet xl:tracking-[0.25em]">
             Industry Solutions
           </p>
-          <span className="h-1.5 w-1.5 rounded-full bg-violet shadow-[0_0_16px_rgba(124,92,255,0.8)] shrink-0" />
+          <span className="h-1.5 w-1.5 rounded-full bg-violet shadow-[0_0_16px_rgba(180,71,31,0.48)] shrink-0" />
         </div>
 
-        <div className="mt-3 border-b border-slate-100 pb-3">
+        <div className="mt-3 border-b border-border pb-3">
           <div className="flex items-center gap-2 min-w-0">
             <span className="flex h-7 w-7 shrink-0 items-center justify-center text-lg">
               <TechIcon slug={parent.slug} className="h-5 w-5" fallback={parent.icon || "⚙️"} />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-bold text-slate-900 leading-tight truncate">
+              <p className="text-sm font-bold text-ink leading-tight truncate">
                 {parent.title}
               </p>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-ink-mute mt-0.5">
                 {subPages.length} industry applications
               </p>
             </div>
@@ -57,29 +57,29 @@ export function TechnologySubPagesSidebar({ parent, subPages }: Props) {
               >
                 {/* Active indicator */}
                 {isActive && (
-                  <span className="absolute -left-[9px] top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-full bg-violet shadow-[0_0_14px_rgba(124,92,255,0.75)]" />
+                  <span className="absolute -left-[9px] top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-full bg-violet shadow-[0_0_14px_rgba(180,71,31,0.45)]" />
                 )}
 
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white shadow-sm transition-colors group-hover:border-violet/30 group-hover:bg-violet/5 xl:h-8 xl:w-8">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-white shadow-sm transition-colors group-hover:border-violet/30 group-hover:bg-violet/5 xl:h-8 xl:w-8">
                   <TechIcon slug={subPage.slug} className="h-4 w-4 xl:h-5 xl:w-5" fallback={subPage.icon || parent.icon || "⚙️"} />
                 </span>
 
                 <div className="flex-1 min-w-0">
                   <p
                     className={`text-xs font-semibold leading-tight transition-colors line-clamp-2 xl:text-sm ${
-                      isActive ? "text-violet" : "text-slate-700"
+                      isActive ? "text-violet" : "text-ink-soft"
                     } group-hover:text-violet`}
                   >
                     {subPage.title}
                   </p>
-                  <p className="mt-0.5 text-[10px] text-slate-500 line-clamp-1 xl:text-xs">
+                  <p className="mt-0.5 text-[10px] text-ink-mute line-clamp-1 xl:text-xs">
                     {subPage.excerpt}
                   </p>
                 </div>
 
                 <span
                   className={`shrink-0 text-xs transition-colors xl:text-sm ${
-                    isActive ? "text-violet" : "text-slate-300"
+                    isActive ? "text-violet" : "text-ink-soft"
                   } group-hover:text-violet`}
                 >
                   →

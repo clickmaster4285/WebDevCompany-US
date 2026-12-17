@@ -68,7 +68,7 @@ function CardContent({
           src={imageUrl}
           alt={title}
           fill
-          // Parent is `relative` + already sized by `imageHeight` (h-[140px]/h-[200px]),
+          // Parent is `relative` + already sized by `imageHeight` (h-[8.75rem]/h-[12.5rem]),
           // so `fill` tracks that box instead of forcing a static width/height that
           // would fight the card's fluid width in a responsive grid.
           sizes={
@@ -148,7 +148,7 @@ function CardContent({
           </span>
           <div
             className={cn(
-              "flex items-center justify-center rounded-full bg-violet/10 text-violet group-hover:bg-violet group-hover:text-white transition-all duration-300 group-hover:translate-x-0.5",
+              "flex items-center justify-center rounded-full bg-violet/10 text-violet group-hover:bg-violet group-hover:text-ink transition-all duration-300 group-hover:translate-x-0.5",
               compact ? "h-6 w-6" : "h-8 w-8"
             )}
           >
@@ -197,7 +197,7 @@ export function CaseStudyCard({
   imageUrl,
   // Compact mode defaults
   compact = false,
-  imageHeight = compact ? 'h-[140px]' : 'h-[200px]',
+  imageHeight = compact ? 'h-[8.75rem]' : 'h-[12.5rem]',
   contentPadding = compact ? 'p-4' : 'p-6',
   titleSize = compact ? 'text-sm' : 'text-lg',
   descriptionSize = compact ? 'text-xs' : 'text-sm',

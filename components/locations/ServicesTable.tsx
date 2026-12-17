@@ -66,7 +66,7 @@ export const ServicesTable: React.FC<ServicesTableProps> = ({ services, city, re
               transition={{ duration: 0.4, delay: index * 0.06 }}
               viewport={{ once: true }}
               whileHover={{ y: -6 }}
-              className="group relative glass rounded-2xl border border-white/5 overflow-hidden hover:border-violet/30 transition-all duration-300 hover:shadow-xl hover:shadow-violet/10"
+              className="group relative glass rounded-2xl border border-ink/10 overflow-hidden hover:border-violet/30 transition-all duration-300 hover:shadow-xl hover:shadow-violet/10"
             >
               <Link href={item.href} className="block p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet">
               {/* Decorative glow on hover */}
@@ -89,7 +89,7 @@ export const ServicesTable: React.FC<ServicesTableProps> = ({ services, city, re
                 {item.description}
               </p>
 
-              <div className="relative pt-4 border-t border-white/5">
+              <div className="relative pt-4 border-t border-ink/10">
                 <p className="text-xs uppercase tracking-wider text-ink-mute mb-1.5 font-medium">
                   For {city} Businesses
                 </p>

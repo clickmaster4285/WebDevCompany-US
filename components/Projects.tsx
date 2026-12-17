@@ -19,7 +19,7 @@ const projects = [
   title: "Web Design",
   tag: "UI/UX · Modern Web Experiences",
   year: "2025",
-  color: "from-[#0F172A] via-[#1E293B] to-[#0F172A]",
+  color: "from-night via-night to-night",
   grid: "grid-cols-12 grid-rows-6",
   video: WebDesign,
 },
@@ -27,7 +27,7 @@ const projects = [
     title: "Web Development",
   tag: "Frontend · Backend Systems",
     year: "2025",
-    color: "from-[#0F172A] via-[#1E293B] to-[#0F172A]",
+    color: "from-night via-night to-night",
     grid: "grid-cols-8 grid-rows-8",
     video: WebDev,
   },
@@ -35,7 +35,7 @@ const projects = [
   title: "AI Solutions",
   tag: "Artificial Intelligence · Product Systems",
   year: "2024",
-  color: "from-[#0F172A] via-[#1E293B] to-[#0F172A]",
+  color: "from-night via-night to-night",
   grid: "grid-cols-10 grid-rows-6",
   video: AiVideo,
 },
@@ -43,7 +43,7 @@ const projects = [
   title: "Security Systems",
   tag: "Cybersecurity · SaaS Infrastructure",
   year: "2024",
-  color: "from-[#0F172A] via-[#1E293B] to-[#0F172A]",
+  color: "from-night via-night to-night",
   grid: "grid-cols-12 grid-rows-8",
   video: Security,
 },
@@ -128,7 +128,7 @@ function ProjectShot({
           className={`absolute inset-0 grid ${project.grid} gap-1 p-1 opacity-20`}
         >
           {Array.from({ length: 60 }).map((_, i) => (
-            <div key={i} className="bg-black/40 rounded" />
+            <div key={i} className="bg-ink/5 rounded" />
           ))}
         </div>
 
@@ -139,7 +139,7 @@ function ProjectShot({
         />
 
         {/* ── NUMBER WATERMARK ── */}
-        <div className="absolute bottom-6 right-8 text-display text-white/10 text-[18vw] md:text-[12vw] leading-none z-20">
+        <div className="absolute bottom-6 right-8 text-display text-ink-mute text-[18vw] md:text-[12vw] leading-none z-20">
           {String(index + 1).padStart(2, "0")}
         </div>
 
@@ -148,16 +148,16 @@ function ProjectShot({
           style={{ y: textY }}
           className="absolute left-8 md:left-16 bottom-12 md:bottom-20 max-w-2xl z-20"
         >
-          <div className="text-mono text-white/70 mb-3">
+          <div className="text-mono text-ink-soft mb-3">
             {project.tag} · {project.year}
           </div>
-          <div className="text-display text-white text-[10vw] md:text-[6vw] leading-none">
+          <div className="text-display text-ink text-[10vw] md:text-[6vw] leading-none">
             {project.title}
           </div>
         </motion.div>
 
         {/* ── CASE STUDY LINK ── */}
-        <div className="absolute top-6 right-8 text-mono text-white/60 z-20">
+        <div className="absolute top-6 right-8 text-mono text-ink-mute z-20">
           ↗ case study
         </div>
       </motion.div>
@@ -169,11 +169,11 @@ export function Projects() {
   return (
     <section id="projects" className="relative bg-background">
      <div className="layout-container px-4 sm:px-6 md:px-12 py-8 md:py-20 bg-transparent">
-  <h2 className="text-display max-w-3xl text-[clamp(1.8rem,5vw,4rem)] text-white" style={{ backgroundColor: 'transparent' }}>
+  <h2 className="text-display max-w-3xl text-[clamp(1.8rem,5vw,4rem)] text-ink" style={{ backgroundColor: 'transparent' }}>
     Recent <span className="text-violet-soft">Work</span>
   </h2>
 
-  <p className="mt-4 max-w-xl text-base text-white/60">
+  <p className="mt-4 max-w-xl text-base text-ink-mute">
     A few real projects and the results they brought our clients.
   </p>
 </div>
