@@ -8,7 +8,7 @@ import { submitLead } from "@/lib/leads";
 const NEEDS = ["New website", "Web application", "Online store", "Website redesign", "Not sure yet"];
 
 const FIELD =
-  "w-full rounded-md border border-ink/10 bg-white/60 px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-mute/70 transition-colors focus:border-primary focus:bg-white/90 focus:outline-none focus:ring-2 focus:ring-primary/20";
+  "w-full rounded-md border border-white/60 bg-white/30 px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-mute/70 transition-colors focus:border-primary focus:bg-white/90 focus:outline-none focus:ring-2 focus:ring-primary/20";
 const LABEL = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft";
 
 /** Short enquiry form for the homepage hero. Posts to the same CRM as /contact. */
@@ -107,7 +107,7 @@ export function HeroLeadForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="group inline-flex min-h-[3rem] w-full items-center justify-center gap-2 rounded-md bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-70 sm:text-base"
+        className="group inline-flex min-h-[3rem] w-full items-center justify-center gap-2 rounded-md border border-white/40 bg-primary/80 px-6 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_30px_-12px_rgba(180,71,31,0.6)] backdrop-blur-md transition-colors hover:bg-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-70 sm:text-base"
       >
         {status === "sending" ? (
           <>

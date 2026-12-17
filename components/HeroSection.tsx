@@ -4,7 +4,7 @@ import { Phone } from "lucide-react";
 import { HeroLeadForm } from "./HeroLeadForm";
 
 // Editorial hero: serif headline with a terracotta italic line and intro copy
-// on the left, the enquiry form on the right, glass-cube artwork behind. The text never moves
+// on the left, the enquiry form (frosted glass) on the right. The text never moves
 // (no entrance or float animation: it is the LCP element and motion behind or
 // on it was uncomfortable to read). Only the corner gems sway, and the art
 // fades in once on load.
@@ -17,16 +17,6 @@ export function HeroSection() {
     >
       {/* Decorative layer */}
       <div aria-hidden="true" className="art-in pointer-events-none absolute inset-0 -z-10">
-        <Image
-          src="/images/clients/glass-cube-chain.png"
-          alt=""
-          width={1448}
-          height={1086}
-          priority
-          sizes="(min-width: 1024px) 60vw, 130vw"
-          quality={90}
-          className="absolute left-[54%] top-[54%] w-[min(130vw,46rem)] lg:left-[66%] lg:top-[58%] lg:w-[min(60vw,52rem)] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-30 saturate-[0.8] sm:opacity-45 lg:opacity-[0.55]"
-        />
         <Image
           src="/images/clients/glass-gem.png"
           alt=""
@@ -80,14 +70,21 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right: enquiry form */}
-          <div className="rounded-2xl border border-white/70 bg-white/45 p-6 shadow-[0_30px_80px_-40px_rgba(31,26,22,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] ring-1 ring-ink/[0.06] backdrop-blur-xl backdrop-saturate-150 sm:p-8">
+          {/* Right: enquiry form on frosted glass, with soft colour behind it to show through */}
+          <div className="relative">
+          <div aria-hidden="true" className="pointer-events-none absolute -inset-10 -z-10">
+            <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-[#D06A40]/45 blur-[70px]" />
+            <div className="absolute bottom-6 left-0 h-64 w-64 rounded-full bg-[#E9B48F]/60 blur-[70px]" />
+            <div className="absolute left-1/3 top-1/3 h-40 w-40 rounded-full bg-primary/35 blur-[60px]" />
+          </div>
+          <div className="rounded-2xl border border-white/60 bg-white/[0.12] p-6 shadow-[0_30px_80px_-40px_rgba(31,26,22,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] ring-1 ring-ink/[0.06] backdrop-blur-xl backdrop-saturate-150 sm:p-8">
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-primary">Free estimate</p>
             <h2 className="mt-2 text-[1.7rem] leading-tight text-ink">
               Tell us about your <em>project</em>
             </h2>
             <p className="mt-2 mb-6 text-sm text-ink-soft">No obligation. We reply with next steps and a cost estimate.</p>
             <HeroLeadForm />
+          </div>
           </div>
         </div>
       </div>
