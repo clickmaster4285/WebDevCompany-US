@@ -1,12 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Phone } from "lucide-react";
+import { HeroLeadForm } from "./HeroLeadForm";
 
-// Editorial hero: serif headline with a terracotta italic line, glass-cube
-// artwork behind the centre, intro copy on the right. The text never moves
+// Editorial hero: serif headline with a terracotta italic line and intro copy
+// on the left, the enquiry form on the right, glass-cube artwork behind. The text never moves
 // (no entrance or float animation: it is the LCP element and motion behind or
 // on it was uncomfortable to read). Only the corner gems sway, and the art
 // fades in once on load.
-// "Get a free estimate" goes to the contact page, which holds the enquiry form.
+// The form posts to the same CRM as /contact (see lib/leads.ts).
 export function HeroSection() {
   return (
     <section
@@ -23,7 +25,7 @@ export function HeroSection() {
           priority
           sizes="(min-width: 1024px) 60vw, 130vw"
           quality={90}
-          className="absolute left-[54%] top-[54%] w-[min(130vw,46rem)] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-30 saturate-[0.8] sm:opacity-45 lg:opacity-[0.55]"
+          className="absolute left-[54%] top-[54%] w-[min(130vw,46rem)] lg:left-[66%] lg:top-[58%] lg:w-[min(60vw,52rem)] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-30 saturate-[0.8] sm:opacity-45 lg:opacity-[0.55]"
         />
         <Image
           src="/images/clients/glass-gem.png"
@@ -46,8 +48,8 @@ export function HeroSection() {
       </div>
 
       <div className="layout-container w-full px-4 sm:px-6 md:px-10">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-start">
-          {/* Left: eyebrow, headline, CTAs */}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+          {/* Left: eyebrow, headline, intro, CTAs */}
           <div>
             <p className="mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-primary">
               USA web development company
@@ -55,40 +57,37 @@ export function HeroSection() {
             <h1 className="text-[clamp(2.6rem,1.2rem+4vw,4.4rem)] leading-[1.02] text-ink">
               Custom web development that <em>wins US customers</em>
             </h1>
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
+              ClickMasters designs, builds and supports fast, secure websites,
+              web applications and online stores for US startups and growing
+              companies, with one point of contact from kickoff to launch.
+            </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Link
-                href="/contact"
-                className="group inline-flex min-h-[3rem] items-center gap-2 rounded-md bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                Get a free estimate
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-              </Link>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
                 href="#work"
                 className="inline-flex min-h-[3rem] items-center rounded-md border border-ink/25 bg-surface-1/70 px-6 text-sm font-semibold text-ink transition-colors hover:border-ink/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 See our work
               </Link>
+              <a
+                href="tel:+13252024074"
+                className="inline-flex min-h-[3rem] items-center gap-2 rounded-md px-3 text-sm font-semibold text-ink-soft transition-colors hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                Call +1 325 202 4074
+              </a>
             </div>
           </div>
 
-          {/* Right: intro + phone */}
-          <div className="lg:pt-24 lg:text-right">
-            <p className="text-base leading-relaxed text-ink-soft lg:ml-auto lg:max-w-sm">
-              ClickMasters designs, builds and supports fast, secure websites,
-              web applications and online stores for US startups and growing
-              companies, with one point of contact from kickoff to launch.
-            </p>
-            <p className="mt-6 text-sm text-ink-mute">
-              Prefer to talk?{" "}
-              <a
-                href="tel:+13252024074"
-                className="font-semibold text-primary underline-offset-4 hover:underline"
-              >
-                Call +1 325 202 4074
-              </a>
-            </p>
+          {/* Right: enquiry form */}
+          <div className="rounded-2xl border border-white/70 bg-white/45 p-6 shadow-[0_30px_80px_-40px_rgba(31,26,22,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] ring-1 ring-ink/[0.06] backdrop-blur-xl backdrop-saturate-150 sm:p-8">
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-primary">Free estimate</p>
+            <h2 className="mt-2 text-[1.7rem] leading-tight text-ink">
+              Tell us about your <em>project</em>
+            </h2>
+            <p className="mt-2 mb-6 text-sm text-ink-soft">No obligation. We reply with next steps and a cost estimate.</p>
+            <HeroLeadForm />
           </div>
         </div>
       </div>
