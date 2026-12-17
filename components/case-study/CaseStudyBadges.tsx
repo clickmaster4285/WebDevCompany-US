@@ -13,7 +13,7 @@ export function CaseStudyBadges({ category, status, contract }: CaseStudyBadgesP
         {category}
       </Badge>
       {status && (
-        <Badge variant="outline" className="bg-green-500/20 text-green-300 border-green-400/30 px-3 py-1 text-xs font-medium">
+        <Badge variant="outline" className="bg-[#E7EEE2] text-[#2F5D34] border-[#2F5D34]/25 px-3 py-1 text-xs font-medium">
           {status}
         </Badge>
       )}

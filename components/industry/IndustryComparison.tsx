@@ -73,9 +73,9 @@ export function IndustryComparison({ data }: IndustryComparisonProps) {
 
               <div className="space-y-3 text-sm">
                 <div className="flex items-start gap-3 rounded-xl border border-emerald-500/10 bg-emerald-500/5 p-3">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2F5D34]" />
                   <span className="text-ink-soft">
-                    <span className="mb-0.5 block font-medium text-emerald-400">Works</span>
+                    <span className="mb-0.5 block font-medium text-[#2F5D34]">Works</span>
                     {option.whereWorks}
                   </span>
                 </div>

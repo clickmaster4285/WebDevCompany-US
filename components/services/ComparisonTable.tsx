@@ -179,7 +179,7 @@ export function ComparisonTable({ heading, intro, options }: ComparisonTableProp
                   <div className="relative z-10 flex flex-1 flex-col gap-3">
                     {/* Where it works */}
                     <div className="flex items-start gap-3 rounded-xl bg-emerald-500/[0.04] px-3.5 py-3 ring-1 ring-inset ring-emerald-500/10">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-[#2F5D34]">
                         <Check className="h-3 w-3" aria-hidden="true" />
                       </span>
                       <span className="text-sm leading-relaxed text-ink-soft">

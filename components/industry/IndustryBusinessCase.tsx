@@ -64,9 +64,9 @@ export function IndustryBusinessCase({ data }: IndustryBusinessCaseProps) {
               <motion.div
                 key={index}
                 variants={cardVariants}
-                className="group flex items-center gap-3.5 rounded-xl border border-border bg-surface-1/50 p-4 transition-all duration-500 hover:border-emerald-400/30 hover:shadow-lg hover:shadow-emerald-500/5 md:p-5"
+                className="group flex items-center gap-3.5 rounded-xl border border-border bg-surface-1/50 p-4 transition-all duration-500 hover:border-[#2F5D34]/30 hover:shadow-lg hover:shadow-emerald-500/5 md:p-5"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400 transition-all duration-300 group-hover:bg-emerald-400 group-hover:text-ink">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-[#2F5D34] transition-all duration-300 group-hover:bg-[#2F5D34] group-hover:text-white">
                   <Icon className="h-5 w-5" />
                 </div>
                 <span className="text-sm text-ink-soft transition-colors group-hover:text-ink">
