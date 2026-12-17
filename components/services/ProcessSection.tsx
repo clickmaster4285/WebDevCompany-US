@@ -87,8 +87,8 @@ export function ProcessSection({ heading, steps }: ProcessSectionProps) {
     <section className="relative overflow-hidden bg-background py-20 md:py-24">
       {/* ── Ambient Background Effects ── */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute right-0 top-0 h-[500px] w-[500px] rounded-full bg-violet/[0.04] blur-[150px]" />
-        <div className="absolute bottom-0 left-0 h-[400px] w-[400px] rounded-full bg-violet/[0.03] blur-[120px]" />
+        <div className="absolute right-0 top-0 h-[31.25rem] w-[31.25rem] rounded-full bg-violet/[0.04] blur-[150px]" />
+        <div className="absolute bottom-0 left-0 h-[25rem] w-[25rem] rounded-full bg-violet/[0.03] blur-[120px]" />
       </div>
 
       {!shouldReduceMotion && (
@@ -98,7 +98,7 @@ export function ProcessSection({ heading, steps }: ProcessSectionProps) {
             duration={18}
           />
           <FloatingOrb
-            className="-right-20 bottom-1/4 h-72 w-72 bg-indigo-500/5"
+            className="-right-20 bottom-1/4 h-72 w-72 bg-primary/5"
             duration={22}
             delay={4}
           />
@@ -109,7 +109,7 @@ export function ProcessSection({ heading, steps }: ProcessSectionProps) {
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.015]"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(31,26,22,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(31,26,22,0.05) 1px, transparent 1px)`,
           backgroundSize: "56px 56px",
         }}
       />
@@ -175,7 +175,7 @@ export function ProcessSection({ heading, steps }: ProcessSectionProps) {
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-violet/[0.03] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                   {/* Top accent line */}
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-violet/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-[0.125rem] bg-gradient-to-r from-transparent via-violet/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                   {/* Number badge */}
                   <div className="relative z-10 mb-5 flex items-center gap-3">
@@ -190,7 +190,7 @@ export function ProcessSection({ heading, steps }: ProcessSectionProps) {
                   {/* Content */}
                   <div className="relative z-10">
                     <div className="mb-3 flex items-center gap-2.5">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet/10 text-violet ring-1 ring-inset ring-violet/20 transition-all duration-500 group-hover:bg-violet group-hover:text-white">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet/10 text-violet ring-1 ring-inset ring-violet/20 transition-all duration-500 group-hover:bg-violet group-hover:text-ink">
                         <Icon className="h-4 w-4" />
                       </div>
                       <h3 className="text-lg font-semibold text-ink md:text-xl">

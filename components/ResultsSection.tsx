@@ -15,7 +15,7 @@ export function ResultsSection() {
           Reach the desk for <span className="text-violet-soft">your market.</span>
         </h2>
 
-        <div className="mt-12 md:mt-20 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-white/8 bg-white/8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 md:mt-20 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-ink/10 bg-surface-1 sm:grid-cols-2 lg:grid-cols-4">
           {FACTS.map((fact, i) => (
             <Link
               key={fact.label}

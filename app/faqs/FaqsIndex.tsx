@@ -60,14 +60,14 @@ export default function FAQsPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <section className="relative overflow-hidden bg-background px-6 pb-20 pt-36 text-white">
+      <section className="relative overflow-hidden bg-background px-6 pb-20 pt-36 text-ink">
         <div className="pointer-events-none absolute -right-24 top-24 h-80 w-80 rounded-full bg-violet/30 blur-3xl" />
-        <div className="pointer-events-none absolute -left-24 bottom-10 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+        <div className="pointer-events-none absolute -left-24 bottom-10 h-80 w-80 rounded-full bg-surface-1 blur-3xl" />
 
         <div className="relative layout-container px-4 sm:px-6 md:px-18">
           {/* Breadcrumb */}
           <div className="mb-6">
-            <div className="inline-flex rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2 backdrop-blur-sm">
+            <div className="inline-flex rounded-xl border border-ink/10 bg-surface-1 px-4 py-2 backdrop-blur-sm">
               <Breadcrumb
                 customLabels={{
                   faqs: "FAQs",
@@ -80,23 +80,23 @@ export default function FAQsPage() {
           <div className="mt-6 grid items-center gap-8 md:gap-12 md:grid-cols-[1fr_1fr] lg:grid-cols-[1fr_520px]">
             {/* Left Column: Content */}
             <div className="w-full min-w-0">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-white/80">
+              <span className="inline-flex items-center gap-2 rounded-full bg-surface-1 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-ink-soft">
                 <Sparkles className="h-4 w-4" />
                 FAQs
               </span>
 
-              <h1 className="mt-7 text-4xl font-black leading-[1.02] tracking-[-0.055em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-7 text-4xl font-black leading-[1.02] tracking-[-0.055em] text-ink sm:text-5xl lg:text-6xl">
                 Frequently Asked Questions
               </h1>
 
-              <p className="mt-6 max-w-3xl text-base leading-8 text-white/70 sm:text-lg">
+              <p className="mt-6 max-w-3xl text-base leading-8 text-ink-soft sm:text-lg">
                 Straight answers to common questions about our services, process,
                 and how we help businesses grow online.
               </p>
 
               <div className="mt-8 w-full max-w-md">
-                <div className="relative rounded-2xl border border-white/10 bg-white/10 p-2 backdrop-blur">
-                  <Search className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-white/45" />
+                <div className="relative rounded-2xl border border-ink/10 bg-surface-1 p-2 backdrop-blur">
+                  <Search className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-mute" />
 
                   <input
                     type="text"
@@ -104,14 +104,14 @@ export default function FAQsPage() {
                     onChange={handleSearch}
                     aria-label="Search questions"
                     placeholder="Search questions..."
-                    className="w-full rounded-xl bg-white px-12 py-4 text-sm font-semibold text-slate-950 outline-none placeholder:text-slate-400"
+                    className="w-full rounded-xl bg-white px-12 py-4 text-sm font-semibold text-ink outline-none placeholder:text-ink-mute"
                   />
 
                   {searchTerm && (
                     <button
                       type="button"
                       onClick={() => setSearchTerm("")}
-                      className="absolute right-5 top-1/2 -translate-y-1/2 rounded-full bg-slate-100 p-1 text-slate-500 transition hover:bg-slate-200 hover:text-slate-900"
+                      className="absolute right-5 top-1/2 -translate-y-1/2 rounded-full bg-surface-2 p-1 text-ink-mute transition hover:bg-slate-200 hover:text-ink"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -119,7 +119,7 @@ export default function FAQsPage() {
                 </div>
 
                 {searchTerm && (
-                  <p className="mt-3 text-sm text-white/55">
+                  <p className="mt-3 text-sm text-ink-mute">
                     Found {filteredFaqs.length} result
                     {filteredFaqs.length !== 1 ? "s" : ""}
                   </p>
@@ -129,14 +129,14 @@ export default function FAQsPage() {
 
             {/* Right Column: Image with Animations */}
             <motion.div
-              className="relative flex justify-center items-center w-full h-full min-h-[400px]"
+              className="relative flex justify-center items-center w-full h-full min-h-[25rem]"
               initial={{ opacity: 0, y: 35, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.8, ease: "easeOut" as const }}
             >
               {/* Glowing Background Blur */}
               <motion.div
-                className="absolute inset-0 rounded-[2.5rem] bg-violet-600/20 blur-3xl"
+                className="absolute inset-0 rounded-[2.5rem] bg-primary/20 blur-3xl"
                 animate={{
                   scale: [1, 1.08, 1],
                   opacity: [0.55, 0.85, 0.55],
@@ -174,7 +174,7 @@ export default function FAQsPage() {
                   quality={60}
                   priority
                   fetchPriority="high"
-                  className="h-auto w-full max-w-[520px] rounded-[2rem] object-contain drop-shadow-[0_35px_90px_rgba(0,0,0,0.35)]"
+                  className="h-auto w-full max-w-[32.5rem] rounded-[2rem] object-contain drop-shadow-[0_35px_90px_rgba(0,0,0,0.35)]"
                 />
               </motion.div>
             </motion.div>
@@ -188,18 +188,18 @@ export default function FAQsPage() {
             FAQ Library
           </p>
 
-          <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-white-950 md:text-4xl">
+          <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-ink md:text-4xl">
             Choose a question
           </h2>
         </div>
 
         {filteredFaqs.length === 0 ? (
-          <div className="rounded-[2rem] border border-slate-200 bg-white p-10 text-center">
-            <p className="text-lg font-black text-slate-950">
+          <div className="rounded-[2rem] border border-border bg-white p-10 text-center">
+            <p className="text-lg font-black text-ink">
               No questions found
             </p>
 
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-ink-mute">
               Try adjusting your search.
             </p>
           </div>
@@ -211,16 +211,16 @@ export default function FAQsPage() {
                 href={`/faqs/${item.slug}`}
                 className="group block h-full"
               >
-                <article className="relative flex min-h-[132px] items-center overflow-hidden rounded-2xl border border-slate-200 bg-white px-7 py-6 shadow-[0_12px_35px_rgba(15,23,42,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-violet/30 hover:shadow-[0_22px_60px_rgba(124,92,255,0.12)]">
+                <article className="relative flex min-h-[8.25rem] items-center overflow-hidden rounded-2xl border border-border bg-white px-7 py-6 shadow-[0_12px_35px_rgba(15,23,42,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-violet/30 hover:shadow-[0_22px_60px_rgba(180,71,31,0.072)]">
                   <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                     <div className="absolute -left-20 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-violet/10 blur-3xl" />
                   </div>
 
-                  <div className="relative mr-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-950 transition-all duration-300 group-hover:border-violet group-hover:bg-violet group-hover:text-white">
+                  <div className="relative mr-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-surface-2 text-ink transition-all duration-300 group-hover:border-violet group-hover:bg-violet group-hover:text-ink">
                     <ChevronRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </div>
 
-                  <h3 className="relative text-[21px] font-black leading-[1.18] tracking-[-0.035em] text-slate-950 transition-colors duration-300 group-hover:text-violet">
+                  <h3 className="relative text-[21px] font-black leading-[1.18] tracking-[-0.035em] text-ink transition-colors duration-300 group-hover:text-violet">
                     {item.title}
                   </h3>
                 </article>
@@ -229,7 +229,7 @@ export default function FAQsPage() {
           </div>
         )}
 
-        <div className="mt-12 overflow-hidden rounded-[2rem] bg-slate-950 p-8 text-white shadow-2xl md:p-10">
+        <div className="mt-12 overflow-hidden rounded-[2rem] bg-night on-dark p-8 text-white shadow-2xl md:p-10">
           <div className="mx-auto max-w-3xl text-center">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-violet/15 text-violet">
               <MessageCircle className="h-8 w-8" />
@@ -239,7 +239,7 @@ export default function FAQsPage() {
               Have a question that’s not listed here?
             </h2>
 
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/65">
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-ink-soft">
               Reach out to our team and we will help you understand the best
               next step for your project.
             </p>
@@ -255,7 +255,7 @@ export default function FAQsPage() {
 
               <a
                 href="tel:+13252024074"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-6 py-3 text-sm font-black text-white transition hover:bg-white/15"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-surface-1 px-6 py-3 text-sm font-black text-ink transition hover:bg-ink/10"
               >
                 <Calendar className="h-4 w-4" />
                 Call +1 325 202 4074
@@ -270,7 +270,7 @@ export default function FAQsPage() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
-          className="fixed bottom-24 right-8 z-40 rounded-full border border-slate-200 bg-white p-3 text-slate-700 shadow-lg transition hover:scale-105 hover:text-violet"
+          className="fixed bottom-24 right-8 z-40 rounded-full border border-border bg-white p-3 text-ink-soft shadow-lg transition hover:scale-105 hover:text-violet"
         >
           <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </button>

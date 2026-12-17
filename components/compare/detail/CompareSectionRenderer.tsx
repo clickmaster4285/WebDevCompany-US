@@ -14,18 +14,18 @@ export function CompareSectionRenderer({
   return (
     <section
       id={createCompareSectionId(section.heading)}
-      className="scroll-mt-24 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_14px_45px_rgba(15,23,42,0.045)] md:p-8"
+      className="scroll-mt-24 rounded-[2rem] border border-border bg-white p-6 shadow-[0_14px_45px_rgba(15,23,42,0.045)] md:p-8"
     >
-      <p className="font-mono text-xs font-black text-slate-500">
+      <p className="font-mono text-xs font-black text-ink-mute">
         / {String(index + 1).padStart(2, "0")}
       </p>
 
-      <h2 className="mt-3 text-3xl font-black leading-tight tracking-[-0.04em] text-slate-950 md:text-4xl">
+      <h2 className="mt-3 text-3xl font-black leading-tight tracking-[-0.04em] text-ink md:text-4xl">
         {section.heading}
       </h2>
 
       {section.subheading && (
-        <p className="mt-3 max-w-3xl text-base leading-7 text-slate-500">
+        <p className="mt-3 max-w-3xl text-base leading-7 text-ink-mute">
           {section.subheading}
         </p>
       )}
@@ -35,7 +35,7 @@ export function CompareSectionRenderer({
           {section.content.split("\n\n").map((paragraph: string) => (
             <p
               key={paragraph}
-              className="text-[15px] leading-8 text-slate-600"
+              className="text-[15px] leading-8 text-ink-soft"
             >
               {paragraph}
             </p>
@@ -51,13 +51,13 @@ export function CompareSectionRenderer({
             {section.steps.map((step: string, stepIndex: number) => (
               <div
                 key={step}
-                className="relative rounded-2xl border border-slate-200 bg-slate-50 p-5 md:grid md:grid-cols-[70px_1fr] md:gap-4"
+                className="relative rounded-2xl border border-border bg-surface-2 p-5 md:grid md:grid-cols-[70px_1fr] md:gap-4"
               >
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-violet text-sm font-black text-white md:mb-0">
                   {stepIndex + 1}
                 </div>
 
-                <p className="text-sm font-bold leading-7 text-slate-700">
+                <p className="text-sm font-bold leading-7 text-ink-soft">
                   {step}
                 </p>
               </div>
@@ -76,7 +76,7 @@ export function CompareSectionRenderer({
                     Challenge
                   </p>
 
-                  <p className="mt-3 text-sm font-semibold leading-7 text-slate-700">
+                  <p className="mt-3 text-sm font-semibold leading-7 text-ink-soft">
                     {section.challenge}
                   </p>
                 </div>
@@ -88,7 +88,7 @@ export function CompareSectionRenderer({
                     Solution
                   </p>
 
-                  <p className="mt-3 text-sm font-semibold leading-7 text-slate-700">
+                  <p className="mt-3 text-sm font-semibold leading-7 text-ink-soft">
                     {section.solution}
                   </p>
                 </div>
@@ -108,13 +108,13 @@ export function CompareSectionRenderer({
           {section.faqs.map((faq: any) => (
             <details
               key={faq.question}
-              className="rounded-2xl border border-slate-200 bg-slate-50 p-5"
+              className="rounded-2xl border border-border bg-surface-2 p-5"
             >
-              <summary className="cursor-pointer list-none text-base font-black text-slate-950">
+              <summary className="cursor-pointer list-none text-base font-black text-ink">
                 {faq.question}
               </summary>
 
-              <p className="mt-4 text-sm leading-7 text-slate-600">
+              <p className="mt-4 text-sm leading-7 text-ink-soft">
                 {faq.answer}
               </p>
             </details>
@@ -134,7 +134,7 @@ export function CompareSectionRenderer({
           {section.secondaryCTA && (
             <Link
               href="/contact"
-              className="rounded-full border border-slate-200 bg-slate-50 px-6 py-3 text-sm font-black text-slate-700 transition hover:border-violet hover:text-violet"
+              className="rounded-full border border-border bg-surface-2 px-6 py-3 text-sm font-black text-ink-soft transition hover:border-violet hover:text-violet"
             >
               {section.secondaryCTA}
             </Link>

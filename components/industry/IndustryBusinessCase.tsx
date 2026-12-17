@@ -40,8 +40,8 @@ export function IndustryBusinessCase({ data }: IndustryBusinessCaseProps) {
         transition={{ duration: 0.7, ease: [0.215, 0.61, 0.355, 1] as const }}
         viewport={{ once: true, margin: "-80px" }}
       >
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1.5 text-xs font-medium text-indigo-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Business Case
         </div>
         <h2 className="mb-4 max-w-3xl text-2xl font-bold text-ink md:text-3xl lg:text-4xl text-balance">
@@ -64,9 +64,9 @@ export function IndustryBusinessCase({ data }: IndustryBusinessCaseProps) {
               <motion.div
                 key={index}
                 variants={cardVariants}
-                className="group flex items-center gap-3.5 rounded-xl border border-border bg-surface-1/50 p-4 transition-all duration-500 hover:border-emerald-400/30 hover:shadow-lg hover:shadow-emerald-500/5 md:p-5"
+                className="group flex items-center gap-3.5 rounded-xl border border-border bg-surface-1/50 p-4 transition-all duration-500 hover:border-[#2F5D34]/30 hover:shadow-lg hover:shadow-emerald-500/5 md:p-5"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400 transition-all duration-300 group-hover:bg-emerald-400 group-hover:text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-[#2F5D34] transition-all duration-300 group-hover:bg-[#2F5D34] group-hover:text-white">
                   <Icon className="h-5 w-5" />
                 </div>
                 <span className="text-sm text-ink-soft transition-colors group-hover:text-ink">

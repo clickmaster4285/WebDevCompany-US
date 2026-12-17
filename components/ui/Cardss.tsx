@@ -21,7 +21,7 @@ export function Card({
     default: 'card',
     dark: 'card-dark',
     glass: 'card-glass',
-    gradient: 'bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-100',
+    gradient: 'bg-gradient-to-br from-primary/5 to-primary/10 border-violet-soft',
   };
 
   return (

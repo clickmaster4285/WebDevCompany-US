@@ -91,7 +91,7 @@ export function CostHero({
             {/* Badge */}
             <motion.div
               variants={itemVariants}
-              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-border bg-white/5 px-4 py-2 text-sm font-medium text-ink-soft backdrop-blur-sm"
+              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-border bg-surface-1 px-4 py-2 text-sm font-medium text-ink-soft backdrop-blur-sm"
             >
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet/70" />
@@ -121,7 +121,7 @@ export function CostHero({
               variants={itemVariants}
               className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start"
             >
-              <div className="glass flex items-center gap-4 rounded-2xl px-5 py-4 transition-all duration-300 hover:bg-white/5">
+              <div className="glass flex items-center gap-4 rounded-2xl px-5 py-4 transition-all duration-300 hover:bg-ink/5">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-violet/15 text-violet">
                   <DollarSign className="h-5 w-5" />
                 </span>
@@ -135,7 +135,7 @@ export function CostHero({
                 </div>
               </div>
 
-              <div className="glass flex items-center gap-4 rounded-2xl px-5 py-4 transition-all duration-300 hover:bg-white/5">
+              <div className="glass flex items-center gap-4 rounded-2xl px-5 py-4 transition-all duration-300 hover:bg-ink/5">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-violet/15 text-violet">
                   <Clock className="h-5 w-5" />
                 </span>
@@ -159,7 +159,7 @@ export function CostHero({
                 {credibilityBar.map((item, index) => (
                   <span
                     key={index}
-                    className="inline-flex items-center gap-2 rounded-full border border-border bg-white/5 px-3 py-1.5 text-sm text-ink-soft"
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-1 px-3 py-1.5 text-sm text-ink-soft"
                   >
                     <CheckCircle2 className="h-4 w-4 text-violet" />
                     {item}
@@ -219,7 +219,7 @@ export function CostHero({
                     <div className="w-6 h-6 rounded-full bg-violet flex items-center justify-center text-[8px] font-bold text-white">
                       $
                     </div>
-                    <div className="w-6 h-6 rounded-full bg-cyan-500 flex items-center justify-center text-[8px] font-bold text-white">
+                    <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-[8px] font-bold text-ink">
                       %
                     </div>
                   </div> */}

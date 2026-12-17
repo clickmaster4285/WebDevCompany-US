@@ -39,10 +39,10 @@ export function CategoryOverview({ category, pages }: CategoryOverviewProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        <h1 className="text-4xl md:text-5xl font-bold text-ink mb-4">
           {categoryTitle} Solutions
         </h1>
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+        <p className="text-lg text-ink-soft max-w-2xl mx-auto">
           Explore our {categoryTitle.toLowerCase()} expertise across industries.
         </p>
       </motion.header>
@@ -57,16 +57,16 @@ export function CategoryOverview({ category, pages }: CategoryOverviewProps) {
         {pages.map(([slugKey, page]) => (
           <motion.div key={slugKey} variants={cardVariants}>
             <Link href={`/serv-tech-industry/${slugKey}`} className="block h-full">
-              <Card className="h-full bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md hover:border-blue-300 transition-all">
+              <Card className="h-full bg-white border border-border rounded-xl shadow-sm hover:shadow-md hover:border-primary/30 transition-all">
                 <CardHeader className="pb-2">
-                  <h3 className="text-xl font-semibold text-blue-600">{page.title}</h3>
+                  <h3 className="text-xl font-semibold text-primary">{page.title}</h3>
                 </CardHeader>
                 <CardContent className="pt-0">
-                  <p className="text-gray-600 text-sm line-clamp-3">
+                  <p className="text-ink-soft text-sm line-clamp-3">
                     {page.hero.description}
                   </p>
                   <motion.span
-                    className="inline-block mt-4 text-sm font-medium text-blue-500"
+                    className="inline-block mt-4 text-sm font-medium text-primary"
                     whileHover={{ x: 5 }}
                     transition={{ type: "spring", stiffness: 400 }}
                   >

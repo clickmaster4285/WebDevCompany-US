@@ -38,7 +38,7 @@ export const ProcessSteps: React.FC<ProcessStepsProps> = ({ steps, city }) => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.08 }}
             viewport={{ once: true }}
-            className="glass rounded-2xl p-6 border border-white/5 hover:border-violet/20 transition-all hover:shadow-violet/10 hover:shadow-2xl group relative overflow-hidden"
+            className="glass rounded-2xl p-6 border border-ink/10 hover:border-violet/20 transition-all hover:shadow-violet/10 hover:shadow-2xl group relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-20 h-20 bg-violet/5 rounded-full blur-2xl group-hover:bg-violet/10 transition-all"></div>
             <div className="relative">

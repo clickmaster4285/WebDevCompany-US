@@ -95,9 +95,9 @@ function FloatingOrb({
 
 function StatBadge({ value, label }: { value: string; label: string }) {
   return (
-    <div className="flex flex-col items-center gap-1 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-3 backdrop-blur-sm">
-      <span className="text-lg font-bold tracking-tight text-white">{value}</span>
-      <span className="text-[10px] font-medium uppercase tracking-wider text-white/50">
+    <div className="flex flex-col items-center gap-1 rounded-2xl border border-ink/10 bg-surface-1 px-5 py-3 backdrop-blur-sm">
+      <span className="text-lg font-bold tracking-tight text-ink">{value}</span>
+      <span className="text-[10px] font-medium uppercase tracking-wider text-ink-mute">
         {label}
       </span>
     </div>
@@ -147,22 +147,22 @@ export function CTASection({ heading, primary, secondary }: CTASectionProps) {
       className="relative overflow-hidden"
     >
       {/* ── Rich Gradient Background ── */}
-      <div className="absolute inset-0 bg-gradient-to-br from-violet via-violet/90 to-indigo-950" />
+      <div className="absolute inset-0 bg-gradient-to-br from-violet via-violet/90 to-night" />
 
       {/* Animated Ambient Orbs */}
       {!shouldReduceMotion && (
         <>
           <FloatingOrb
-            className="-left-20 -top-20 h-80 w-80 bg-violet-300/20"
+            className="-left-20 -top-20 h-80 w-80 bg-violet-soft/20"
             duration={18}
           />
           <FloatingOrb
-            className="-bottom-32 -right-20 h-96 w-96 bg-indigo-300/15"
+            className="-bottom-32 -right-20 h-96 w-96 bg-violet-soft/15"
             duration={22}
             delay={3}
           />
           <FloatingOrb
-            className="left-1/3 top-1/3 h-64 w-64 bg-fuchsia-300/10"
+            className="left-1/3 top-1/3 h-64 w-64 bg-violet-soft/10"
             duration={25}
             delay={6}
           />
@@ -173,7 +173,7 @@ export function CTASection({ heading, primary, secondary }: CTASectionProps) {
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.04]"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(31,26,22,0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(31,26,22,0.075) 1px, transparent 1px)`,
           backgroundSize: "48px 48px",
         }}
       />
@@ -216,8 +216,8 @@ export function CTASection({ heading, primary, secondary }: CTASectionProps) {
               >
                 {/* Badge */}
                 <motion.div variants={slideUpVariants} className="mb-6">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-white/80 backdrop-blur-sm">
-                    <Sparkles className="h-3.5 w-3.5 text-white/70" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-surface-1 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-ink-soft backdrop-blur-sm">
+                    <Sparkles className="h-3.5 w-3.5 text-ink-soft" />
                     Limited Availability
                   </span>
                 </motion.div>
@@ -225,7 +225,7 @@ export function CTASection({ heading, primary, secondary }: CTASectionProps) {
                 {/* Heading with word-by-word reveal */}
                 <motion.h2
                   variants={containerVariants}
-                  className="text-display text-balance max-w-2xl text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl"
+                  className="text-display text-balance max-w-2xl text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-4xl md:text-5xl lg:text-6xl"
                 >
                   {words.map((word, i) => (
                     <motion.span
@@ -241,7 +241,7 @@ export function CTASection({ heading, primary, secondary }: CTASectionProps) {
                 {/* Description */}
                 <motion.p
                   variants={slideUpVariants}
-                  className="mt-5 max-w-lg text-base leading-relaxed text-white/60 sm:text-lg"
+                  className="mt-5 max-w-lg text-base leading-relaxed text-ink-mute sm:text-lg"
                 >
                   Tell us about your project and goals. We&apos;ll map out the
                   approach, timeline, and a transparent estimate — no pressure,
@@ -259,9 +259,9 @@ export function CTASection({ heading, primary, secondary }: CTASectionProps) {
                     variants={slideUpVariants}
                     whileHover={shouldReduceMotion ? {} : { scale: 1.03, y: -2 }}
                     whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-                    className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-violet shadow-xl shadow-black/20 transition-all hover:shadow-2xl hover:shadow-black/30 sm:px-8 sm:py-4 sm:text-base"
+                    className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-violet shadow-xl shadow-ink/10 transition-all hover:shadow-2xl hover:shadow-ink/10 sm:px-8 sm:py-4 sm:text-base"
                   >
-                    <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-violet-200/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                    <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-violet-soft/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                     <span className="relative">Call +1 325 202 4074</span>
                     <ArrowRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </motion.a>
@@ -271,7 +271,7 @@ export function CTASection({ heading, primary, secondary }: CTASectionProps) {
                     variants={slideUpVariants}
                     whileHover={shouldReduceMotion ? {} : { scale: 1.03, y: -2 }}
                     whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-7 py-3.5 text-sm font-semibold text-white/90 backdrop-blur-sm transition-all hover:border-white/30 hover:bg-white/[0.1] hover:text-white sm:px-8 sm:py-4 sm:text-base"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-ink/20 bg-surface-1 px-7 py-3.5 text-sm font-semibold text-ink backdrop-blur-sm transition-all hover:border-ink/30 hover:bg-ink/5 hover:text-ink sm:px-8 sm:py-4 sm:text-base"
                   >
                     {secondary}
                     <ChevronRight className="h-4 w-4" />
@@ -287,9 +287,9 @@ export function CTASection({ heading, primary, secondary }: CTASectionProps) {
                     <motion.div
                       key={signal.text}
                       variants={slideUpVariants}
-                      className="flex items-center gap-2 text-sm text-white/60"
+                      className="flex items-center gap-2 text-sm text-ink-mute"
                     >
-                      <signal.icon className="h-4 w-4 text-white/40" />
+                      <signal.icon className="h-4 w-4 text-ink-mute" />
                       <span>{signal.text}</span>
                     </motion.div>
                   ))}
@@ -305,21 +305,21 @@ export function CTASection({ heading, primary, secondary }: CTASectionProps) {
                 {/* Floating visual card */}
                 <div className="relative w-full max-w-sm">
                   {/* Glow behind card */}
-                  <div className="pointer-events-none absolute -inset-10 rounded-full bg-white/5 blur-[80px]" />
+                  <div className="pointer-events-none absolute -inset-10 rounded-full bg-surface-1 blur-[80px]" />
 
                   {/* Main Stats Card */}
-                  <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl backdrop-blur-xl sm:p-8">
+                  <div className="relative overflow-hidden rounded-3xl border border-ink/10 bg-surface-1 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
                     {/* Card top bar */}
                     <div className="mb-6 flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <div className="flex h-2 w-2 rounded-full bg-emerald-400" />
-                        <span className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+                        <span className="text-[11px] font-medium uppercase tracking-wider text-ink-mute">
                           Available now
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <MessageCircle className="h-3.5 w-3.5 text-white/30" />
-                        <span className="text-[11px] text-white/40">
+                        <MessageCircle className="h-3.5 w-3.5 text-ink-mute" />
+                        <span className="text-[11px] text-ink-mute">
                           Call or message us
                         </span>
                       </div>
@@ -337,17 +337,17 @@ export function CTASection({ heading, primary, secondary }: CTASectionProps) {
                     </div>
 
                     {/* Divider */}
-                    <div className="my-5 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+                    <div className="my-5 h-px bg-gradient-to-r from-transparent via-ink/10 to-transparent" />
 
                     {/* Testimonial mini */}
-                    <a href="/case-studies" className="block text-xs leading-relaxed text-white/70 underline-offset-2 hover:text-white hover:underline">
+                    <a href="/case-studies" className="block text-xs leading-relaxed text-ink-soft underline-offset-2 hover:text-ink hover:underline">
                       Read delivered project outcomes in the case studies.
                     </a>
 
                     {/* Tech icons row */}
-                    <div className="mt-5 flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3">
-                      <Code2 className="h-4 w-4 text-white/30" />
-                      <span className="text-[11px] text-white/40">
+                    <div className="mt-5 flex items-center gap-3 rounded-xl border border-ink/10 bg-surface-1 px-4 py-3">
+                      <Code2 className="h-4 w-4 text-ink-mute" />
+                      <span className="text-[11px] text-ink-mute">
                         React · Node.js · AWS
                       </span>
                     </div>

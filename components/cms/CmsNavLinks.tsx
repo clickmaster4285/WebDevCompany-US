@@ -37,7 +37,7 @@ function NavAnchor({
 
 // Matches the Nav's own top-level items (dark header).
 const DESKTOP_LINK =
-  "rounded-full px-3.5 text-sm font-semibold text-white/80 transition-colors hover:bg-white/5 hover:text-white min-h-[44px] min-w-[44px] flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+  "rounded-full px-3.5 text-sm font-semibold text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink min-h-[2.75rem] min-w-[2.75rem] flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 /** Extra top-level items for the desktop Nav (children open on hover/focus). */
 export function CmsHeaderLinks() {
@@ -60,12 +60,12 @@ export function CmsHeaderLinks() {
               <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:rotate-180" />
             </NavAnchor>
             <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <ul className="min-w-[220px] rounded-2xl border border-white/10 bg-surface-1 p-2 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+              <ul className="min-w-[13.75rem] rounded-2xl border border-ink/10 bg-surface-1 p-2 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
                 {group.items.map((item) => (
                   <li key={`${item.href}-${item.label}`}>
                     <NavAnchor
                       link={item}
-                      className="block rounded-lg px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
+                      className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
                     >
                       {item.label}
                     </NavAnchor>
@@ -95,7 +95,7 @@ export function CmsMobileLinks({ onNavigate }: { onNavigate: () => void }) {
           <NavAnchor
             link={link}
             onClick={onNavigate}
-            className="flex min-h-[52px] items-center justify-between rounded-xl px-4 text-base font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex min-h-[3.25rem] items-center justify-between rounded-xl px-4 text-base font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {link.label}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -112,7 +112,7 @@ export function CmsFooterColumns() {
   if (columns.length === 0) return null;
 
   return (
-    <div className="mt-12 grid grid-cols-2 gap-10 border-t border-white/8 pt-10 md:grid-cols-4">
+    <div className="mt-12 grid grid-cols-2 gap-10 border-t border-ink/10 pt-10 md:grid-cols-4">
       {columns.map((col) => (
         <div key={col.title}>
           <div className="text-xs uppercase tracking-widest text-ink-mute">
@@ -123,7 +123,7 @@ export function CmsFooterColumns() {
               <li key={`${link.href}-${link.label}`} className="break-words">
                 <NavAnchor
                   link={link}
-                  className="transition-all duration-300 ease-out hover:text-blue-400"
+                  className="transition-all duration-300 ease-out hover:text-primary"
                 >
                   {link.label}
                 </NavAnchor>

@@ -48,7 +48,7 @@ export default function LocationsContent({ locations }: { locations: LocationPag
             <div className="mb-6 md:pt-15 text-left">
               <Breadcrumb customLabels={{ locations: 'Locations' }} />
             </div>
-            <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full glass border border-white/10">
+            <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full glass border border-ink/10">
               <span className="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
               <span className="text-xs font-medium text-ink-mute uppercase tracking-wider">
                 {locations.length} {locations.length === 1 ? 'Location' : 'Locations'} Across the US
@@ -73,7 +73,7 @@ export default function LocationsContent({ locations }: { locations: LocationPag
                   placeholder="Search by city, region, or industry..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-6 py-3 pl-12 bg-surface-1/50 glass rounded-xl border border-white/10 text-ink placeholder:text-ink-mute focus:outline-none focus:border-violet/50 transition-all"
+                  className="w-full px-6 py-3 pl-12 bg-surface-1/50 glass rounded-xl border border-ink/10 text-ink placeholder:text-ink-mute focus:outline-none focus:border-violet/50 transition-all"
                 />
                 <svg
                   className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-mute"
@@ -146,7 +146,7 @@ export default function LocationsContent({ locations }: { locations: LocationPag
                         >
                           <Link
                             href={`/locations/${location.slug}`}
-                            className="block h-full glass rounded-xl border border-white/5 p-5 hover:border-violet/30 transition-all hover:shadow-violet/10 hover:shadow-xl group"
+                            className="block h-full glass rounded-xl border border-ink/10 p-5 hover:border-violet/30 transition-all hover:shadow-violet/10 hover:shadow-xl group"
                           >
                             <div className="flex items-start justify-between">
                               <div>
@@ -171,7 +171,7 @@ export default function LocationsContent({ locations }: { locations: LocationPag
                               {location.primarySectors.slice(0, 2).map((sector, idx) => (
                                 <span
                                   key={idx}
-                                  className="text-xs px-2 py-0.5 rounded-full bg-white/5 text-ink-soft border border-white/5"
+                                  className="text-xs px-2 py-0.5 rounded-full bg-surface-1 text-ink-soft border border-ink/10"
                                 >
                                   {sector}
                                 </span>
@@ -202,7 +202,7 @@ export default function LocationsContent({ locations }: { locations: LocationPag
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="glass rounded-2xl border border-white/10 p-8 md:p-12"
+            className="glass rounded-2xl border border-ink/10 p-8 md:p-12"
           >
             <h2 className="text-2xl md:text-3xl font-bold text-ink">
               Don't See Your City?
@@ -220,7 +220,7 @@ export default function LocationsContent({ locations }: { locations: LocationPag
               </Link>
               <Link
                 href="/services"
-                className="px-6 py-3 glass text-ink-soft font-semibold rounded-xl border border-white/10 hover:border-white/20 transition-all"
+                className="px-6 py-3 glass text-ink-soft font-semibold rounded-xl border border-ink/10 hover:border-ink/20 transition-all"
               >
                 View All Services
               </Link>

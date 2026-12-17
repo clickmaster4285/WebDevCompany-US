@@ -63,14 +63,14 @@ export function RiskReversal({ text }: RiskReversalProps) {
     <section className="relative overflow-hidden bg-background py-20 md:py-20">
       {/* ── Ambient Background ── */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/4 top-1/2 h-[450px] w-[450px] rounded-full bg-violet/[0.04] blur-[130px]" />
-        <div className="absolute right-1/3 bottom-0 h-[300px] w-[300px] rounded-full bg-indigo-500/[0.03] blur-[100px]" />
+        <div className="absolute left-1/4 top-1/2 h-[28.125rem] w-[28.125rem] rounded-full bg-violet/[0.04] blur-[130px]" />
+        <div className="absolute right-1/3 bottom-0 h-[18.75rem] w-[18.75rem] rounded-full bg-primary/[0.03] blur-[100px]" />
       </div>
 
       {!shouldReduceMotion && (
         <>
           <FloatingOrb className="-left-20 top-1/3 h-56 w-56 bg-violet/5" duration={20} />
-          <FloatingOrb className="-right-20 bottom-1/4 h-64 w-64 bg-indigo-500/5" duration={22} delay={4} />
+          <FloatingOrb className="-right-20 bottom-1/4 h-64 w-64 bg-primary/5" duration={22} delay={4} />
         </>
       )}
 
@@ -78,7 +78,7 @@ export function RiskReversal({ text }: RiskReversalProps) {
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.012]"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(31,26,22,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(31,26,22,0.05) 1px, transparent 1px)`,
           backgroundSize: "48px 48px",
         }}
       />
@@ -103,7 +103,7 @@ export function RiskReversal({ text }: RiskReversalProps) {
             className="group relative overflow-hidden rounded-3xl border border-border/50 bg-surface-1/30 p-8 shadow-lg backdrop-blur-sm transition-all duration-500 hover:border-violet/30 hover:shadow-2xl hover:shadow-violet/5 sm:p-10 md:p-12"
           >
             {/* Top accent line */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-violet/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[0.125rem] bg-gradient-to-r from-transparent via-violet/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
             {/* Hover gradient */}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-violet/[0.02] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -157,7 +157,7 @@ export function RiskReversal({ text }: RiskReversalProps) {
           >
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-violet/10 px-5 py-2.5 text-sm font-medium text-violet ring-1 ring-violet/20 transition-all hover:bg-violet hover:text-white hover:shadow-lg hover:shadow-violet/25"
+              className="group inline-flex items-center gap-2 rounded-full bg-violet/10 px-5 py-2.5 text-sm font-medium text-violet ring-1 ring-violet/20 transition-all hover:bg-violet hover:text-ink hover:shadow-lg hover:shadow-violet/25"
             >
               Start with confidence
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

@@ -68,7 +68,7 @@ export function HeroBlock({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="h-full w-full flex items-center justify-center text-4xl font-bold text-white">
+                <div className="h-full w-full flex items-center justify-center text-4xl font-bold text-ink">
                   {title.charAt(0)}
                 </div>
               )}

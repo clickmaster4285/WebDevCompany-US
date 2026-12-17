@@ -25,7 +25,7 @@ export const BusinessCase: React.FC<BusinessCaseProps> = ({ city, region, primar
         subtitle="Web development ROI comes from converting more traffic, fitting your sector's requirements, and scaling as you grow."
       />
 
-      <div className="relative overflow-hidden glass rounded-2xl border border-white/5 p-6 md:p-8 mt-8">
+      <div className="relative overflow-hidden glass rounded-2xl border border-ink/10 p-6 md:p-8 mt-8">
         <div className="absolute inset-0 bg-gradient-to-r from-violet/5 via-transparent to-transparent"></div>
         <div className="relative space-y-4 text-ink-soft">
           <p className="text-lg leading-relaxed">
@@ -39,7 +39,7 @@ export const BusinessCase: React.FC<BusinessCaseProps> = ({ city, region, primar
             {region}&apos;s {primarySector} reality; and fair, transparent pricing means you 
             invest in outcomes, not big-agency overhead.
           </p>
-          <div className="pt-4 border-t border-white/5">
+          <div className="pt-4 border-t border-ink/10">
             <p className="font-medium text-ink">
               We frame every {city} engagement around the return — conversion lift, sector fit, 
               and scalability — sized to your goal and priced transparently.

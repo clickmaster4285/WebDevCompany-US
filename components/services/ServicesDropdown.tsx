@@ -29,7 +29,7 @@ export default function ServicesDropdown() {
       onMouseLeave={() => setOpen(false)}
     >
       <button
-        className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-white/5 hover:text-ink"
+        className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
         aria-expanded={open}
         aria-haspopup="true"
       >
@@ -52,7 +52,7 @@ export default function ServicesDropdown() {
             className="absolute left-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-2xl border border-zinc-700 bg-zinc-900 shadow-2xl"
           >
             <div className="border-b border-zinc-800 px-4 py-3">
-              <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-mute">
                 <Globe className="h-3.5 w-3.5" />
                 Our Services
               </span>
@@ -66,7 +66,7 @@ export default function ServicesDropdown() {
                   className={`group flex items-center gap-3 px-4 py-2.5 text-sm transition-colors hover:bg-zinc-800 ${
                     service.isPillar
                       ? "bg-zinc-800/50 font-semibold text-primary"
-                      : "pl-8 text-zinc-300 hover:text-white"
+                      : "pl-8 text-ink-soft hover:text-ink"
                   }`}
                 >
                   <span

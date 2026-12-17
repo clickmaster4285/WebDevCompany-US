@@ -46,7 +46,7 @@ export const WhatBusinessesNeed: React.FC<WhatBusinessesNeedProps> = ({
           </p>
         </div>
 
-        <div className="glass rounded-2xl p-6 border border-white/5">
+        <div className="glass rounded-2xl p-6 border border-ink/10">
           <h3 className="text-sm font-semibold text-violet uppercase tracking-wider mb-4">
             Market Reality
           </h3>

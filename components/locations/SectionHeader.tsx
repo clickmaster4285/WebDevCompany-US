@@ -18,11 +18,11 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
 }) => {
   return (
     <div className={`mb-12 ${centered ? 'text-center' : ''} ${className}`}>
-      <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight ${light ? 'text-white' : 'text-ink'}`}>
+      <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight ${light ? 'text-ink' : 'text-ink'}`}>
         {title}
       </h2>
       {subtitle && (
-        <p className={`mt-4 text-lg md:text-xl max-w-2xl ${centered ? 'mx-auto' : ''} ${light ? 'text-slate-300' : 'text-ink-soft'}`}>
+        <p className={`mt-4 text-lg md:text-xl max-w-2xl ${centered ? 'mx-auto' : ''} ${light ? 'text-ink-soft' : 'text-ink-soft'}`}>
           {subtitle}
         </p>
       )}

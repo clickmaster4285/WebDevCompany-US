@@ -66,7 +66,7 @@ function ElegantShape({
             "absolute inset-0 rounded-full",
             "bg-gradient-to-r to-transparent",
             gradient,
-            "backdrop-blur-[2px] border-2 border-white/[0.15]",
+            "backdrop-blur-[2px] border-2 border-ink/15",
             "shadow-[0_8px_32px_0_rgba(255,255,255,0.1)]",
             "after:absolute after:inset-0 after:rounded-full",
             "after:bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.2),transparent_70%)]"
@@ -137,7 +137,7 @@ export default function CaseStudiesPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <section className="relative w-full overflow-hidden">
-        <div className="absolute inset-0 bg-linear-to-br from-indigo-500/[0.05] via-transparent to-rose-500/[0.05] blur-3xl" />
+        <div className="absolute inset-0 bg-linear-to-br from-primary/[0.05] via-transparent to-primary/[0.05] blur-3xl" />
 
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <ElegantShape
@@ -145,7 +145,7 @@ export default function CaseStudiesPage() {
             width={600}
             height={140}
             rotate={12}
-            gradient="from-indigo-500/[0.15]"
+            gradient="from-primary/[0.15]"
             className="left-[-10%] top-[15%] md:left-[-5%] md:top-[20%]"
           />
 
@@ -154,7 +154,7 @@ export default function CaseStudiesPage() {
             width={500}
             height={120}
             rotate={-15}
-            gradient="from-rose-500/[0.15]"
+            gradient="from-primary/[0.15]"
             className="right-[-5%] top-[70%] md:right-[0%] md:top-[75%]"
           />
 
@@ -163,7 +163,7 @@ export default function CaseStudiesPage() {
             width={300}
             height={80}
             rotate={-8}
-            gradient="from-violet-500/[0.15]"
+            gradient="from-primary/[0.15]"
             className="bottom-[5%] left-[5%] md:bottom-[10%] md:left-[10%]"
           />
 
@@ -181,7 +181,7 @@ export default function CaseStudiesPage() {
             width={150}
             height={40}
             rotate={-25}
-            gradient="from-cyan-500/[0.15]"
+            gradient="from-primary/[0.15]"
             className="left-[20%] top-[5%] md:left-[25%] md:top-[10%]"
           />
         </div>
@@ -196,11 +196,11 @@ export default function CaseStudiesPage() {
               variants={fadeUpVariants}
               initial={false}
               animate="visible"
-              className="hero-rise mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 md:mb-8"
+              className="hero-rise mb-6 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-surface-1 px-3 py-1 md:mb-8"
             >
-              <Circle className="h-2 w-2 fill-rose-500/80" />
+              <Circle className="h-2 w-2 fill-primary/80" />
 
-              <span className="text-sm tracking-wide text-white/60">
+              <span className="text-sm tracking-wide text-ink-mute">
                 {caseStudyPageHeader.badge}
               </span>
             </motion.div>
@@ -213,7 +213,7 @@ export default function CaseStudiesPage() {
               className="hero-rise"
             >
               <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl md:mb-6 md:text-6xl lg:text-7xl">
-                <span className="bg-gradient-to-b from-white to-white/80 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-b from-ink to-ink/80 bg-clip-text text-transparent">
                   {caseStudyPageHeader.title}
                 </span>
               </h1>
@@ -226,7 +226,7 @@ export default function CaseStudiesPage() {
               animate="visible"
               className="hero-rise"
             >
-              <p className="mb-8 max-w-2xl text-base font-light leading-relaxed tracking-wide text-white/40 sm:text-lg md:text-xl">
+              <p className="mb-8 max-w-2xl text-base font-light leading-relaxed tracking-wide text-ink-mute sm:text-lg md:text-xl">
                 {caseStudyPageHeader.subtitle}
               </p>
             </motion.div>
@@ -239,19 +239,19 @@ export default function CaseStudiesPage() {
               className="hero-rise flex max-w-2xl gap-4"
             >
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-3.5 h-5 w-5 text-white/40" />
+                <Search className="absolute left-3 top-3.5 h-5 w-5 text-ink-mute" />
 
                 <input
                   type="text"
                   aria-label="Search by title, tech, sector"
                   placeholder="Search by title, tech, sector..."
-                  className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-11 pr-4 text-white backdrop-blur-sm transition-all placeholder:text-white/40 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                  className="w-full rounded-xl border border-ink/10 bg-surface-1 py-3 pl-11 pr-4 text-ink backdrop-blur-sm transition-all placeholder:text-ink-mute focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
                   value={searchQuery}
                   onChange={handleSearch}
                 />
               </div>
 
-              <button type="button" aria-label="Filters" className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-white/60 transition-colors hover:bg-white/10 hover:text-white">
+              <button type="button" aria-label="Filters" className="flex items-center gap-2 rounded-xl border border-ink/10 bg-surface-1 px-6 py-3 text-ink-mute transition-colors hover:bg-ink/5 hover:text-ink">
                 <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
                 <span className="hidden md:inline">Filters</span>
               </button>
@@ -259,13 +259,13 @@ export default function CaseStudiesPage() {
           </div>
         </div>
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030303] via-transparent to-[#030303]/80" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/90" />
       </section>
 
       <section className="relative bg-background py-12 md:py-20 lg:py-20">
         <div className="container mx-auto px-4 md:px-6">
           <div className="mb-8 flex items-center justify-between">
-            <p className="text-sm text-white/65">
+            <p className="text-sm text-ink-soft">
               Showing {paginatedStudies.length} of {filteredStudies.length} case
               studies
             </p>
@@ -274,7 +274,7 @@ export default function CaseStudiesPage() {
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="text-sm text-white/65 transition-colors hover:text-white"
+                className="text-sm text-ink-soft transition-colors hover:text-ink"
               >
                 Clear search
               </button>
@@ -310,16 +310,16 @@ export default function CaseStudiesPage() {
               animate={{ opacity: 1, y: 0 }}
               className="py-24 text-center"
             >
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1">
-                <Sparkles className="h-4 w-4 text-white/40" />
-                <span className="text-sm text-white/65">No results found</span>
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-surface-1 px-3 py-1">
+                <Sparkles className="h-4 w-4 text-ink-mute" />
+                <span className="text-sm text-ink-soft">No results found</span>
               </div>
 
-              <h3 className="text-xl font-semibold text-white/80">
+              <h3 className="text-xl font-semibold text-ink-soft">
                 No results found
               </h3>
 
-              <p className="mt-2 text-white/40">
+              <p className="mt-2 text-ink-mute">
                 Try adjusting your search terms.
               </p>
             </motion.div>
@@ -355,10 +355,10 @@ export default function CaseStudiesPage() {
                   className={cn(
                     "rounded-lg px-4 py-2 transition-colors",
                     page === currentPage
-                      ? "bg-violet-600 text-white shadow-lg shadow-violet-600/25"
+                      ? "bg-primary text-white shadow-lg shadow-primary/25"
                       : page === "..."
-                        ? "cursor-default text-white/30"
-                        : "text-white/60 hover:bg-white/5 hover:text-white"
+                        ? "cursor-default text-ink-mute"
+                        : "text-ink-mute hover:bg-ink/5 hover:text-ink"
                   )}
                 >
                   {page}
@@ -371,7 +371,7 @@ export default function CaseStudiesPage() {
                 onClick={() =>
                   setCurrentPage((p) => Math.min(totalPages, p + 1))
                 }
-                className="ml-2 text-white/60 transition-colors hover:text-white disabled:cursor-not-allowed disabled:text-white/20"
+                className="ml-2 text-ink-mute transition-colors hover:text-ink disabled:cursor-not-allowed disabled:text-ink-mute"
               >
                 Next →
               </button>
@@ -381,7 +381,7 @@ export default function CaseStudiesPage() {
       </section>
 
       <section className="relative bg-background">
-        <div className="container mx-auto border-t border-white/5 px-4 py-16 md:px-6 md:py-20 lg:py-24">
+        <div className="container mx-auto border-t border-ink/10 px-4 py-16 md:px-6 md:py-20 lg:py-24">
           <TemplateCTA
             heading="Ready to Be Our Next Success Story?"
             subtext="Let's discuss how our technical expertise can help your business achieve measurable growth."

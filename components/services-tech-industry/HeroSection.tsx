@@ -18,7 +18,7 @@ export function HeroSection({
   primaryCTA,
 }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white">
+    <section className="relative overflow-hidden bg-gradient-to-br from-background via-surface-2 to-surface-2 text-ink">
       <div className="layout-container px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="mx-auto flex max-w-6xl flex-col gap-12 lg:flex-row lg:items-center lg:justify-between">
           {/* Left Content */}
@@ -26,26 +26,26 @@ export function HeroSection({
             <div className="mb-5 self-start">
               <Breadcrumb className="[&_a]:text-white/70 [&_a:hover]:text-white [&_[aria-current]]:text-white/90 [&_svg]:text-white/40" />
             </div>
-            <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-medium text-slate-200 backdrop-blur">
+            <span className="inline-flex items-center rounded-full border border-ink/20 bg-surface-1 px-3 py-1 text-sm font-medium text-ink-soft backdrop-blur">
               Services • Industry expertise
             </span>
             <h1 className="mt-6 text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
               {heading}
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
               {description}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="tel:+13252024074"
-                  className="rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+                  className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-primary-hover"
                 >
                   Call +1 325 202 4074
                 </Link>
                 {primaryCTA && (
                   <Link
                     href="/contact"
-                    className="rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-slate-100 transition hover:bg-white/20"
+                    className="rounded-full border border-ink/20 bg-surface-1 px-6 py-3 text-sm font-semibold text-ink-soft transition hover:bg-ink/10"
                   >
                     {primaryCTA}
                   </Link>
@@ -56,7 +56,7 @@ export function HeroSection({
           {/* Right Image */}
           <div className="hero-reveal hidden lg:block lg:w-5/12">
             <div className="relative">
-              <div className="absolute inset-0 rounded-3xl bg-blue-500/20 blur-3xl"></div>
+              <div className="absolute inset-0 rounded-3xl bg-primary/15 blur-3xl"></div>
               <div className="relative aspect-[1408/768] w-full">
                 <Image
                   src="/batch9.webp"
@@ -65,7 +65,7 @@ export function HeroSection({
                   height={655}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 704px"
                   quality={60}
-                  className="h-full w-full rounded-3xl object-cover shadow-2xl shadow-blue-900/50"
+                  className="h-full w-full rounded-3xl object-cover shadow-2xl shadow-night/50"
                   priority
                   fetchPriority="high"
                 />

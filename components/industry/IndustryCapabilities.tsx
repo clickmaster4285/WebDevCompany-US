@@ -40,8 +40,8 @@ export function IndustryCapabilities({ data }: IndustryCapabilitiesProps) {
         transition={{ duration: 0.7, ease: [0.215, 0.61, 0.355, 1] as const }}
         viewport={{ once: true, margin: "-80px" }}
       >
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-[#2F5D34]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#2F5D34]" />
           Capabilities
         </div>
         <h2 className="mb-6 text-2xl font-bold text-ink md:mb-8 md:text-3xl lg:text-4xl text-balance">
@@ -85,7 +85,7 @@ export function IndustryCapabilities({ data }: IndustryCapabilitiesProps) {
                   </td>
                   <td className="px-5 py-4 text-sm text-ink-soft">{item.whatItIs}</td>
                   <td className="px-5 py-4">
-                    <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-400">
+                    <span className="inline-flex items-center gap-1 text-sm font-medium text-[#2F5D34]">
                       <ArrowUpRight className="h-3.5 w-3.5" />
                       {item.businessImpact}
                     </span>
@@ -112,7 +112,7 @@ export function IndustryCapabilities({ data }: IndustryCapabilitiesProps) {
                 <h3 className="text-sm font-semibold text-ink">{item.service}</h3>
               </div>
               <p className="mb-2 text-sm text-ink-soft">{item.whatItIs}</p>
-              <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-400">
+              <span className="inline-flex items-center gap-1 text-sm font-medium text-[#2F5D34]">
                 <ArrowUpRight className="h-3.5 w-3.5" />
                 {item.businessImpact}
               </span>

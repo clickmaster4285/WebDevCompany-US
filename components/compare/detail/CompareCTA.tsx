@@ -14,7 +14,7 @@ export function CompareCTA({
   secondaryCTA = "Explore technologies",
 }: CompareCTAProps) {
   return (
-    <section className="rounded-[2rem] bg-slate-950 p-8 text-white shadow-2xl md:p-10">
+    <section className="rounded-[2rem] bg-night on-dark p-8 text-white shadow-2xl md:p-10">
       <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <p className="text-sm font-black uppercase tracking-[0.25em] text-violet">
@@ -25,7 +25,7 @@ export function CompareCTA({
             {title}
           </h2>
 
-          <p className="mt-5 max-w-3xl text-base leading-7 text-white/70">
+          <p className="mt-5 max-w-3xl text-base leading-7 text-ink-soft">
             {description}
           </p>
         </div>
@@ -40,7 +40,7 @@ export function CompareCTA({
 
           <Link
             href="/technologies"
-            className="rounded-full border border-white/15 bg-white/10 px-6 py-3 text-sm font-black text-white transition hover:bg-white/15"
+            className="rounded-full border border-ink/15 bg-surface-1 px-6 py-3 text-sm font-black text-ink transition hover:bg-ink/10"
           >
             {secondaryCTA}
           </Link>

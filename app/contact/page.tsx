@@ -61,7 +61,7 @@ function ElegantShape({
         className="relative"
       >
         <div
-          className={`absolute inset-0 rounded-full bg-linear-to-r to-transparent ${gradient} backdrop-blur-[2px] border-2 border-white/[0.08] shadow-[0_8px_32px_0_rgba(255,255,255,0.1)] after:absolute after:inset-0 after:rounded-full after:bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.2),transparent_70%)]`}
+          className={`absolute inset-0 rounded-full bg-linear-to-r to-transparent ${gradient} backdrop-blur-[2px] border-2 border-ink/10 shadow-[0_8px_32px_0_rgba(255,255,255,0.1)] after:absolute after:inset-0 after:rounded-full after:bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.2),transparent_70%)]`}
         />
       </motion.div>
     </motion.div>
@@ -157,21 +157,21 @@ const contactTeam = [
     name: "United States",
     role: "+1 325 202 4074",
     initials: "US",
-    color: "from-violet to-purple-600",
+    color: "from-violet to-violet-soft",
     href: "tel:+13252024074",
   },
   {
     name: "United Kingdom",
     role: "+44 7988 576086",
     initials: "UK",
-    color: "from-cyan-500 to-blue-600",
+    color: "from-primary to-violet-soft",
     href: "tel:+447988576086",
   },
   {
     name: "Pakistan",
     role: "+92 332 5394285",
     initials: "PK",
-    color: "from-emerald-500 to-teal-600",
+    color: "from-emerald-500 to-violet-soft",
     href: "tel:+923325394285",
   },
 ];
@@ -220,15 +220,15 @@ function ContactVisual() {
         <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent" />
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 p-5">
+      <div className="on-dark absolute bottom-0 left-0 right-0 p-5">
         <div className="flex items-center gap-2 mb-1.5">
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
           </span>
-          <span className="text-xs font-medium text-white/90">Online now</span>
+          <span className="text-xs font-medium text-ink">Online now</span>
         </div>
-        <p className="text-white text-sm font-semibold leading-snug">
+        <p className="text-ink text-sm font-semibold leading-snug">
           Real people, real conversations — no chatbots.
         </p>
       </div>
@@ -248,7 +248,7 @@ function PersonCard({ member }: { member: (typeof contactTeam)[number] }) {
         className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{
           background:
-            "radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(139,92,246,0.10), transparent 70%)",
+            "radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(180,71,31,0.06), transparent 70%)",
         }}
       />
       <div className="relative">
@@ -256,7 +256,7 @@ function PersonCard({ member }: { member: (typeof contactTeam)[number] }) {
           className={`relative w-20 h-20 mx-auto mb-4 rounded-full p-[3px] bg-linear-to-br ${member.color} shadow-lg transition-transform duration-300 group-hover:scale-105`}
         >
           <div className="relative flex h-full w-full items-center justify-center rounded-full bg-surface-2 ring-2 ring-background">
-            <span className="text-xl font-bold text-white/90">{member.initials}</span>
+            <span className="text-xl font-bold text-ink">{member.initials}</span>
           </div>
         </div>
         <h3 className="text-lg font-semibold text-ink">
@@ -389,7 +389,7 @@ export default function ContactPage() {
             variants={fadeUpVariants}
             initial={false}
             animate="visible"
-            className="hero-rise inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-sm font-medium mb-6"
+            className="hero-rise inline-flex items-center gap-2 bg-surface-1 border border-ink/10 px-4 py-2 rounded-full text-sm font-medium mb-6"
           >
             <Circle className="h-2 w-2 fill-violet" />
             <span className="text-ink-mute tracking-wide">Contact Us</span>
@@ -587,7 +587,7 @@ export default function ContactPage() {
                     required
                     rows={5}
                     placeholder="Tell us about your project, goals, and timeline..."
-                    className={`${inputClasses} resize-none min-h-[140px]`}
+                    className={`${inputClasses} resize-none min-h-[8.75rem]`}
                   />
                 </div>
 
@@ -596,7 +596,7 @@ export default function ContactPage() {
                   disabled={isSubmitting}
                   className="group relative w-full inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-violet hover:bg-violet/90 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-violet/25 hover:shadow-violet/40 hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 overflow-hidden cursor-pointer"
                 >
-                  <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+                  <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-ink/25 to-transparent" />
                   {isSubmitting ? (
                     <>
                       <Loader2 className="relative w-5 h-5 animate-spin" />
@@ -804,7 +804,7 @@ export default function ContactPage() {
                 className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                 style={{
                   background:
-                    "radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgba(139,92,246,0.10), transparent 70%)",
+                    "radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgba(180,71,31,0.06), transparent 70%)",
                 }}
               />
               <div className="relative">
@@ -894,7 +894,7 @@ export default function ContactPage() {
                 href="#contact-form"
                 className="group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-violet hover:bg-violet/90 text-white font-semibold rounded-full transition-all duration-300 shadow-lg shadow-violet/25 hover:shadow-violet/40 hover:-translate-y-0.5 overflow-hidden"
               >
-                <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-white/25 to-transparent" />
+                <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-ink/25 to-transparent" />
                 <span className="relative">Contact Us</span>
                 <ArrowRight className="relative w-5 h-5" />
               </Link>

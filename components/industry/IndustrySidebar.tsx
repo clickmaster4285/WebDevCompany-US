@@ -166,9 +166,9 @@ export function IndustrySidebar({ sections, pricing }: IndustrySidebarProps) {
         <h3 className="text-sm font-semibold text-ink mb-4">Why Choose Us</h3>
         <div className="space-y-3">
           {[
-            { icon: CheckCircle, text: "Industry-specific expertise", color: "text-emerald-400" },
+            { icon: CheckCircle, text: "Industry-specific expertise", color: "text-[#2F5D34]" },
             { icon: Shield, text: "Compliance & security aware", color: "text-violet" },
-            { icon: Clock, text: "On-time delivery", color: "text-blue-400" },
+            { icon: Clock, text: "On-time delivery", color: "text-primary" },
           ].map((badge, i) => (
             <div key={i} className="flex items-center gap-3 group">
               <div

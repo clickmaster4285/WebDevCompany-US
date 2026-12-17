@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import {
   Trophy,
@@ -11,10 +9,9 @@ import {
   Radio,
   Clock,
   Cpu,
-  ArrowUpRight,
 } from "lucide-react";
 
-// Reasons — content sourced directly from the brief, mapped to icons + spec codes
+// Reasons: content from the brief, each with an icon
 const REASONS = [
   {
     code: "CHK—01",
@@ -54,176 +51,68 @@ const REASONS = [
   },
 ];
 
-function CornerMarks() {
-  return (
-    <>
-      <span className="pointer-events-none absolute left-0 top-0 h-2.5 w-2.5 border-l border-t border-primary/0 transition-all duration-300 group-hover:border-primary/70" />
-      <span className="pointer-events-none absolute right-0 top-0 h-2.5 w-2.5 border-r border-t border-primary/0 transition-all duration-300 group-hover:border-primary/70" />
-      <span className="pointer-events-none absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-primary/0 transition-all duration-300 group-hover:border-primary/70" />
-      <span className="pointer-events-none absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-primary/0 transition-all duration-300 group-hover:border-primary/70" />
-    </>
-  );
-}
-
-// A single checklist row — icon flips to a drawn checkmark once it scrolls into view
-function ReasonRow({ reason, index }: { reason: (typeof REASONS)[number]; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const Icon = reason.icon;
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: -12 }}
-      animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }}
-      transition={{ duration: 0.5, delay: index * 0.09, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex gap-4 border border-white/10 bg-black/40 backdrop-blur-sm p-5 pl-6 transition-all duration-300 hover:border-primary/30 hover:bg-black/60 hover:shadow-lg hover:shadow-primary/5 sm:gap-5 sm:p-6 sm:pl-7"
-    >
-      <CornerMarks />
-
-      {/* Glow effect on hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-      {/* icon housing with hover effects */}
-      <motion.div 
-        className="relative flex h-11 w-11 shrink-0 items-center justify-center border border-white/10 bg-black/60 transition-all duration-300 group-hover:border-primary/40 group-hover:bg-primary/10 group-hover:shadow-lg group-hover:shadow-primary/10"
-        whileHover={{ scale: 1.05, rotate: -5 }}
-        transition={{ duration: 0.2 }}
-      >
-        <Icon className="h-5 w-5 text-primary/80 transition-all duration-300 group-hover:text-primary group-hover:scale-110" />
-      </motion.div>
-
-      <div className="min-w-0 flex-1">
-        <div className="mb-1 flex items-center justify-between gap-3">
-          <h3 className="text-sm font-semibold text-white transition-colors duration-300 group-hover:text-primary/90 sm:text-base">
-            {reason.title}
-          </h3>
-        </div>
-        <p className="text-sm leading-relaxed text-white/75">
-          {reason.desc}
-        </p>
-      </div>
-
-    </motion.div>
-  );
-}
-
 export function WhyChooseSection() {
-  const listRef = useRef<HTMLDivElement>(null);
-  const listInView = useInView(listRef, { once: true, margin: "-100px" });
-
   return (
-    <section id="why-us" className="relative overflow-hidden py-16 md:py-24">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/why.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          quality={60}
-          className="object-cover"
-        />
-        {/* Dark overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/80" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-black/30" />
-      </div>
-
-      {/* Animated background orbs */}
-      <div className="absolute inset-0 overflow-hidden z-0">
-        <motion.div
-          className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
-          animate={{
-            x: [0, 30, -20, 0],
-            y: [0, -20, 10, 0],
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-        <motion.div
-          className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-violet/10 blur-3xl"
-          animate={{
-            x: [0, -30, 20, 0],
-            y: [0, 20, -10, 0],
-          }}
-          transition={{
-            duration: 18,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2,
-          }}
-        />
-        <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-96 w-96 rounded-full bg-blue-500/5 blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.6, 0.3],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 4,
-          }}
-        />
-      </div>
-
-      <div className="relative z-10 layout-container px-4 sm:px-6 md:px-10">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-          {/* Left — console panel */}
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.3em] text-primary/70">
-              <motion.span 
-                className="inline-block h-1.5 w-1.5 rounded-full bg-primary"
-                animate={{ scale: [1, 1.5, 1] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              />
-              <span>Why ClickMasters</span>
-            </div>
-
-            <h2 className="mb-5 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-              Why choose ClickMasters
-
+    <section id="why-us" className="on-dark relative bg-night py-20 md:py-28">
+      <div className="layout-container px-4 sm:px-6 md:px-10">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          {/* Left: heading, CTAs, sculpture */}
+          <div>
+            <p className="mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-ink-soft">
+              Why ClickMasters
+            </p>
+            <h2 data-reveal className="text-[clamp(2.2rem,1.4rem+3vw,3.6rem)] leading-[1.05] text-ink">
+              Why choose <em className="accent-plain">ClickMasters</em>
             </h2>
-
-            <p className="mb-8 max-w-md text-base leading-relaxed text-white/80 md:text-lg">
-             As a web development services company, we bring together design and engineering to build things that actually work well for your users.
-
+            <p className="mt-5 max-w-md text-base leading-relaxed text-ink-soft">
+              As a web development services company, we bring together design and engineering to build things that actually work well for your users.
             </p>
 
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="mt-8 flex flex-wrap items-center gap-6">
               <Link
                 href="/contact"
-                className="group inline-flex items-center justify-center gap-2 bg-primary px-6 py-3 text-sm font-medium text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/25 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background"
+                className="inline-flex min-h-[3rem] items-center justify-center rounded-md bg-[#B4471F] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#C9552A] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-night"
               >
                 Get a free estimate
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
-              <Link href="/case-studies" className="text-sm font-medium text-white underline underline-offset-4 hover:text-primary">
+              <Link
+                href="/case-studies"
+                className="text-sm font-semibold text-ink underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+              >
                 Read our case studies
               </Link>
             </div>
 
-          </div>
-
-          {/* Right — checklist with a running trace line down the left edge */}
-          <div ref={listRef} className="relative">
-            <motion.div
-              className="absolute left-[-1px] top-0 hidden w-px origin-top bg-gradient-to-b from-primary/60 via-primary/30 to-transparent sm:block"
-              style={{ height: "100%" }}
-              initial={{ scaleY: 0 }}
-              animate={listInView ? { scaleY: 1 } : { scaleY: 0 }}
-              transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            />
-            <div className="flex flex-col gap-3 sm:pl-6">
-              {REASONS.map((reason, index) => (
-                <ReasonRow key={reason.code} reason={reason} index={index} />
-              ))}
+            <div data-reveal="image" className="relative mt-10 aspect-[16/9] overflow-hidden rounded-lg">
+              <Image
+                src="/images/clients/glass-infinity-dark.png"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                quality={90}
+                className="object-cover"
+              />
             </div>
           </div>
+
+          {/* Right: six reasons in a two-column grid */}
+          <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:self-center">
+            {REASONS.map((reason, index) => {
+              const Icon = reason.icon;
+              return (
+                <li
+                  key={reason.code}
+                  data-reveal
+                  style={{ "--reveal-i": index % 2 } as React.CSSProperties}
+                  className="border-t border-ink/15 py-7"
+                >
+                  <Icon className="h-5 w-5 text-ink-soft" aria-hidden="true" strokeWidth={1.5} />
+                  <h3 className="mt-4 text-xl text-ink sm:text-2xl">{reason.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-mute">{reason.desc}</p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

@@ -26,61 +26,55 @@ import { blogAwareHref } from "@/lib/cms/blog-slugs";
 
 type Tone = CSSProperties & Record<`--${string}`, string>;
 
+// Editorial theme (2026-12): "dark" and "muted" bands now sit on the warm
+// cream surfaces, so they take ink text; "primary" is a terracotta band.
 const DARK: Tone = {
-  "--cms-fg": "#ffffff",
-  "--cms-fg-muted": "rgba(255,255,255,0.6)",
-  "--cms-fg-subtle": "rgba(255,255,255,0.4)",
-  "--cms-border": "rgba(255,255,255,0.1)",
-  "--cms-border-strong": "rgba(255,255,255,0.2)",
-  "--cms-card": "rgba(255,255,255,0.02)",
-  "--cms-card-hover": "rgba(255,255,255,0.04)",
+  "--cms-fg": "var(--ink)",
+  "--cms-fg-muted": "var(--ink-soft)",
+  "--cms-fg-subtle": "var(--ink-mute)",
+  "--cms-border": "rgba(31,26,22,0.1)",
+  "--cms-border-strong": "rgba(31,26,22,0.2)",
+  "--cms-card": "var(--surface-1)",
+  "--cms-card-hover": "var(--surface-1-hover)",
   "--cms-accent": "var(--primary)",
   "--cms-btn-bg": "var(--primary)",
-  "--cms-btn-fg": "#000000",
-  "--cms-btn-hover": "#ffffff",
+  "--cms-btn-fg": "#ffffff",
+  "--cms-btn-hover": "var(--primary-hover)",
 };
 
 const LIGHT: Tone = {
-  "--cms-fg": "#020617",
-  "--cms-fg-muted": "#475569",
-  "--cms-fg-subtle": "#64748b",
-  "--cms-border": "rgba(15,23,42,0.1)",
-  "--cms-border-strong": "rgba(15,23,42,0.2)",
-  "--cms-card": "#f8fafc",
-  "--cms-card-hover": "#f1f5f9",
-  "--cms-accent": "#2563eb",
-  "--cms-btn-bg": "#020617",
-  "--cms-btn-fg": "#ffffff",
-  "--cms-btn-hover": "#2563eb",
+  ...DARK,
+  "--cms-card": "var(--surface-2)",
+  "--cms-card-hover": "var(--surface-2-hover)",
 };
 
 const PRIMARY: Tone = {
-  "--cms-fg": "#0a0a0a",
-  "--cms-fg-muted": "rgba(0,0,0,0.7)",
-  "--cms-fg-subtle": "rgba(0,0,0,0.5)",
-  "--cms-border": "rgba(0,0,0,0.15)",
-  "--cms-border-strong": "rgba(0,0,0,0.3)",
-  "--cms-card": "rgba(255,255,255,0.15)",
-  "--cms-card-hover": "rgba(255,255,255,0.25)",
-  "--cms-accent": "#0a0a0a",
-  "--cms-btn-bg": "#0a0a0a",
-  "--cms-btn-fg": "#ffffff",
-  "--cms-btn-hover": "#1f2937",
+  "--cms-fg": "#ffffff",
+  "--cms-fg-muted": "rgba(255,255,255,0.85)",
+  "--cms-fg-subtle": "rgba(255,255,255,0.7)",
+  "--cms-border": "rgba(255,255,255,0.2)",
+  "--cms-border-strong": "rgba(255,255,255,0.35)",
+  "--cms-card": "rgba(255,255,255,0.1)",
+  "--cms-card-hover": "rgba(255,255,255,0.16)",
+  "--cms-accent": "#ffffff",
+  "--cms-btn-bg": "#ffffff",
+  "--cms-btn-fg": "var(--primary)",
+  "--cms-btn-hover": "var(--surface-2)",
 };
 
 /** Default tone for a CMS page (set by CmsPage). */
 export const PAGE_TONE: CSSProperties = DARK;
 
 const BACKGROUND_STYLE: Record<string, CSSProperties> = {
-  dark: { ...DARK, background: "var(--surface-0)" },
-  muted: { ...DARK, background: "var(--surface-1)" },
-  light: { ...LIGHT, background: "#ffffff" },
+  dark: { ...DARK, background: "var(--background)" },
+  muted: { ...DARK, background: "var(--surface-2)" },
+  light: { ...LIGHT, background: "var(--surface-1)" },
   primary: { ...PRIMARY, background: "var(--primary)" },
 };
 
 const WIDTH_CLASS: Record<string, string> = {
   narrow: "max-w-4xl",
-  wide: "max-w-[1400px]",
+  wide: "max-w-[87.5rem]",
   full: "max-w-none",
 };
 
@@ -289,7 +283,7 @@ export function CmsLink({
 
 // Same as the services CTA ("Get a Free Consultation") and its outline twin.
 export const BUTTON_PRIMARY =
-  "group inline-flex items-center gap-2 rounded-md bg-[var(--cms-btn-bg)] px-8 py-4 font-semibold text-[var(--cms-btn-fg)] transition-all duration-300 hover:bg-[var(--cms-btn-hover)] hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "group inline-flex items-center gap-2 rounded-md bg-[var(--cms-btn-bg)] px-8 py-4 font-semibold text-[var(--cms-btn-fg)] transition-all duration-300 hover:bg-[var(--cms-btn-hover)] hover:shadow-[0_0_20px_rgba(180,71,31,0.24)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 export const BUTTON_SECONDARY =
   "group inline-flex items-center gap-2 rounded-md border border-[var(--cms-border-strong)] px-8 py-4 font-semibold text-[var(--cms-fg)] transition-colors duration-300 hover:border-[var(--cms-accent)] hover:bg-[var(--cms-card-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -408,7 +402,7 @@ const PROSE =
   "[&_blockquote]:my-6 [&_blockquote]:border-l-2 [&_blockquote]:border-[var(--cms-accent)] [&_blockquote]:bg-[var(--cms-card)] [&_blockquote]:p-6 [&_blockquote]:text-[var(--cms-fg)] " +
   "[&_img]:my-8 [&_img]:border [&_img]:border-[var(--cms-border)] [&_hr]:my-10 [&_hr]:border-[var(--cms-border)] " +
   "[&_code]:rounded [&_code]:bg-[var(--cms-card-hover)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.85em] " +
-  "[&_pre]:overflow-x-auto [&_pre]:border [&_pre]:border-[var(--cms-border)] [&_pre]:bg-surface-0 [&_pre]:p-6 [&_pre]:text-white " +
+  "[&_pre]:overflow-x-auto [&_pre]:border [&_pre]:border-[var(--cms-border)] [&_pre]:bg-surface-0 [&_pre]:p-6 [&_pre]:text-ink " +
   "[&_table]:my-6 [&_table]:w-full [&_table]:border [&_table]:border-[var(--cms-border)] [&_th]:bg-[var(--cms-card-hover)] [&_th]:p-3 [&_th]:text-left [&_th]:font-semibold [&_th]:text-[var(--cms-fg)] [&_td]:border-t [&_td]:border-[var(--cms-border)] [&_td]:p-3";
 
 /** The ONLY place CMS HTML reaches the DOM — always through the A6 sanitizer. */

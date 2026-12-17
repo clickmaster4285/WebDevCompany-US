@@ -38,7 +38,7 @@ export const SpotlightButton = forwardRef<HTMLButtonElement, SpotlightButtonProp
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           style={{
             background:
-              "radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(139,92,246,0.18), transparent 70%)",
+              "radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(180,71,31,0.108), transparent 70%)",
           }}
         />
         <span className="relative z-10">{children}</span>

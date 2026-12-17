@@ -67,14 +67,14 @@ export function FAQSection({ faqs }: FAQSectionProps) {
     <section className="relative overflow-hidden bg-background py-20 md:py-24">
       {/* ── Ambient Background ── */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/4 top-0 h-[450px] w-[450px] rounded-full bg-violet/[0.04] blur-[130px]" />
-        <div className="absolute bottom-0 right-1/3 h-[350px] w-[350px] rounded-full bg-indigo-500/[0.03] blur-[100px]" />
+        <div className="absolute left-1/4 top-0 h-[28.125rem] w-[28.125rem] rounded-full bg-violet/[0.04] blur-[130px]" />
+        <div className="absolute bottom-0 right-1/3 h-[21.875rem] w-[21.875rem] rounded-full bg-primary/[0.03] blur-[100px]" />
       </div>
 
       {!shouldReduceMotion && (
         <>
           <FloatingOrb className="-left-20 top-1/4 h-60 w-60 bg-violet/5" duration={22} />
-          <FloatingOrb className="-right-20 bottom-1/4 h-56 w-56 bg-indigo-500/5" duration={18} delay={4} />
+          <FloatingOrb className="-right-20 bottom-1/4 h-56 w-56 bg-primary/5" duration={18} delay={4} />
         </>
       )}
 
@@ -82,7 +82,7 @@ export function FAQSection({ faqs }: FAQSectionProps) {
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.01]"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(31,26,22,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(31,26,22,0.05) 1px, transparent 1px)`,
           backgroundSize: "48px 48px",
         }}
       />
@@ -144,13 +144,13 @@ export function FAQSection({ faqs }: FAQSectionProps) {
                   >
                     {/* Left accent bar */}
                     <div
-                      className={`absolute left-0 top-0 h-full w-[3px] bg-gradient-to-b from-violet via-violet/60 to-violet/20 transition-opacity duration-300 ${
+                      className={`absolute left-0 top-0 h-full w-[0.1875rem] bg-gradient-to-b from-violet via-violet/60 to-violet/20 transition-opacity duration-300 ${
                         isOpen ? "opacity-100" : "opacity-0 group-hover:opacity-50"
                       }`}
                     />
 
                     {/* Top accent on hover */}
-                    <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-violet/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-[0.0625rem] bg-gradient-to-r from-transparent via-violet/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                     <button
                       className={`flex w-full items-center gap-4 px-6 py-5 text-left transition-colors duration-300 md:px-7 md:py-6 ${
@@ -165,7 +165,7 @@ export function FAQSection({ faqs }: FAQSectionProps) {
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold shadow-sm transition-all duration-300 ${
                           isOpen
                             ? "bg-gradient-to-br from-violet to-violet-soft text-white shadow-violet/20"
-                            : "bg-violet/10 text-violet group-hover:bg-violet group-hover:text-white"
+                            : "bg-violet/10 text-violet group-hover:bg-violet group-hover:text-ink"
                         }`}
                       >
                         {String(index + 1).padStart(2, "0")}
@@ -183,7 +183,7 @@ export function FAQSection({ faqs }: FAQSectionProps) {
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${
                           isOpen
                             ? "bg-violet text-white"
-                            : "bg-violet/10 text-violet group-hover:bg-violet group-hover:text-white"
+                            : "bg-violet/10 text-violet group-hover:bg-violet group-hover:text-ink"
                         }`}
                       >
                         <ChevronDown className="h-4 w-4" aria-hidden="true" />

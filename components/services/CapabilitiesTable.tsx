@@ -82,8 +82,8 @@ export function CapabilitiesTable({ heading, items }: CapabilitiesTableProps) {
     <section className="relative overflow-hidden bg-background py-20 md:py-24">
       {/* ── Ambient Background ── */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/4 top-0 h-[400px] w-[400px] rounded-full bg-violet/[0.04] blur-[120px]" />
-        <div className="absolute bottom-0 right-1/4 h-[350px] w-[350px] rounded-full bg-indigo-500/[0.03] blur-[100px]" />
+        <div className="absolute left-1/4 top-0 h-[25rem] w-[25rem] rounded-full bg-violet/[0.04] blur-[120px]" />
+        <div className="absolute bottom-0 right-1/4 h-[21.875rem] w-[21.875rem] rounded-full bg-primary/[0.03] blur-[100px]" />
       </div>
 
       {!shouldReduceMotion && (
@@ -148,10 +148,10 @@ export function CapabilitiesTable({ heading, items }: CapabilitiesTableProps) {
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-violet/[0.03] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                   {/* Top accent line */}
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-violet/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-[0.125rem] bg-gradient-to-r from-transparent via-violet/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                   {/* Icon */}
-                  <div className="relative z-10 mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet/10 to-violet/5 text-violet ring-1 ring-violet/20 transition-all duration-500 group-hover:scale-110 group-hover:from-violet group-hover:to-violet-soft group-hover:text-white group-hover:ring-violet/40 group-hover:shadow-lg group-hover:shadow-violet/30">
+                  <div className="relative z-10 mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet/10 to-violet/5 text-violet ring-1 ring-violet/20 transition-all duration-500 group-hover:scale-110 group-hover:from-violet group-hover:to-violet-soft group-hover:text-ink group-hover:ring-violet/40 group-hover:shadow-lg group-hover:shadow-violet/30">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
 
@@ -170,7 +170,7 @@ export function CapabilitiesTable({ heading, items }: CapabilitiesTableProps) {
 
                   {/* Business Impact Box (Polished) */}
                   <div className="relative z-10 mt-auto flex items-start gap-3 rounded-xl bg-violet/[0.05] p-3.5 ring-1 ring-inset ring-violet/15 transition-all duration-500 group-hover:bg-violet/[0.08] group-hover:ring-violet/25">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet/20 text-violet transition-all duration-500 group-hover:bg-violet group-hover:text-white">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet/20 text-violet transition-all duration-500 group-hover:bg-violet group-hover:text-ink">
                       <Check className="h-3 w-3" aria-hidden="true" />
                     </span>
                     <span className="text-sm font-medium leading-relaxed text-ink/80">

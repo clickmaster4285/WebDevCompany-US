@@ -77,8 +77,8 @@ export function ComparisonTable({ heading, intro, options }: ComparisonTableProp
     <section className="relative overflow-hidden bg-background py-20 md:py-24">
       {/* ── Ambient Background ── */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute right-0 top-1/4 h-[450px] w-[450px] rounded-full bg-violet/[0.04] blur-[130px]" />
-        <div className="absolute bottom-1/4 left-0 h-[350px] w-[350px] rounded-full bg-indigo-500/[0.03] blur-[100px]" />
+        <div className="absolute right-0 top-1/4 h-[28.125rem] w-[28.125rem] rounded-full bg-violet/[0.04] blur-[130px]" />
+        <div className="absolute bottom-1/4 left-0 h-[21.875rem] w-[21.875rem] rounded-full bg-primary/[0.03] blur-[100px]" />
       </div>
 
       {!shouldReduceMotion && (
@@ -88,7 +88,7 @@ export function ComparisonTable({ heading, intro, options }: ComparisonTableProp
             duration={22}
           />
           <FloatingOrb
-            className="-right-20 bottom-1/4 h-64 w-64 bg-indigo-500/5"
+            className="-right-20 bottom-1/4 h-64 w-64 bg-primary/5"
             duration={18}
             delay={5}
           />
@@ -99,7 +99,7 @@ export function ComparisonTable({ heading, intro, options }: ComparisonTableProp
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.012]"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(31,26,22,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(31,26,22,0.05) 1px, transparent 1px)`,
           backgroundSize: "48px 48px",
         }}
       />
@@ -163,7 +163,7 @@ export function ComparisonTable({ heading, intro, options }: ComparisonTableProp
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-violet/[0.03] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                   {/* Top accent */}
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-violet/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-[0.125rem] bg-gradient-to-r from-transparent via-violet/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                   {/* Title */}
                   <div className="relative z-10 mb-5 flex items-center gap-3">
@@ -179,7 +179,7 @@ export function ComparisonTable({ heading, intro, options }: ComparisonTableProp
                   <div className="relative z-10 flex flex-1 flex-col gap-3">
                     {/* Where it works */}
                     <div className="flex items-start gap-3 rounded-xl bg-emerald-500/[0.04] px-3.5 py-3 ring-1 ring-inset ring-emerald-500/10">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-[#2F5D34]">
                         <Check className="h-3 w-3" aria-hidden="true" />
                       </span>
                       <span className="text-sm leading-relaxed text-ink-soft">

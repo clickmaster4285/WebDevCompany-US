@@ -29,7 +29,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
       <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-violet/5 rounded-full blur-3xl"></div>
 
       <div className="relative layout-container px-4 text-center">
-        <div className="glass rounded-3xl border border-white/10 p-8 md:p-12 lg:p-16">
+        <div className="glass rounded-3xl border border-ink/10 p-8 md:p-12 lg:p-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-ink">
             Build a Site That Works for Your {city} Business
           </h2>
@@ -53,7 +53,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
               href="/contact"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex px-8 py-4 glass text-ink-soft font-semibold rounded-xl border border-white/10 hover:border-white/20 transition-all cursor-pointer"
+              className="inline-flex px-8 py-4 glass text-ink-soft font-semibold rounded-xl border border-ink/10 hover:border-ink/20 transition-all cursor-pointer"
             >
               {secondaryCTA}
             </motion.a>
@@ -64,7 +64,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
             {CTA_ASSURANCE}
           </p>
 
-          <div className="mt-6 pt-6 border-t border-white/5">
+          <div className="mt-6 pt-6 border-t border-ink/10">
             <p className="text-xs text-ink-mute">
               Risk reversal: builds are fixed-scope to defined deliverables with transparent 
               changes; optimization is 30-day rolling, retained on measured results.

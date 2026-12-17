@@ -114,7 +114,7 @@ function StatCard({
       </div>
 
       {/* Top accent line */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-destructive/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[0.125rem] bg-gradient-to-r from-transparent via-destructive/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
       <div className="relative z-10 flex-1">
         <div className="text-display text-3xl font-bold text-destructive sm:text-4xl md:text-5xl">
@@ -125,7 +125,7 @@ function StatCard({
       </div>
 
       {/* Hover bottom bar */}
-      <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-destructive/60 to-transparent transition-all duration-700 group-hover:w-full" />
+      <div className="absolute bottom-0 left-0 h-[0.125rem] w-0 bg-gradient-to-r from-destructive/60 to-transparent transition-all duration-700 group-hover:w-full" />
     </motion.div>
   );
 }
@@ -188,8 +188,8 @@ export function ProblemSection({
         {/* <div className="absolute inset-0 bg-background/80" /> */}
         
         {/* Ambient Glows */}
-        <div className="absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-destructive/[0.05] blur-[120px]" />
-        <div className="absolute bottom-0 right-1/4 h-[400px] w-[400px] rounded-full bg-violet/[0.03] blur-[100px]" />
+        <div className="absolute left-0 top-0 h-[31.25rem] w-[31.25rem] rounded-full bg-destructive/[0.05] blur-[120px]" />
+        <div className="absolute bottom-0 right-1/4 h-[25rem] w-[25rem] rounded-full bg-violet/[0.03] blur-[100px]" />
       </div>
 
       {!shouldReduceMotion && (
@@ -203,7 +203,7 @@ export function ProblemSection({
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.012]"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(31,26,22,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(31,26,22,0.05) 1px, transparent 1px)`,
           backgroundSize: "48px 48px",
         }}
       />
@@ -371,7 +371,7 @@ function AuditForm({ isReduced, title, subtitle, onSubmit }: { isReduced: boolea
 
       <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-surface-1/40 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
         {/* Top accent */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-violet/40 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[0.125rem] bg-gradient-to-r from-transparent via-violet/40 to-transparent" />
 
         {/* Header */}
         <div className="mb-6">
@@ -394,7 +394,7 @@ function AuditForm({ isReduced, title, subtitle, onSubmit }: { isReduced: boolea
               <CheckCircle2 className="h-7 w-7 text-emerald-500" />
             </div>
             <h4 className="mt-4 text-base font-semibold text-ink">Audit request received</h4>
-            <p className="mt-1 max-w-[240px] text-sm text-ink-mute">
+            <p className="mt-1 max-w-[15rem] text-sm text-ink-mute">
               We'll review your site and get back to you as soon as possible.
             </p>
             <button
@@ -439,7 +439,7 @@ function AuditForm({ isReduced, title, subtitle, onSubmit }: { isReduced: boolea
             )}
             <button type="submit" disabled={status === "submitting"}
               className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-br from-violet to-violet-soft px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet/30 disabled:cursor-not-allowed disabled:opacity-70">
-              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-ink/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
               {status === "submitting" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               <span>{status === "submitting" ? "Sending..." : "Request Free Audit"}</span>
             </button>
@@ -465,7 +465,7 @@ function PainPointsVisual({ isReduced }: { isReduced: boolean }) {
       className="relative w-full max-w-lg lg:max-w-xl">
       <div className="pointer-events-none absolute -inset-8 rounded-full bg-destructive/8 blur-[80px]" />
       <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-surface-1/30 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-destructive/30 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[0.125rem] bg-gradient-to-r from-transparent via-destructive/30 to-transparent" />
         <div className="mb-6 flex items-center justify-between">
           <div className="text-sm font-semibold text-ink">System Health Check</div>
           <span className="flex items-center gap-1.5 rounded-full bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive">
@@ -517,7 +517,7 @@ function MetricsVisual({ isReduced }: { isReduced: boolean }) {
       className="relative w-full max-w-lg lg:max-w-xl">
       <div className="pointer-events-none absolute -inset-8 rounded-full bg-destructive/8 blur-[80px]" />
       <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-surface-1/30 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-destructive/30 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[0.125rem] bg-gradient-to-r from-transparent via-destructive/30 to-transparent" />
         <div className="mb-6 flex items-center justify-between">
           <div className="text-sm font-semibold text-ink">Performance Report</div>
           <Activity className="h-4 w-4 text-destructive" />
@@ -562,7 +562,7 @@ function BottleneckVisual({ isReduced }: { isReduced: boolean }) {
       className="relative w-full max-w-lg lg:max-w-xl">
       <div className="pointer-events-none absolute -inset-8 rounded-full bg-destructive/8 blur-[80px]" />
       <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-surface-1/30 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-destructive/30 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[0.125rem] bg-gradient-to-r from-transparent via-destructive/30 to-transparent" />
         <div className="mb-6 flex items-center gap-2 text-sm font-semibold text-ink">
           <FileWarning className="h-4 w-4 text-destructive" />
           Delivery Pipeline

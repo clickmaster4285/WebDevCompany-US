@@ -36,7 +36,7 @@ export function CostCTA({
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
 
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[80%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 blur-[120px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[80%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-surface-1 blur-[120px]" />
 
       {/* Proper grain texture */}
       <div
@@ -54,11 +54,11 @@ export function CostCTA({
           transition={{ duration: 0.6, ease: easeOutExpo }}
           className="mx-auto max-w-3xl text-center"
         >
-          <span className="text-eyebrow mb-4 block text-white/70">
+          <span className="text-eyebrow mb-4 block text-ink-soft">
             Ready to Get Started?
           </span>
 
-          <h2 className="text-display text-3xl text-white md:text-4xl lg:text-5xl text-balance">
+          <h2 className="text-display text-3xl text-ink md:text-4xl lg:text-5xl text-balance">
             {heading}
           </h2>
 
@@ -68,7 +68,7 @@ export function CostCTA({
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.2, ease: easeOutExpo }}
-              className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-8 py-4 text-base font-semibold text-violet shadow-lg shadow-black/20 transition-shadow duration-300 hover:violet-glow"
+              className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-8 py-4 text-base font-semibold text-violet shadow-lg shadow-ink/10 transition-shadow duration-300 hover:violet-glow"
             >
               {primary}
               <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -79,7 +79,7 @@ export function CostCTA({
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.2, ease: easeOutExpo }}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-8 py-4 text-base font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20 hover:border-white/50"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-ink/30 bg-surface-1 px-8 py-4 text-base font-semibold text-ink backdrop-blur-md transition-all duration-300 hover:bg-ink/10 hover:border-ink/30"
             >
               {secondary}
             </motion.a>

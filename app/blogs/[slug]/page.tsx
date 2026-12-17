@@ -192,7 +192,7 @@ function CTASection({ cta }: { cta: any }) {
   if (cta.variant === "light") {
     return (
       <section className="my-16 [perspective:1200px]">
-        <div className="group relative overflow-hidden rounded-[2.25rem] border border-white/70 bg-white shadow-[0_35px_120px_rgba(15,23,42,0.14)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_45px_140px_rgba(124,92,255,0.18)] lg:[transform-style:preserve-3d]">
+        <div className="group relative overflow-hidden rounded-[2.25rem] border border-ink/30 bg-white shadow-[0_35px_120px_rgba(15,23,42,0.14)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_45px_140px_rgba(180,71,31,0.108)] lg:[transform-style:preserve-3d]">
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-violet/20 blur-3xl" />
           <div className="absolute -bottom-28 left-10 h-72 w-72 rounded-full bg-slate-950/5 blur-3xl" />
 
@@ -207,11 +207,11 @@ function CTASection({ cta }: { cta: any }) {
                 {cta.label}
               </p>
 
-              <h3 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-slate-950 md:text-4xl">
+              <h3 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-ink md:text-4xl">
                 {cta.title}
               </h3>
 
-              <p className="mt-4 max-w-2xl text-[15px] leading-7 text-slate-600">
+              <p className="mt-4 max-w-2xl text-[15px] leading-7 text-ink-soft">
                 {cta.description}
               </p>
 
@@ -220,7 +220,7 @@ function CTASection({ cta }: { cta: any }) {
                   (item) => (
                     <span
                       key={item}
-                      className="rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm backdrop-blur"
+                      className="rounded-full border border-border bg-surface-2 px-3 py-1.5 text-xs font-semibold text-ink-soft shadow-sm backdrop-blur"
                     >
                       ✓ {item}
                     </span>
@@ -231,24 +231,24 @@ function CTASection({ cta }: { cta: any }) {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href={cta.primaryHref}
-                  className="rounded-full bg-slate-950 px-6 py-3 text-sm font-black text-white shadow-[0_14px_35px_rgba(15,23,42,0.25)] transition hover:-translate-y-0.5 hover:bg-violet"
+                  className="rounded-full bg-night on-dark px-6 py-3 text-sm font-black text-white shadow-[0_14px_35px_rgba(15,23,42,0.25)] transition hover:-translate-y-0.5 hover:bg-violet"
                 >
                   {cta.primaryText} →
                 </Link>
 
                 <Link
                   href={cta.secondaryHref}
-                  className="rounded-full border border-slate-200 bg-white/70 px-6 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:border-violet hover:text-violet"
+                  className="rounded-full border border-border bg-surface-2 px-6 py-3 text-sm font-bold text-ink-soft shadow-sm transition hover:border-violet hover:text-violet"
                 >
                   {cta.secondaryText}
                 </Link>
               </div>
             </div>
 
-            <div className="relative border-t border-slate-100 bg-slate-50/80 p-7 backdrop-blur lg:border-l lg:border-t-0 lg:[transform:translateZ(42px)]">
-              <div className="absolute right-5 top-5 h-16 w-16 rounded-2xl border border-violet/20 bg-white shadow-[0_18px_50px_rgba(124,92,255,0.15)] rotate-6" />
+            <div className="relative border-t border-border bg-slate-50/80 p-7 backdrop-blur lg:border-l lg:border-t-0 lg:[transform:translateZ(42px)]">
+              <div className="absolute right-5 top-5 h-16 w-16 rounded-2xl border border-violet/20 bg-white shadow-[0_18px_50px_rgba(180,71,31,0.09)] rotate-6" />
 
-              <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-600">
+              <p className="text-[11px] font-black uppercase tracking-[0.25em] text-ink-soft">
                 Fit Check
               </p>
 
@@ -260,21 +260,21 @@ function CTASection({ cta }: { cta: any }) {
                 ].map(([label, value]) => (
                   <div
                     key={label}
-                    className="relative rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_14px_40px_rgba(15,23,42,0.05)] transition group-hover:-translate-y-0.5"
+                    className="relative rounded-2xl border border-border bg-white p-4 shadow-[0_14px_40px_rgba(15,23,42,0.05)] transition group-hover:-translate-y-0.5"
                   >
-                    <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                    <p className="text-xs font-bold uppercase tracking-widest text-ink-mute">
                       {label}
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-slate-850">
+                    <p className="mt-1 text-sm font-semibold text-ink">
                       {value}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-5 rounded-2xl bg-slate-950 p-4 text-white shadow-[0_18px_50px_rgba(15,23,42,0.20)]">
+              <div className="mt-5 rounded-2xl bg-night on-dark p-4 text-white shadow-[0_18px_50px_rgba(15,23,42,0.20)]">
                 <p className="text-sm font-black">Quick recommendation</p>
-                <p className="mt-2 text-xs leading-5 text-white/60">
+                <p className="mt-2 text-xs leading-5 text-ink-mute">
                   We’ll tell you if ClickMasters fits — and if not, what type of
                   partner does.
                 </p>
@@ -303,15 +303,15 @@ function CTASection({ cta }: { cta: any }) {
                 {cta.label}
               </p>
 
-              <h3 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-slate-950 md:text-4xl">
+              <h3 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-ink md:text-4xl">
                 {cta.title}
               </h3>
 
-              <p className="mt-4 max-w-2xl text-[15px] leading-7 text-slate-600">
+              <p className="mt-4 max-w-2xl text-[15px] leading-7 text-ink-soft">
                 {cta.description}
               </p>
 
-              <div className="mt-5 inline-flex rounded-full bg-slate-950 px-4 py-2 text-xs font-bold text-white">
+              <div className="mt-5 inline-flex rounded-full bg-night on-dark px-4 py-2 text-xs font-bold text-white">
                 Start with a free project-fit check →
               </div>
 
@@ -320,7 +320,7 @@ function CTASection({ cta }: { cta: any }) {
                   (item) => (
                     <span
                       key={item}
-                      className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600"
+                      className="rounded-full border border-border bg-surface-2 px-3 py-1.5 text-xs font-semibold text-ink-soft"
                     >
                       ✓ {item}
                     </span>
@@ -331,14 +331,14 @@ function CTASection({ cta }: { cta: any }) {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href={cta.primaryHref}
-                  className="rounded-full bg-violet px-6 py-3 text-sm font-black text-white shadow-lg shadow-violet/20 transition hover:-translate-y-0.5 hover:bg-slate-950"
+                  className="rounded-full bg-violet px-6 py-3 text-sm font-black text-white shadow-lg shadow-violet/20 transition hover:-translate-y-0.5 hover:bg-night"
                 >
                   {cta.primaryText} →
                 </Link>
 
                 <Link
                   href={cta.secondaryHref}
-                  className="rounded-full border border-slate-200 px-6 py-3 text-sm font-bold text-slate-700 transition hover:border-violet hover:text-violet"
+                  className="rounded-full border border-border px-6 py-3 text-sm font-bold text-ink-soft transition hover:border-violet hover:text-violet"
                 >
                   {cta.secondaryText}
                 </Link>
@@ -346,8 +346,8 @@ function CTASection({ cta }: { cta: any }) {
             </div>
           </div>
 
-          <div className="border-t border-slate-100 bg-slate-50 p-7 lg:border-l lg:border-t-0">
-            <p className="text-[11px] font-black uppercase tracking-[0.25em] text-slate-600">
+          <div className="border-t border-border bg-surface-2 p-7 lg:border-l lg:border-t-0">
+            <p className="text-[11px] font-black uppercase tracking-[0.25em] text-ink-soft">
               Fit Check
             </p>
 
@@ -358,10 +358,10 @@ function CTASection({ cta }: { cta: any }) {
                 ["Timeline", "Launch-ready planning"],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-2xl bg-white p-4 shadow-sm">
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                  <p className="text-xs font-bold uppercase tracking-widest text-ink-mute">
                     {label}
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-slate-800">
+                  <p className="mt-1 text-sm font-semibold text-ink">
                     {value}
                   </p>
                 </div>
@@ -375,9 +375,9 @@ function CTASection({ cta }: { cta: any }) {
 
   return (
     <section className="my-20 overflow-hidden rounded-[2.5rem] bg-background p-1 shadow-[0_30px_100px_rgba(15,23,42,0.35)]">
-      <div className="relative overflow-hidden rounded-[2.25rem] border border-white/10 p-8 text-white md:p-12">
+      <div className="relative overflow-hidden rounded-[2.25rem] border border-ink/10 p-8 text-ink md:p-12">
         <div className="absolute right-0 top-0 h-64 w-64 rounded-full bg-violet/20 blur-3xl" />
-        <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-white/5 blur-3xl" />
+        <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-surface-1 blur-3xl" />
 
         <div className="relative grid gap-10 lg:grid-cols-[1fr_260px] lg:items-end">
           <div>
@@ -389,33 +389,33 @@ function CTASection({ cta }: { cta: any }) {
               {cta.title}
             </h3>
 
-            <p className="mt-5 max-w-2xl leading-8 text-white/65">
+            <p className="mt-5 max-w-2xl leading-8 text-ink-soft">
               {cta.description}
             </p>
 
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
                 href={cta.primaryHref}
-                className="rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5"
+                className="rounded-full bg-white px-6 py-3 text-sm font-bold text-ink transition hover:-translate-y-0.5"
               >
                 {cta.primaryText} →
               </Link>
 
               <Link
                 href={cta.secondaryHref}
-                className="rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10"
+                className="rounded-full border border-ink/20 px-6 py-3 text-sm font-bold text-ink transition hover:bg-ink/5"
               >
                 {cta.secondaryText}
               </Link>
             </div>
           </div>
 
-          <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5 backdrop-blur">
-            <p className="text-xs font-black uppercase tracking-[0.25em] text-white/65">
+          <div className="rounded-[1.5rem] border border-ink/10 bg-surface-1 p-5 backdrop-blur">
+            <p className="text-xs font-black uppercase tracking-[0.25em] text-ink-soft">
               Promise
             </p>
 
-            <p className="mt-4 text-sm leading-6 text-white/70">
+            <p className="mt-4 text-sm leading-6 text-ink-soft">
               If we are not the right fit, we will say that clearly and point
               you toward the type of team that is.
             </p>
@@ -460,8 +460,8 @@ function BlogHero({
   credibility,
 }: BlogHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-background px-6 pb-20 pt-20 text-white md:px-10">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.35),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.08),transparent_30%)]" />
+    <section className="relative overflow-hidden bg-background px-6 pb-20 pt-20 text-ink md:px-10">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(180,71,31,0.21),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.08),transparent_30%)]" />
 
       <div className="relative layout-container px-4 sm:px-6 md:px-18">
         <div className="mt-15 text-left">
@@ -475,20 +475,20 @@ function BlogHero({
         <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_340px] lg:items-end">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.25em] text-violet-soft backdrop-blur">
+              <span className="rounded-full border border-ink/10 bg-surface-1 px-4 py-2 text-xs font-bold uppercase tracking-[0.25em] text-violet-soft backdrop-blur">
                 {badge}
               </span>
 
-              <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-white/60">
+              <span className="rounded-full border border-ink/10 bg-surface-1 px-4 py-2 text-xs font-semibold text-ink-mute">
                 {readTime}
               </span>
             </div>
 
-            <h1 className="mt-7 max-w-5xl text-5xl font-black leading-[0.98] tracking-[-0.06em] text-white md:text-7xl">
+            <h1 className="mt-7 max-w-5xl text-5xl font-black leading-[0.98] tracking-[-0.06em] text-ink md:text-7xl">
               {heading}
             </h1>
 
-            <p className="mt-8 max-w-3xl text-xl leading-9 text-white/68">
+            <p className="mt-8 max-w-3xl text-xl leading-9 text-ink-soft">
               {description}
             </p>
 
@@ -496,7 +496,7 @@ function BlogHero({
               <Link
   href="/#contact"
   prefetch={false}
-  className="rounded-full text-black bg-white px-6 py-3 text-sm font-bold transition hover:-translate-y-0.5"
+  className="rounded-full text-ink bg-white px-6 py-3 text-sm font-bold transition hover:-translate-y-0.5"
 >
   Start a project →
 </Link>
@@ -504,54 +504,54 @@ function BlogHero({
 
               <Link
                 href="/blogs"
-                className="rounded-full border border-white/15 px-6 py-3 text-sm font-bold text-white/80 transition hover:border-white/30 hover:text-white"
+                className="rounded-full border border-ink/15 px-6 py-3 text-sm font-bold text-ink-soft transition hover:border-ink/30 hover:text-ink"
               >
                 Back to blogs
               </Link>
             </div>
           </div>
 
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-xl">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/40">
+          <div className="rounded-[2rem] border border-ink/10 bg-surface-1 p-6 backdrop-blur-xl">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-ink-mute">
               Article Details
             </p>
 
             <div className="mt-6 space-y-5">
               <div>
-                <p className="text-xs uppercase tracking-widest text-white/35">
+                <p className="text-xs uppercase tracking-widest text-ink-mute">
                   Written by
                 </p>
-                <p className="mt-1 font-semibold text-white">{author}</p>
+                <p className="mt-1 font-semibold text-ink">{author}</p>
                 {authorRole ? (
-                  <p className="text-sm text-white/55">{authorRole}</p>
+                  <p className="text-sm text-ink-mute">{authorRole}</p>
                 ) : null}
               </div>
 
               <div>
-                <p className="text-xs uppercase tracking-widest text-white/35">
+                <p className="text-xs uppercase tracking-widest text-ink-mute">
                   Published
                 </p>
-                <p className="mt-1 font-semibold text-white">
+                <p className="mt-1 font-semibold text-ink">
                   <time dateTime={date}>{date}</time>
                 </p>
               </div>
 
               {updated && updated !== date ? (
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-white/35">
+                  <p className="text-xs uppercase tracking-widest text-ink-mute">
                     Updated
                   </p>
-                  <p className="mt-1 font-semibold text-white">
+                  <p className="mt-1 font-semibold text-ink">
                     <time dateTime={updated}>{updated}</time>
                   </p>
                 </div>
               ) : null}
 
               <div>
-                <p className="text-xs uppercase tracking-widest text-white/35">
+                <p className="text-xs uppercase tracking-widest text-ink-mute">
                   Category
                 </p>
-                <p className="mt-1 font-semibold text-white">{category}</p>
+                <p className="mt-1 font-semibold text-ink">{category}</p>
               </div>
             </div>
           </div>
@@ -562,12 +562,12 @@ function BlogHero({
             {credibility.map((item: string, index: number) => (
               <div
                 key={item}
-                className="group rounded-2xl border border-white/10 bg-white/[0.055] p-4 backdrop-blur transition hover:-translate-y-1 hover:bg-white/[0.09]"
+                className="group rounded-2xl border border-ink/10 bg-surface-1 p-4 backdrop-blur transition hover:-translate-y-1 hover:bg-ink/5"
               >
                 <span className="text-xs font-black text-violet-soft">
                   0{index + 1}
                 </span>
-                <p className="mt-3 text-sm font-semibold leading-6 text-white/78">
+                <p className="mt-3 text-sm font-semibold leading-6 text-ink-soft">
                   {item}
                 </p>
               </div>
@@ -644,7 +644,7 @@ async function ErpBlogDetail({ article }: { article: ErpBlogArticle }) {
               src={article.image}
               alt={article.title}
               eager
-              className="aspect-video w-full rounded-[2rem] border border-white/10 object-cover"
+              className="aspect-video w-full rounded-[2rem] border border-ink/10 object-cover"
             />
           </div>
         ) : null}
@@ -778,18 +778,18 @@ export default async function BlogDetailPage({ params }: PageProps) {
                   Common Questions
                 </p>
 
-                <h2 className="mt-4 text-4xl font-black tracking-tight text-slate-950">
+                <h2 className="mt-4 text-4xl font-black tracking-tight text-ink">
                   Frequently Asked Questions
                 </h2>
 
                 <div className="mt-8 space-y-4">
                   {blog.faqs.map((faq: any, index: number) => (
-                    <details key={index} className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 open:bg-white">
-                      <summary className="cursor-pointer list-none text-lg font-bold text-slate-950">
+                    <details key={index} className="group rounded-2xl border border-border bg-surface-2 p-6 open:bg-white">
+                      <summary className="cursor-pointer list-none text-lg font-bold text-ink">
                         {faq.question}
                       </summary>
 
-                      <p className="mt-4 leading-8 text-slate-600">
+                      <p className="mt-4 leading-8 text-ink-soft">
                         {faq.answer}
                       </p>
                     </details>

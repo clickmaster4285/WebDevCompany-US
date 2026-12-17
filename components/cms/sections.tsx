@@ -58,7 +58,7 @@ const contentOf = (p: SectionProps): C => p.section.content ?? {};
 const columnsOf = (p: SectionProps) => p.section.settings?.columns;
 
 const MEDIA =
-  "relative w-full overflow-hidden border border-[var(--cms-border)] bg-surface-1 shadow-2xl shadow-black/50";
+  "relative w-full overflow-hidden border border-[var(--cms-border)] bg-surface-1 shadow-2xl shadow-ink/10";
 const ARROW_LINK =
   "mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--cms-accent)]";
 
@@ -758,7 +758,7 @@ function LogosSection(p: SectionProps) {
             <CmsImage
               src={item.image}
               alt={item.name}
-              className="h-10 w-auto max-w-[160px] object-contain opacity-60 grayscale transition-all hover:opacity-100 hover:grayscale-0"
+              className="h-10 w-auto max-w-[10rem] object-contain opacity-60 grayscale transition-all hover:opacity-100 hover:grayscale-0"
             />
           );
           return safeUrl(item.url) ? (

@@ -60,7 +60,7 @@ function ElegantShape({
         className="relative"
       >
         <div
-          className={`absolute inset-0 rounded-full bg-linear-to-r to-transparent ${gradient} backdrop-blur-[2px] border-2 border-white/[0.08] shadow-[0_8px_32px_0_rgba(255,255,255,0.1)] after:absolute after:inset-0 after:rounded-full after:bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.2),transparent_70%)]`}
+          className={`absolute inset-0 rounded-full bg-linear-to-r to-transparent ${gradient} backdrop-blur-[2px] border-2 border-ink/10 shadow-[0_8px_32px_0_rgba(255,255,255,0.1)] after:absolute after:inset-0 after:rounded-full after:bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.2),transparent_70%)]`}
         />
       </motion.div>
     </motion.div>
@@ -163,21 +163,21 @@ const teamMembers = [
     name: "Strategy",
     role: "How engagements are scoped",
     initials: "ST",
-    color: "from-violet to-purple-600",
+    color: "from-violet to-violet-soft",
     bio: "Scope, pricing, and the commercial shape of a project. Named work lives in the case studies.",
   },
   {
     name: "Engineering",
     role: "How the product is built",
     initials: "EN",
-    color: "from-cyan-500 to-blue-600",
+    color: "from-primary to-violet-soft",
     bio: "Implementation, performance, and the stack chosen for the job.",
   },
   {
     name: "Design",
     role: "How the product is used",
     initials: "DS",
-    color: "from-rose-500 to-pink-600",
+    color: "from-primary to-violet-soft",
     bio: "Interface and content structure for the people who have to use the site.",
   },
   {
@@ -196,7 +196,7 @@ function TeamAvatar({ member }: { member: (typeof teamMembers)[number] }) {
       className={`relative w-20 h-20 mx-auto mb-4 rounded-full p-[3px] bg-linear-to-br ${member.color} shadow-lg transition-transform duration-300 group-hover:scale-105`}
     >
       <div className="relative flex h-full w-full items-center justify-center rounded-full bg-surface-2 ring-2 ring-background">
-        <span className="text-xl font-bold text-white/90">{member.initials}</span>
+        <span className="text-xl font-bold text-ink">{member.initials}</span>
       </div>
     </div>
   );
@@ -208,7 +208,7 @@ function MiniAvatar({ member }: { member: (typeof teamMembers)[number] }) {
     <div
       className={`relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-background bg-linear-to-br ${member.color}`}
     >
-      <span className="text-xs font-bold text-white">{member.initials}</span>
+      <span className="text-xs font-bold text-ink">{member.initials}</span>
     </div>
   );
 }
@@ -248,7 +248,7 @@ function StoryVisual() {
   return (
     <div className="relative [perspective:1200px]">
       {/* rotating gradient halo — signature accent for this section */}
-      <div className="absolute -inset-4 rounded-[2rem] opacity-60 blur-2xl motion-safe:animate-[spin_14s_linear_infinite] bg-[conic-gradient(from_0deg,rgba(139,92,246,0.35),transparent_30%,rgba(139,92,246,0.25)_60%,transparent_85%)]" />
+      <div className="absolute -inset-4 rounded-[2rem] opacity-60 blur-2xl motion-safe:animate-[spin_14s_linear_infinite] bg-[conic-gradient(from_0deg,rgba(180,71,31,0.21),transparent_30%,rgba(180,71,31,0.15)_60%,transparent_85%)]" />
 
       <motion.div
         ref={cardRef}
@@ -259,7 +259,7 @@ function StoryVisual() {
           rotateY,
           transformStyle: "preserve-3d",
         }}
-        className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-surface-1 border border-white/10 shadow-2xl shadow-black/40"
+        className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-surface-1 border border-ink/10 shadow-2xl shadow-ink/10"
       >
         {/*
           Real photo goes here — drop an image at /public/images/about-studio.jpg
@@ -291,7 +291,7 @@ function StoryVisual() {
             className="w-full h-full"
             style={{
               backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)",
+                "linear-gradient(rgba(31,26,22,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(31,26,22,0.2) 1px, transparent 1px)",
               backgroundSize: "40px 40px",
             }}
           />
@@ -305,7 +305,7 @@ function StoryVisual() {
           animate={{ y: [0, -8, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
           style={{ transform: "translateZ(50px)" }}
-          className="absolute top-6 left-6 bg-black/40 backdrop-blur-md rounded-xl p-3 border border-white/10 shadow-lg"
+          className="absolute top-6 left-6 bg-ink/5 backdrop-blur-md rounded-xl p-3 border border-ink/10 shadow-lg"
         >
           <Code2 className="w-5 h-5 text-violet" />
         </motion.div>
@@ -313,9 +313,9 @@ function StoryVisual() {
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
           style={{ transform: "translateZ(50px)" }}
-          className="absolute top-6 right-6 bg-black/40 backdrop-blur-md rounded-xl p-3 border border-white/10 shadow-lg"
+          className="absolute top-6 right-6 bg-ink/5 backdrop-blur-md rounded-xl p-3 border border-ink/10 shadow-lg"
         >
-          <Palette className="w-5 h-5 text-cyan-400" />
+          <Palette className="w-5 h-5 text-primary" />
         </motion.div>
 
         {/* Quote caption sitting on the image */}
@@ -324,7 +324,7 @@ function StoryVisual() {
           className="absolute bottom-0 left-0 right-0 p-6"
         >
           <Quote className="w-6 h-6 text-violet/80 mb-2" />
-          <p className="text-white/90 text-sm italic max-w-[240px] leading-relaxed">
+          <p className="text-ink text-sm italic max-w-[15rem] leading-relaxed">
             &ldquo;Craft is not a luxury — it&apos;s a necessity.&rdquo;
           </p>
         </div>
@@ -342,7 +342,7 @@ function StoryVisual() {
           {teamMembers.slice(0, 3).map((member) => (
             <div
               key={member.name}
-              className={`w-8 h-8 rounded-full bg-linear-to-br ${member.color} flex items-center justify-center text-[10px] font-bold text-white border-2 border-surface-2`}
+              className={`w-8 h-8 rounded-full bg-linear-to-br ${member.color} flex items-center justify-center text-[10px] font-bold text-ink border-2 border-surface-2`}
             >
               {member.initials}
             </div>
@@ -418,7 +418,7 @@ export default function AboutPage() {
             variants={fadeUpVariants}
             initial={false}
             animate="visible"
-            className="hero-rise inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-sm font-medium mb-6"
+            className="hero-rise inline-flex items-center gap-2 bg-surface-1 border border-ink/10 px-4 py-2 rounded-full text-sm font-medium mb-6"
           >
             <Circle className="h-2 w-2 fill-violet" />
             <span className="text-ink-mute tracking-wide">About Us</span>
@@ -526,7 +526,7 @@ export default function AboutPage() {
             transition={{ duration: 0.8, ease: [0.25, 0.4, 0.25, 1] as const }}
             className="relative"
           >
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-surface-1 border border-white/10 shadow-2xl shadow-black/40">
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-surface-1 border border-ink/10 shadow-2xl shadow-ink/10">
               <Image
                 src="/about-sm.jpeg"
                 alt="ClickMasters team and office"
@@ -595,7 +595,7 @@ export default function AboutPage() {
                 className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                 style={{
                   background:
-                    "radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgba(139,92,246,0.10), transparent 70%)",
+                    "radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgba(180,71,31,0.06), transparent 70%)",
                 }}
               />
               <div className="relative">
@@ -655,7 +655,7 @@ export default function AboutPage() {
                 className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                 style={{
                   background:
-                    "radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(139,92,246,0.10), transparent 70%)",
+                    "radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(180,71,31,0.06), transparent 70%)",
                 }}
               />
               <div className="relative">
@@ -704,7 +704,7 @@ export default function AboutPage() {
                 href="/contact"
                 className="group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-violet hover:bg-violet/90 text-white font-semibold rounded-full transition-all duration-300 shadow-lg shadow-violet/25 hover:shadow-violet/40 hover:-translate-y-0.5 overflow-hidden"
               >
-                <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-white/25 to-transparent" />
+                <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-ink/25 to-transparent" />
                 <span className="relative">Start a Project</span>
                 <ArrowRight className="relative w-5 h-5" />
               </Link>

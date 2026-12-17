@@ -18,7 +18,7 @@ export function RelatedPages({
           <li key={link.href}>
             <Link
               href={link.href}
-              className="block h-full rounded-2xl border border-white/10 bg-surface-1/40 p-5 transition hover:border-violet/40"
+              className="block h-full rounded-2xl border border-ink/10 bg-surface-1/40 p-5 transition hover:border-violet/40"
             >
               <span className="font-medium text-ink">{link.label}</span>
               {link.description ? (

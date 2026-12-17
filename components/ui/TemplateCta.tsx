@@ -33,9 +33,9 @@ export function TemplateCTA({
       )}
     >
       {/* Subtle background effects */}
-      <div className="absolute inset-0 bg-linear-to-br  from-violet/5 via-transparent to-rose-500/5 pointer-events-none" />
+      <div className="absolute inset-0 bg-linear-to-br  from-violet/5 via-transparent to-primary/5 pointer-events-none" />
       <div className="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-violet/5 blur-3xl pointer-events-none" />
-      <div className="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-rose-500/5 blur-3xl pointer-events-none" />
+      <div className="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-primary/5 blur-3xl pointer-events-none" />
       
       <div className="relative z-10">
         {/* Badge */}

@@ -1,11 +1,5 @@
-"use client";
-
-
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { withGsapNear } from "@/lib/gsap";
-
 const PROJECTS = [
   {
     name: "PropTech portfolio platform",
@@ -49,83 +43,66 @@ const PROJECTS = [
   },
 ];
 
+// Case studies as a card grid on a dark band: three cards, then two wider.
 export function WorkSection() {
-  const root = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    return withGsapNear(el, ({ gsap }) => {
-    const ctx = gsap.context(() => {
-      const panels = gsap.utils.toArray<HTMLElement>(".work-panel");
-      panels.forEach((panel, i) => {
-        if (i === panels.length - 1) return;
-        gsap.to(panel, {
-          scale: 0.92,
-          yPercent: -8,
-          opacity: 0.4,
-          scrollTrigger: {
-            trigger: panel,
-            start: "top 5%",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      });
-    }, root);
-    return () => ctx.revert();
-    });
-  }, []);
-
   return (
-    <section ref={root} id="work" className="relative py-10 md:py-20">
+    <section id="work" className="on-dark relative bg-night py-20 md:py-28">
       <div className="layout-container px-4 sm:px-6 md:px-10">
-        <h2 className="text-display mx-auto text-[clamp(2rem,5vw,4rem)] text-ink max-w-3xl">
-          Recent products we&apos;ve shaped, shipped <span className="text-violet-soft">and scaled.</span>
+        <h2 data-reveal className="max-w-3xl text-[clamp(2.2rem,1.4rem+3vw,3.6rem)] leading-[1.08] text-ink">
+          Recent products we&apos;ve shaped, <em className="accent-plain">shipped and scaled.</em>
         </h2>
-      </div>
 
-      <div className="mt-12 sm:mt-16 space-y-8 sm:space-y-10 px-4 sm:px-6 md:px-10">
-        {PROJECTS.map((p, i) => (
-          <article
-            key={p.href}
-            className="work-panel sticky top-20 sm:top-24 mx-auto max-w-[1300px] overflow-hidden rounded-3xl border border-white/5 bg-surface-1"
-            style={{ zIndex: i + 1 }}
-          >
-            <div className="grid grid-cols-1 md:grid-cols-2">
-              <div className="relative aspect-[16/10] md:aspect-auto">
-                <Image src={p.img} alt={p.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" fill sizes="(max-width: 768px) 100vw, 650px" quality={60} />
-                <div className="absolute inset-0 bg-gradient-to-t from-surface-1/60 to-transparent" />
-              </div>
-              <div className="flex flex-col justify-between p-6 sm:p-8 md:p-14">
-                <div className="flex items-start justify-between text-xs uppercase tracking-[0.3em] text-ink-mute">
-                  <span className="text-violet-soft">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{p.industry}</span>
-                </div>
-                <div>
-                  <h3 className="text-display mt-6 sm:mt-10 text-[clamp(1.8rem,4vw,3.6rem)] text-ink">
-                    <Link href={p.href} className="hover:text-violet-soft">
-                      {p.name}
-                    </Link>
-                  </h3>
-                  <p className="mt-4 sm:mt-5 max-w-md text-sm sm:text-base text-ink-soft">{p.desc}</p>
-                </div>
-                <div className="mt-8 sm:mt-10 flex flex-wrap items-end justify-between gap-4 sm:gap-6">
-                  <div className="flex flex-wrap gap-2">
-                    {p.tech.map((t) => (
-                      <span key={t} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-ink-soft min-h-[32px] flex items-center">
-                        {t}
-                      </span>
-                    ))}
+        <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          {PROJECTS.map((p, i) => {
+            const wide = i >= 3;
+            return (
+              <li
+                key={p.href}
+                data-reveal
+                style={{ "--reveal-i": wide ? i - 3 : i } as React.CSSProperties}
+                className={wide ? "lg:col-span-3" : "lg:col-span-2"}
+              >
+                <article className="group flex h-full flex-col overflow-hidden rounded-lg bg-surface-1 ring-1 ring-ink/10 transition-shadow duration-300 hover:ring-ink/25">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <Image
+                      src={p.img}
+                      alt={p.name}
+                      fill
+                      loading="lazy"
+                      quality={90}
+                      sizes={wide ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 34vw, 100vw"}
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
+                    />
                   </div>
-                  <Link href={p.href} className="text-sm text-violet-soft hover:text-primary">
-                    Read the write-up
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </article>
-        ))}
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <p className="text-xs font-medium text-ink-mute">
+                      {String(i + 1).padStart(2, "0")} / {p.industry}
+                    </p>
+                    <h3 className="mt-2 text-xl text-ink sm:text-2xl">
+                      <Link href={p.href} className="hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+                        {p.name}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-mute">{p.desc}</p>
+                    <ul className="mt-4 flex flex-wrap gap-1.5">
+                      {p.tech.map((t) => (
+                        <li key={t} className="rounded border border-ink/15 px-2 py-1 text-[0.7rem] text-ink-soft">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={p.href}
+                      className="mt-auto pt-5 text-sm font-semibold text-ink hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                    >
+                      Read the write-up<span className="sr-only">: {p.name}</span>
+                    </Link>
+                  </div>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
